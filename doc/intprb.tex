@@ -17,6 +17,8 @@ any numerical integration algorithms.
 However, it was designed to serve as a base for testing Monte Carlo (MC) 
 and Quasi Monte Carlo (QMC) algorithms.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{Overview of functions}
 
 The test functions provided in the toolbox are presented in the table \ref{fig-intprb-testfuns}.
@@ -48,6 +50,7 @@ No     & File     & $s$   & Name \\
 The functions \#1 to \#9 are taken from \cite{KocisWhiten1997}.
 The functions \#10 are taken from \cite{OwenDimdist2003}.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Designing test functions}
 
@@ -128,6 +131,8 @@ If the expectation only is known, we cannot normalize the variance and we provid
 the function $f(\bx) - E(f)$ instead of $f$. When the expectation is not known 
 analytically, we provide $f$ directly.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Functions}
 
 In this section, we describe the functions provided in the 
@@ -138,9 +143,13 @@ We also list several papers using the function and which may provide
 an analysis or numerical experiments using the function: this may be useful in 
 comparison studies. 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{SUM}
 
 This is the function $F_1$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} ( g(\bx) - e ),
 \end{eqnarray}
@@ -166,9 +175,13 @@ presented in the figure \ref{fig-intprb-testsum}.
 \label{fig-intprb-testsum}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{SQSUM}
 
 This is the function $F_2$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} ( g(\bx) - e ),
 \end{eqnarray}
@@ -194,9 +207,13 @@ presented in the figure \ref{fig-intprb-testsqsum}.
 \label{fig-intprb-testsqsum}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{SUMSQROOT}
 
 This is the function $F_3$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} ( g(\bx) - e ),
 \end{eqnarray}
@@ -222,9 +239,13 @@ presented in the figure \ref{fig-intprb-testsumsqroot}.
 \label{fig-intprb-testsumsqroot}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{PRODONES}
 
 This is the function $F_4$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \prod_{i=1,\ldots,s} g(x_i),
 \end{eqnarray}
@@ -256,9 +277,14 @@ presented in the figure \ref{fig-intprb-testprodones}.
 \label{fig-intprb-testprodones}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
 \subsection{PRODEXP}
 
 This is the function $F_5$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = w^s \prod_{i=1,\ldots,s} g(x_i),
 \end{eqnarray}
@@ -285,9 +311,13 @@ presented in the figure \ref{fig-intprb-testprodexp}.
 \label{fig-intprb-testprodexp}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{PRODCUB}
 
 This is the function $F_6$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \prod_{i=1,\ldots,s} g(x_i),
 \end{eqnarray}
@@ -313,9 +343,13 @@ presented in the figure \ref{fig-intprb-testprodcub}.
 \label{fig-intprb-testprodcub}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{PRODX}
 
 This is the function $F_7$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = w^s \prod_{i=1,\ldots,s} g(x_i),
 \end{eqnarray}
@@ -364,9 +398,13 @@ presented in the figure \ref{fig-intprb-testprodx}.
 \label{fig-intprb-testprodx}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{SUMFIFJ}
 
 This is the function $F_8$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} \sum_{i=1,\ldots,s} g_i(\bx),
 \end{eqnarray}
@@ -407,9 +445,13 @@ presented in the figure \ref{fig-intprb-testsumfifj}.
 \label{fig-intprb-testsumfifj}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{SUMF1FJ}
 
 This is a modification of the function $F_9$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{s-1}} g(x_1) \sum_{i=2,\ldots,s} g(x_i),
 \end{eqnarray}
@@ -438,9 +480,13 @@ presented in the figure \ref{fig-intprb-testsumf1fj}.
 \label{fig-intprb-testsumf1fj}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{HELLEKALEK}
 
 This function is from \cite{Hellekalek1998} and is called "Hellekalek's example" in \cite{OwenDimdist2003}.
+
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \prod_{i=1,\ldots,s} g(x_i),
 \end{eqnarray}
@@ -474,12 +520,15 @@ presented in the figure \ref{fig-intprb-testhellekalek}.
 \label{fig-intprb-testhellekalek}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{ROOSARNOLD1}
 
 This function is from Roos and Arnold \cite{Roos1963} and is presented 
 in Davis and Rabinowitz \cite{Davis1984}.
 It is analysed by Owen \cite{OwenDimdist2003}.
 
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} \left( \sum_{i=1,\ldots,s} g(x_i) - e \right),
 \end{eqnarray}
@@ -504,6 +553,8 @@ presented in the figure \ref{fig-intprb-testroosarnold1}.
 \label{fig-intprb-testroosarnold1}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{ROOSARNOLD2}
 
 This function is from Roos and Arnold \cite{Roos1963} and is presented 
@@ -512,6 +563,7 @@ This integrand is considered in the context of QMC by Fox in \cite{Fox1986}.
 This integrand can be viewed as a particular case of Radovic, Sobol and Tichy's function \cite{RaSoTi1996},
 analysed by Owen \cite{OwenDimdist2003}.
 
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} \left( \prod_{i=1,\ldots,s} g(x_i) - e \right),
 \end{eqnarray}
@@ -548,12 +600,15 @@ presented in the figure \ref{fig-intprb-testroosarnold2}.
 \label{fig-intprb-testroosarnold2}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{ROOSARNOLD3}
 
 This function is from Roos and Arnold \cite{Roos1963} and is presented 
 in Davis and Rabinowitz \cite{Davis1984}.
 It is analysed by Owen \cite{OwenDimdist2003}.
 
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} \left( \prod_{i=1,\ldots,s} g(x_i) - e \right),
 \end{eqnarray}
@@ -578,12 +633,14 @@ presented in the figure \ref{fig-intprb-testroosarnold3}.
 \label{fig-intprb-testroosarnold3}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{RST1, RST2, RST3}
 
 This function is from Radovic, Sobol and Tichy \cite{RaSoTi1996}.
 It is analysed by Owen in \cite{OwenDimdist2003}, by Okten, Shah and Goncharov in \cite{Okten2009}.
 
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} \left( \prod_{i=1,\ldots,s} g_i(x_i) - e \right),
 \end{eqnarray}
@@ -591,6 +648,7 @@ where $\bx\in[0,1]^s$ and
 \begin{eqnarray}
 g_i(z) & = & \frac{|4z-2|+a_i}{1+a_i}.
 \end{eqnarray}
+
 The parameters $a_i$ for $i=1,2,\ldots,s$ allows to tune the importance of 
 each variable $x_i$. If $a_i=0$, then the parameter $x_i$ is important and 
 when $a_i\geq 0$ is larger, the variable $x_i$ is less important.
@@ -644,11 +702,14 @@ presented in the figures \ref{fig-intprb-testrst1},
 \label{fig-intprb-testrst3}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{SOBOLPROD}
 
 This function is designed by Sobol' in \cite{Sobol1994}.
 It is analysed by Owen in \cite{OwenDimdist2003}.
 
+This function is defined by 
 \begin{eqnarray}
 f(\bx) = \frac{1}{\sqrt{v}} \left( \prod_{i=1,\ldots,s} g_i(x_i) - e \right),
 \end{eqnarray}
@@ -681,6 +742,8 @@ Owen writes that, for $s=100$, the mean dimension is 1.085.
 He writes that, for $s=100$, at least 99.418\% of the variation
 in this function is from its ANOVA components of dimension 4 and smaller.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{OSCILL}
 \label{intprb-oscill}
 
@@ -691,30 +754,51 @@ and in \cite{BurkardtQuadtest}.
 
 The OSCILL function is designed by Genz in \cite{Genz1984}, \cite{Genz1987},
 where it is named "Oscillatory".
-It is used by Joe and Sloan in \cite{Joe:1993:ILM} (1993), 
+It is used by Joe and Sloan in \cite{Joe:1993:ILM,Joe:1994:CIL} (1993), 
 by Sh\"urer in \cite{Shurer2001} (2001), 
 by Owen in \cite{OwenDimdist2003} (2003),
 by Petras in \cite{Petras2003} (2003).
 
+This function is defined by 
 \begin{eqnarray}
-f(\bx) = \cos \left( 2\pi \beta_1 + \sum_{i=1,2,\ldots,s} \alpha_i x_i\right).
+f(\bx) = \cos \left( 2\pi \beta_1 + \sum_{i=1,2,\ldots,s} \alpha_i x_i\right) - e,
+\end{eqnarray}
+\begin{eqnarray}
+e = 2^n \cos \left( 2 \pi \beta_1 + \frac{1}{2} \sum_{i=1}^n\alpha_i \right) 
+      \prod_{i=1}^n \frac{ \sin (\alpha_i / 2) }{\alpha_i}
 \end{eqnarray}
 
-In this function, the parameters $\ba = (\alpha_1,\alpha_2,\ldots,\alpha_s)$ and 
-$\bb=(\beta_1,\beta_2,\ldots,\beta_s)$ allow to define a family of functions.
-The vector $\bb$ acts as a shift parameter. 
-The components of $\bb$ are uniformly distributed in the interval $[0,1]$.
-The difficulty of the problem is controlled by the vector $\ba$, where 
-increasing values of $\ba$ are generating increasingly difficult problems.
-In Genz's test problems, the magnitude of the vector $\ba$ is 
+In this function, the parameters $\alpha = (\alpha_1,\alpha_2,\ldots,\alpha_s)$ and 
+$\beta=(\beta_1,\beta_2,\ldots,\beta_s)$ allow to define a family of functions.
+
+In \cite{Genz1984}, Genz distinguish two types of parameters 
+which appear in an integration function.
+\begin{enumerate}
+\item Affective parameters are the parameters which affect the difficulty
+of the integration problem. This is the parameter $\alpha$.
+\item Unaffective parameters are the one which do not affect the 
+difficulty of the integration problem. This is the parameter $\beta$.
+\end{enumerate}
+
+The vector $\beta$ acts as a shift parameter. 
+The components of $\beta$ are uniformly distributed in the interval $[0,1]$.
+The difficulty of the problem is controlled by the vector $\alpha$, where 
+increasing values of $\alpha$ are generating increasingly difficult problems.
+In Genz's test problems, the magnitude of the vector $\alpha$ is 
 controlled by its 1-norm, which is set to 
 \begin{eqnarray}
-\|\ba\|_1 = \frac{110}{s^{3/2}}.
+\|\alpha\|_1 = \frac{110}{s^{3/2}}.
 \end{eqnarray}
 
 For this function, the expectation is known, but not the variance.
-This function is not normalized, in the sense that its integral is not zero
-and its variance is not unity.
+This function is not completely normalized, in the sense that its integral is zero
+buts its variance is not unity.
 
+A little modification was done to the function with respect to the 
+Testpack library \cite{GenzTestpack}.
+In Genz's testpack, the integration is done over an interval $[\ba,\bb]$, 
+with $\ba=(0,0,\ldots,0)^T$ and $\bb = (\alpha,\alpha,\ldots,\alpha)^T$.
+Here, the integration is done over the unit interval $[0,1]^n$, 
+so that multiplying $x$ by $\alpha$ is necessary to get the same problem.
 
 

@@ -37,10 +37,9 @@ TODO:
   This may work for smooth functions. For discontinuous functions, 
   for example where the function is nonzero only for a small region,
   the estimate may be be completely wrong.
- * update the help pages
  * add examples in intprb_montecarlo
- * finish benchmark ldgen
- * finish crudeld.
+ * finish to test intprb_montecarlo
+ * add reference to the Manual in getexpect and getvar.
 
 References
 
@@ -51,6 +50,9 @@ DONE
  * fix discontinuous
  * finished crude Monte-Carlo integration routine
  * switched n and m in monte carlo and crude monte carlo : all functions now take m (the number of rows of x), then n (the number of columns)
+ * finish crudeld.
+ * finish benchmark ldgen
+ * update the help pages
 
 
 Authors

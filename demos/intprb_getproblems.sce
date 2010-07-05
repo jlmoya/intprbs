@@ -25,12 +25,12 @@ shortname = intprb_getname(nprob);
 longname = intprb_getname(nprob,%t);
 mprintf("=======================\n");
 mprintf("Problem #%d : %s (%s)\n",nprob,longname,shortname);
-n=intprb_getdim(nprob);
+[n,p]=intprb_getsetup(nprob);
 e = intprb_getexpect(n,nprob);
 v = intprb_getvariance(n,nprob);
 for m = logspace(3,5,7)
 x = grand(m,n,"def");
-f = intprb_getfcn(n,m,x,nprob);
+f = intprb_getfcn(m,n,x,p,nprob);
 meanm = mean(f);
 varm = variance(f);
 mprintf("%10d %+7.5f %.7f %.7f\n",m,meanm,varm,varm/m);

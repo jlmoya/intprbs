@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from intprb_montecarlo.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="intprb_montecarlo" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>intprb_montecarlo</refname><refpurpose>Estimates a multidimensional integral using Monte Carlo.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   integr = intprb_montecarlo ( func , n )
+   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf
+   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf )
+   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel )
+   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel , tolabs )
+   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel , tolabs , factsig )
+   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel , tolabs , factsig , randgen )
+   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel , tolabs , factsig , randgen , verbose )
+   [ integr , accur , varf , evalf ] = intprb_montecarlo ( ... )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>func :</term>
+      <listitem><para> the name of the function to be evaluated.</para></listitem></varlistentry>
+   <varlistentry><term>n:</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
+   <varlistentry><term>lowb :</term>
+      <listitem><para> a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))</para></listitem></varlistentry>
+   <varlistentry><term>uppb :</term>
+      <listitem><para> a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))</para></listitem></varlistentry>
+   <varlistentry><term>maxevalf :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the maximum number of function evaluations. (default = 10^4)</para></listitem></varlistentry>
+   <varlistentry><term>minevalf :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the minimum number of function evaluations. (default = 10^2)</para></listitem></varlistentry>
+   <varlistentry><term>tolrel :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the relative tolerance on the accuracy. (default = 10^-2)</para></listitem></varlistentry>
+   <varlistentry><term>tolabs :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the absolute tolerance on the accuracy. (default = 10^-2)</para></listitem></varlistentry>
+   <varlistentry><term>factsig :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the multiplier of the standard deviation used in the stopping rule. (default = 2)</para></listitem></varlistentry>
+   <varlistentry><term>randgen :</term>
+      <listitem><para> a function, the random number generator. (default = grand)</para></listitem></varlistentry>
+   <varlistentry><term>verbose :</term>
+      <listitem><para> a 1 x 1 matrix of boolean, set to %t to enable verbose messages. (default = %f)</para></listitem></varlistentry>
+   <varlistentry><term>integr :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
+   <varlistentry><term>accur :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the estimated error on the integral.</para></listitem></varlistentry>
+   <varlistentry><term>varf :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the variance.</para></listitem></varlistentry>
+   <varlistentry><term>evalf :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the actual number of calls to the function.</para></listitem></varlistentry>
+   <varlistentry><term>iter :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the number of loops in the algorithm</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+The algorithm uses a Monte-Carlo method to estimate the integral.
+It tries to minimize the number of calls to the function, while maintaining good
+performance using vectorization.
+The performance is achieved by calling the function and giving
+it never less than minevalf experiments to perform by call.
+Minimization of the number of calls is achieved by trying
+to get the expected accuracy with the lowest possible
+amount of calls to the function, never exceeding maxevalf
+total function calls.
+   </para>
+   <para>
+If an optional input argument is equal to the empty matrix, it
+is set to its default value.
+   </para>
+   <para>
+The function should have header y = func( m , n , x ) where m is a floating point
+integer representing the number of experiments to perform and
+x is a m x n matrix of doubles.
+The uniform random number generator must have header y = randgen ( m , n ) where
+m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
+and y is a m x n matrix of doubles in the interval [0,1].
+   </para>
+   <para>
+On output, the number of calls to the function, evalf, is between minevalf and maxevalf.
+In order to get good performance, the number of calls to the function is generally
+not lower than minevalf.
+   </para>
+   <para>
+The error is estimated as accur = varf * stdy / sqrt(evalf), where stdy is the standard
+deviation associated with the outputs of the function. The default value varf = 2
+ensures that the probability that the actual integral is in the interval [integr-accur,integr+accur]
+is greater than 95%. This is because the Monte-Carlo estimate follows a Normal (Laplace-Gauss) law,
+with variance variance(f)/sqrt(evalf). The probability 95% comes as the approximate probability
+that a normal variable is in the range [mu-2*sigma,mu+2*sigma].
+Larger values of the parameter varf will result in a tighter
+estimate of that probability, hence, a more accurate estimate of the integral.
+   </para>
+   <para>
+If the randgen input argument is the empty matrix, the grand function is used to produce
+the uniform random numbers.
+   </para>
+   <para>
+The algorithm stops if the condition accur &lt; tolrel * integr + tolabs is met.
+The default value of tolrel and tolabs is 10^-2. This corresponds to the order of magnitude
+of the expected accuracy for a function with mean zero and variance one, if the number of simulations
+is equal to 10^4 and varf = 2 (in this case, we have 2 * 1 / sqrt(10^2) = 2.10^-2).
+   </para>
+   <para>
+TODO : add optionnal parameters for the function, for the random number generator
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin - 2010 - DIGITEO</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Methods of Numerical Integration", Second Edition, Philip Davis, Philip Rabinowitz, Dover, 2007,</para>
+   <para>GSL/src/monte/plain.c, "Gnu Scientific Library"</para>
+   <para>genz/software/fort77/mvtexoh.f/RCRUDE, "Crude Monte-Carlo Algorithm with simple antithetic variates and weighted results on restart", Alan Genz</para>
+</refsection>
+</refentry>

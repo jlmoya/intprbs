@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from intprb_muvblockupdate.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="intprb_muvblockupdate" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>intprb_muvblockupdate</refname><refpurpose>Update the mean and the variance of x, given the mean and the value of disjoint parts of x.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [ mu , v ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>na :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the number of values in xa</para></listitem></varlistentry>
+   <varlistentry><term>nb :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the number of values in xb</para></listitem></varlistentry>
+   <varlistentry><term>mua :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the mean of the matrix xa</para></listitem></varlistentry>
+   <varlistentry><term>mub :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the mean of the matrix xb</para></listitem></varlistentry>
+   <varlistentry><term>va :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the variance of the matrix xa, as the sum of squares divided by with na-1</para></listitem></varlistentry>
+   <varlistentry><term>vb :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the variance of the matrix xb, as the sum of squares divided by with nb-1</para></listitem></varlistentry>
+   <varlistentry><term>mu :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the mean of x, the union of xa and xb</para></listitem></varlistentry>
+   <varlistentry><term>v :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the sample variance, as a sum of squares divided by with n-1</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+The algorithm uses an updating scheme of the mean and the variance
+in order to update them block by block.
+It uses a decomposition of the array x into the two arrays xa and xb,
+with their associated means mua and mub and their variances va and vb.
+The purpose of the computation is to show that the mean and the
+variance can be computed without accessing to the whole array x at once.
+The routine has no direct use, since the vectorization used in the
+built-in variance function is faster.
+But it can be used as a template for other uses.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+xa = (1 : na)'
+na = size(xa,"*")
+xb = (11 : 20)'
+nb = size(xb,"*")
+mua = mean(xa)
+mub = mean(xb)
+va = variance(xa)
+vb = variance(xb)
+[ mu , v ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb )
+x = [xa' xb']'
+disp ( [ mean(x) mu ] )
+disp ( [ variance(x) v ] )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin - 2010 - DIGITEO</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>http://en.wikipedia.org/wiki/Algorithms_for_calculating_variance</para>
+</refsection>
+</refentry>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from intprb_crudeld.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="intprb_crudeld" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>intprb_crudeld</refname><refpurpose>Estimates a multidimensional integral using a Low Discrepancy sequence.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   integr = intprb_crudeld ( func , n )
+   integr = intprb_crudeld ( func , n , ldseq )
+   integr = intprb_crudeld ( func , n , ldseq , callf )
+   integr = intprb_crudeld ( func , n , ldseq , callf , lowb )
+   integr = intprb_crudeld ( func , n , ldseq , callf , lowb , uppb )
+   [ integr , evalf ] = intprb_crudeld ( ... )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>func :</term>
+      <listitem><para> the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.</para></listitem></varlistentry>
+   <varlistentry><term>n:</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
+   <varlistentry><term>ldseq :</term>
+      <listitem><para> a 1 x 1 matrix of strings, the name of the sequence (Default = "sobol").</para></listitem></varlistentry>
+   <varlistentry><term>callf :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e3)</para></listitem></varlistentry>
+   <varlistentry><term>lowb :</term>
+      <listitem><para> a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))</para></listitem></varlistentry>
+   <varlistentry><term>uppb :</term>
+      <listitem><para> a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))</para></listitem></varlistentry>
+   <varlistentry><term>randgen :</term>
+      <listitem><para> a function, the random number generator. (default = grand)</para></listitem></varlistentry>
+   <varlistentry><term>integr :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
+   <varlistentry><term>evalf :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the actual number of function evaluations. We have evalf &lt;= callf.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+The algorithm uses a crude Low Discrepancy sequence to estimate the integral.
+The "lowdisc" module must be installed to use this function.
+To install this module, run
+   </para>
+   <para>
+atomsInstall("lowdisc")
+   </para>
+   <para>
+then restart Scilab.
+   </para>
+   <para>
+The function should have header y = func( m , n , x ) where
+n is a floating point representing the spatial dimension,
+m is a floating point integer representing the number of experiments to perform and
+x is a m x n matrix of doubles.
+   </para>
+   <para>
+It might happen that the function requires additionnal
+arguments to be evaluated.
+In this case, we can use the following feature.
+The function func can also be a list, with header y = f ( m , n , x , a1 , a2 , ... ).
+In this case the func variable should hold the list (f,a1,a2,...) and the
+input arguments a1, a2, will be automatically be appended at the
+end of the calling sequence of rg.
+   </para>
+   <para>
+Some low discrepancy sequences have an optimal number of experiments,
+which may be different from callf.
+This number allows to reduce the discrepancy of the sequence.
+When this optimal number is known, it is used, based on the "suggest" functions
+provided in the Low Discrepancy module.
+The output parameter evalf is the largest integer lower than callf which
+allows to get such an optimum discrepancy.
+   </para>
+   <para>
+If an optional input argument is equal to the empty matrix, it
+is set to its default value.
+   </para>
+   <para>
+TODO : add a configurable low discrepancy sequence - ldseq might be a list,
+where the first element is a function and remaining elements are input arguments.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// A basic example
+function r = sumfunction (m,n,x)
+// sum of n variables
+// Expectation = 0, Variance = 1
+v = n/12
+e = n/2
+r = sqrt(1/v) * (sum(x,"c") - e)
+endfunction
+grand("setsd",123456);
+n = 10;
+integr = intprb_crudeld ( sumfunction , n )
+
+// Customize the bounds
+// integral_10^30 sqrt(x)  = 88.46266043324404
+// E(f) = integral_10^30 sqrt(x)  * 1/20 = 4.423133021662201
+// V(f) = integral_10^30 (sqrt(x) - 4.423133021662201 )^2 * 1/20 = 0.4358942726814049
+function r = sqrtfunction (m,n,x)
+r = sqrt(x)
+endfunction
+grand("setsd",123456);
+n = 1;
+callf = [];
+lowb = 10;
+uppb = 30;
+integr = intprb_crudeld ( sqrtfunction , n , callf , lowb , uppb )
+
+// Customize the random number generator
+function r = shragerand ( m , n )
+global shrageseed
+r = zeros(m,n)
+for k = 1 : m
+for i = 1 : n
+[ value , shrageseed ] = intprb_shragerandom ( shrageseed );
+r(k,i) = value
+end
+end
+endfunction
+global shrageseed;
+shrageseed = 123456;
+n = 3;
+callf = 100;
+lowb = [];
+uppb = [];
+integr = intprb_crudeld ( sumfunction , n , callf , lowb , uppb , shragerand )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin - 2010 - DIGITEO</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Methods of Numerical Integration", Second Edition, Philip Davis, Philip Rabinowitz, Dover, 2007,</para>
+   <para>GSL/src/monte/plain.c, "Gnu Scientific Library"</para>
+   <para>genz/software/fort77/mvtexoh.f/RCRUDE, "Crude Monte-Carlo Algorithm with simple antithetic variates and weighted results on restart", Alan Genz</para>
+</refsection>
+</refentry>

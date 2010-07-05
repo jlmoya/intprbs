@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 24-Jun-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -27,7 +27,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   v = intprb_getvariance ( n , nprob )
+   v = intprb_getvariance ( n , p , nprob )
    
    </synopsis>
 </refsynopsisdiv>
@@ -37,6 +37,8 @@
    <variablelist>
    <varlistentry><term>n:</term>
       <listitem><para> a floating point integer, the dimension of the space</para></listitem></varlistentry>
+   <varlistentry><term>p:</term>
+      <listitem><para> a floating point matrix, the parameters of the problem</para></listitem></varlistentry>
    <varlistentry><term>nprob:</term>
       <listitem><para> the problem number</para></listitem></varlistentry>
    <varlistentry><term>v:</term>
@@ -49,6 +51,9 @@
    <para>
 It is an interface function which calls the function getfunc (which selects
 appropriate test fuction based on nprob).
+If the variance is known, the returned value of v is unity.
+If the variance is unknown, the returned value of v is the empty matrix.
+For Genz's functions, the variance is unknown.
    </para>
    <para>
 </para>

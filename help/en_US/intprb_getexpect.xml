@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 24-Jun-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -51,6 +51,7 @@
    <para>
 It is an interface function which calls the function getfunc (which selects
 appropriate test function based on nprob).
+Currently, all functions are designed to have a zero integral.
    </para>
    <para>
 </para>

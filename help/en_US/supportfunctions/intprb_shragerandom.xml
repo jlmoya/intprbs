@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 24-Jun-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -51,6 +51,10 @@ A = 16807 and M = 2^31 - 1 = 2147483647.
 Schrage states that the generator is full cycle, with period M.
 The implementation may be slower than Park and Miller's "Good ones are hard to find".
 Genz uses the seed = 123456.
+   </para>
+   <para>
+This function is used in Genz's problem, for the computation
+of the parameters of the function.
    </para>
    <para>
 </para>

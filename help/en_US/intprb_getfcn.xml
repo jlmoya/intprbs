@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 24-Jun-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -27,7 +27,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   f=intprb_getfcn(n,m,x,nprob)
+   f=intprb_getfcn(m,n,x,nprob)
    
    </synopsis>
 </refsynopsisdiv>
@@ -35,10 +35,10 @@
 <refsection>
    <title>Parameters</title>
    <variablelist>
-   <varlistentry><term>n:</term>
-      <listitem><para> a floating point integer, the dimension of the space</para></listitem></varlistentry>
    <varlistentry><term>m:</term>
       <listitem><para> a floating point integer, the number of experiments</para></listitem></varlistentry>
+   <varlistentry><term>n:</term>
+      <listitem><para> a floating point integer, the dimension of the space</para></listitem></varlistentry>
    <varlistentry><term>x:</term>
       <listitem><para> a m x n matrix of doubles, the point where to compute f.</para></listitem></varlistentry>
    <varlistentry><term>p:</term>
@@ -67,14 +67,14 @@ appropriate test fuction based on nprob).
 nprob = 1
 [n,p] = intprb_getsetup(nprob)
 x = ones(1,n)
-f = intprb_getfcn(n,m,x,p,nprob)
+f = intprb_getfcn(m,n,x,p,nprob)
 
 // Get function value for randomized experiments for Sum test case
 nprob = 1
 [n,p] = intprb_getsetup(nprob)
 m = 10
 x = grand(m,n,"def")
-f = intprb_getfcn(n,m,x,p,nprob)
+f = intprb_getfcn(m,n,x,p,nprob)
 // Print summary statistics
 [min(f) max(f) mean(f) st_deviation(f)]
 
@@ -85,7 +85,7 @@ e = intprb_getexpect(n,p,nprob)
 v = intprb_getvariance(n,p,nprob)
 for m = logspace(3,5,7)
 x = grand(m,n,"def");
-f = intprb_getfcn(n,m,x,p,nprob);
+f = intprb_getfcn(m,n,x,p,nprob);
 meanm = mean(f);
 varm = variance(f);
 mprintf("%10d %+7.5f %.7f %.7f\n",m,meanm,varm,varm/m);

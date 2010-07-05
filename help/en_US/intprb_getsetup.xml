@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 24-Jun-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -51,6 +51,9 @@ This function returns the dimension n and the parameters p of the problem.
 A problem may have no parameter : in this case, we return p=[].
 If a problem has parameters, then p is a non empty matrix filled
 with values. The number of values depends on the problem.
+In fact, the variable p is empty for most problems: currently,
+only the problems associated with Genz functions store non empty
+parameter p.
    </para>
    <para>
 </para>

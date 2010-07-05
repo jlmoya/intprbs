@@ -49,11 +49,11 @@ endfunction
 ////////////////////////////////////////
 
 x = 1 : 10
-[ n , mu , v ] = intprb_muvstepstart ( );
+[ n , mu , var ] = intprb_muvstepstart ( );
 for i = 1 : 10
-  [ n , mu , v ] = intprb_muvstepupdate ( n , mu , v , x(i) );
+  [ n , mu , var ] = intprb_muvstepupdate ( n , mu , var , x(i) );
 end
-[ n , mu , v ] = intprb_muvstepstop ( n , mu , v );
+[ n , mu , var ] = intprb_muvstepstop ( n , mu , var );
 assert_close ( mean(x) , mu , %eps );
-assert_close ( variance(x) , v , %eps );
+assert_close ( variance(x) , var , %eps );
 

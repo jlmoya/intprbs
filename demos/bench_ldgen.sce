@@ -9,15 +9,31 @@
 callf = 1000;
 n = 4;
 seqmat = lowdisc_methods ();
-mprintf("%-20s %10s %10s %10s\n","Name","Eval f", "Time (s)", "T/10^3 Nb")
+mprintf("%-20s %10s %10s %10s\n","Name","Eval f", "Time (s)", "T/10^6 Nb")
 k = 0;
 for ldseq = seqmat'
   k = k + 1;
   t1 = timer();
-  [ evalf , u ] = ldgen ( callf , n , ldseq );
+  [ evalf , u ] = intprb_ldgen ( callf , n , ldseq );
   perf(k) = timer();
-  bynb(k) = 1.e3 * perf(k) / (n * evalf);
-  mprintf("%-20s %10d %10f %10f\n",ldseq,evalf,perf(k),bynb(k))
+  bynb(k) = 1.e6 * perf(k) / (n * evalf);
+  mprintf("%-20s %10d %10.3f %10.1f\n",ldseq,evalf,perf(k),bynb(k))
+end
+// Add random number generators for comparison
+for rngen = [ "mt", "kiss", "clcg2", "clcg4", "urand", "fsultra" ]
+  k = k + 1;
+  grand ( "setgen" , rngen );
+  t1 = timer();
+  u = grand ( callf , n , "def" );
+  perf(k) = timer();
+  bynb(k) = 1.e6 * perf(k) / (n * evalf);
+  mprintf("%-20s %10d %10.3f %10.1f\n",rngen,callf,perf(k),bynb(k))
 end
 
+//
+// Load this script into the editor
+//
+filename = "bench_ldgen.sce";
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 

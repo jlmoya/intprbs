@@ -214,6 +214,10 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
     // Macro or compiled macro
     u = randgen ( callf , n );
   end
+  if ( size(u) <> [callf n] ) then
+    msg = msprintf(gettext("%s: Error: The expected shape of u from the random number generator is [%d,%d], while computed shape is [%d,%d].") , "intprb_crudemc",callf,n,size(u,"r"),size(u,"c"));
+    error ( msg )
+  end
   x = ones(callf,1) * lowb' + (ones(callf,1) * (uppb - lowb)') .*u;
   if ( type(func)==15 ) then  
     // List or tlist

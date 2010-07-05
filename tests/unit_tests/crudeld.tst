@@ -71,16 +71,21 @@ stacksize("max")
 //
 // Test with default settings
 dim_num = 10;
-[ integr , evalf ] = intprb_crudeld ( sumfunction , dim_num );
+integr = intprb_crudeld ( sumfunction , dim_num );
 assert_close ( integr , 0 , 1.e-1 );
-assert_equal ( evalf > 100 , %t );
+//
+// Customize ldseq
+dim_num = 10;
+ldseq = "haltonf";
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
+assert_close ( integr , 0 , 1.e-1 );
 //
 // Customize callf
 dim_num = 10;
-callf = 1.e5;
-[ integr , evalf ] = intprb_crudeld ( sumfunction , dim_num , callf );
+ldseq = [];
+callf = 1.e4;
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf );
 assert_close ( integr , 0 , 1.e-2 );
-assert_equal ( evalf > 100 , %t );
 //
 // Test with customized bounds
 // integral_10^30 sqrt(x)  = 88.46266043324404
@@ -91,12 +96,11 @@ function r = sqrtfunction (m,n,x)
 endfunction
 dim_num = 1;
 callf = [];
+ldseq = [];
 lowb = 10;
 uppb = 30;
-[ integr , evalf ] = intprb_crudeld ( sqrtfunction , dim_num , callf , lowb , uppb );
-assert_close ( integr , 88.462660433244027 , 1.e-2 );
-assert_equal ( accur < 2.e-1 , %t );
-assert_close ( varf , 0.4358942726814049 , 1.e-1 );
+integr = intprb_crudeld ( sqrtfunction , dim_num , ldseq , callf , lowb , uppb );
+assert_close ( integr , 88.462660433244027 , 1.e-6 );
 
 //
 // Customize the function :
@@ -105,12 +109,46 @@ function r = sumfunction2 (m,n,x,e,v)
     r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
 dim_num = 3;
-callf = 1000;
-lowb = [];
-uppb = [];
 func = list(sumfunction2,dim_num/2,dim_num/12);
-[ integr , evalf ] = intprb_crudeld ( sumfunction , dim_num );
+integr = intprb_crudeld ( sumfunction , dim_num );
+assert_close ( integr , 0 , 1.e-3 );
+//
+// Try all possible sequences
+dim_num = 10;
+callf = 10;
+for ldseq = lowdisc_methods()'
+  mprintf("Checking sequence %s\n",ldseq)
+  integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf );
+end
+
+//
+// Customize the Low Discrepancy sequence 
+function u = shragerand ( m , n )
+  global shrageseed
+  u = zeros(m,n)
+  for k = 1 : m
+    for i = 1 : n
+      [ value , shrageseed ] = intprb_shragerandom ( shrageseed );
+      u(k,i) = value
+    end
+  end
+endfunction
+global shrageseed;
+shrageseed = 123456;
+dim_num = 3;
+callf = 1000;
+integr = intprb_crudeld ( sumfunction , dim_num , shragerand );
 assert_close ( integr , 0 , 1.e-1 );
-assert_equal ( accur < 1.e-1 , %t );
-assert_close ( varf , 1 , 1.e-1 );
+
+//
+// Customize randgen, which has additionnal parameters
+function u = mygen ( m , n , seed , gentype )
+  grand ( "setgen" , gentype )
+  grand ( "setsd" , seed )
+  u = grand ( m , n , "def" )
+endfunction
+dim_num = 3;
+ldseq = list(mygen,123456,"urand");
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
+assert_close ( integr , 0 , 1.e-1 );
 

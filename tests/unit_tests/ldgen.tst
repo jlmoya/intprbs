@@ -49,25 +49,59 @@ endfunction
 ////////////////////////////////////////
 
 //
+// Generate more than 100 points from a LD sequence in dimension 4
+callf = 100;
+n = 4;
+[ evalf , u ] = intprb_ldgen ( callf , n );
+assert_equal ( evalf>=callf , %t );
+assert_equal ( size(u) , [evalf n] );
+assert_equal ( and(u>=0 & u<=1) , %t );
+
+//
 // Generate more than 100 points from a Halton sequence in dimension 4
 callf = 100;
 n = 4;
 ldseq = "halton";
-[ evalf , u ] = ldgen ( callf , n , ldseq );
-assert_equal ( evalf , 10 );
+[ evalf , u ] = intprb_ldgen ( callf , n , ldseq );
+assert_equal ( evalf>=callf , %t );
+assert_equal ( size(u) , [evalf n] );
+assert_equal ( and(u>=0 & u<=1) , %t );
+
+//
+// Check strict
+callf = 100;
+n = 4;
+ldseq = "halton";
+strict = %t;
+[ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict );
+assert_equal ( evalf , callf );
+assert_equal ( size(u) , [evalf n] );
+assert_equal ( and(u>=0 & u<=1) , %t );
+
+//
+// Check verbose
+callf = 100;
+n = 4;
+ldseq = [];
+strict = [];
+verbose = %t;
+[ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict , verbose );
+assert_equal ( evalf >= callf , %t );
 assert_equal ( size(u) , [evalf n] );
 assert_equal ( and(u>=0 & u<=1) , %t );
 
 // Check all sequences
-callf = 100;
-n = 4;
+callf = 10;
+n = 2;
+strict = %f;
 seqmat = lowdisc_methods ();
 for ldseq = seqmat'
   mprintf("Checking sequence %s\n",ldseq)
-  [ evalf , u ] = ldgen ( callf , n , ldseq );
+  [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict );
   assert_equal ( evalf >= callf , %t );
   assert_equal ( size(u) , [evalf n] );
   assert_equal ( and(u>=0 & u<=1) , %t );
 end
+
 
 

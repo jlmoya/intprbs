@@ -49,16 +49,16 @@ assert_equal ( computed , 10 );
 option = 7;
 nprob = 1;
 n=intprb_getfunc([],[],[],[],nprob,4);
-computed=intprb_getfunc(n,[],[],[],nprob,option);
+computed=intprb_getfunc([],n,[],[],nprob,option);
 assert_equal ( computed , [] );
 // Get f at x for Sum test case
 p=intprb_getfunc([],[],[],[],nprob,4);
-p=intprb_getfunc(n,[],[],[],nprob,7);
+p=intprb_getfunc([],n,[],[],nprob,7);
 m = 5;
 x = grand(m,n,"def");
 option = 1;
 nprob = 1;
-f=intprb_getfunc(n,m,x,p,nprob,option);
+f=intprb_getfunc(m,n,x,p,nprob,option);
 assert_equal ( size(f) , [m 1] );
 // Get expectation for Sum test case
 n = 10;
@@ -67,7 +67,7 @@ x = [];
 p = [];
 option = 2;
 nprob = 1;
-e=intprb_getfunc(n,m,x,p,nprob,option);
+e=intprb_getfunc(m,n,x,p,nprob,option);
 assert_equal ( e , 0 );
 // Get variance for Sum test case
 n = 10;
@@ -76,7 +76,7 @@ x = [];
 p = [];
 option = 3;
 nprob = 1;
-computed=intprb_getfunc(n,m,x,p,nprob,option);
+computed=intprb_getfunc(m,n,x,p,nprob,option);
 assert_equal ( computed , 1 );
 // See if the problem has variable size
 n = [];
@@ -85,7 +85,7 @@ x = [];
 p = [];
 option = 6;
 nprob = 1;
-computed=intprb_getfunc(n,m,x,p,nprob,option);
+computed=intprb_getfunc(m,n,x,p,nprob,option);
 assert_equal ( computed , %t );
 // Get full name
 n = [];
@@ -94,5 +94,5 @@ x = [];
 p = [];
 option = 5;
 nprob = 1;
-computed=intprb_getfunc(n,m,x,p,nprob,option);
+computed=intprb_getfunc(m,n,x,p,nprob,option);
 assert_equal ( computed , "Sum of X" );

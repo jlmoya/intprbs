@@ -175,8 +175,9 @@ funmat = [
   "intprb_muvblockupdate"
   "intprb_crudemc"
   "intprb_getcrudemc"
-  "intprb_crudeld"
   "intprb_ldgen"
+  "intprb_crudeld"
+  "intprb_getcrudeld"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";

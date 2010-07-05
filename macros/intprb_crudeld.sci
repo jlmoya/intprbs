@@ -2,7 +2,7 @@
 //
 // This file must be used under the terms of the GNU LGPL license.
 
-function [ integr , evalf ] = intprb_crudeld ( varargin )
+function integr = intprb_crudeld ( varargin )
   // Estimates a multidimensional integral using a Low Discrepancy sequence.
   //
   // Calling Sequence
@@ -11,18 +11,15 @@ function [ integr , evalf ] = intprb_crudeld ( varargin )
   //   integr = intprb_crudeld ( func , n , ldseq , callf )
   //   integr = intprb_crudeld ( func , n , ldseq , callf , lowb )
   //   integr = intprb_crudeld ( func , n , ldseq , callf , lowb , uppb )
-  //   [ integr , evalf ] = intprb_crudeld ( ... )
   //
   // Parameters
   //   func : the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.
   //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
-  //   ldseq : a 1 x 1 matrix of strings, the name of the sequence (Default = "sobol").
+  //   ldseq : a 1 x 1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list.
   //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e3)
   //   lowb : a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))
   //   uppb : a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))
-  //   randgen : a function, the random number generator. (default = grand)
   //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
-  //   evalf : a 1 x 1 matrix of floating point integers, the actual number of function evaluations. We have evalf <= callf.
   //
   // Description
   // The algorithm uses a crude Low Discrepancy sequence to estimate the integral.
@@ -46,19 +43,20 @@ function [ integr , evalf ] = intprb_crudeld ( varargin )
   // input arguments a1, a2, will be automatically be appended at the 
   // end of the calling sequence of rg.
   //
-  // Some low discrepancy sequences have an optimal number of experiments,
-  // which may be different from callf. 
-  // This number allows to reduce the discrepancy of the sequence.
-  // When this optimal number is known, it is used, based on the "suggest" functions
-  // provided in the Low Discrepancy module.
-  // The output parameter evalf is the largest integer lower than callf which 
-  // allows to get such an optimum discrepancy.
-  //
   // If an optional input argument is equal to the empty matrix, it 
   // is set to its default value.
   //
-  // TODO : add a configurable low discrepancy sequence - ldseq might be a list, 
-  // where the first element is a function and remaining elements are input arguments.
+  // The low discrepancy generator may also be a function, with header u = ldseq ( m , n ) where 
+  // m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
+  // and u is a m x n matrix of doubles in the interval [0,1].
+  //
+  // It might happen that the low discrepancy generator requires additionnal 
+  // arguments to be evaluated.
+  // In this case, we can use the following feature.
+  // The function ldseq can also be a list, with header u = rg ( m , n , a1 , a2 , ... ).
+  // In this case the ldseq variable should hold the list (rg,a1,a2,...) and the 
+  // input arguments a1, a2, will be automatically be appended at the 
+  // end of the calling sequence of rg.
   //
   // Examples
   // // A basic example
@@ -69,9 +67,13 @@ function [ integr , evalf ] = intprb_crudeld ( varargin )
   //   e = n/2
   //   r = sqrt(1/v) * (sum(x,"c") - e)
   // endfunction
-  // grand("setsd",123456);
   // n = 10;
   // integr = intprb_crudeld ( sumfunction , n )
+  //
+  // // Customize the Low Discrepancy sequence
+  // dim_num = 10;
+  // ldseq = "haltonf";
+  // integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
   //
   // // Customize the bounds
   // // integral_10^30 sqrt(x)  = 88.46266043324404
@@ -80,31 +82,40 @@ function [ integr , evalf ] = intprb_crudeld ( varargin )
   // function r = sqrtfunction (m,n,x)
   //   r = sqrt(x)
   // endfunction
-  // grand("setsd",123456);
   // n = 1;
   // callf = [];
+  // ldseq = [];
   // lowb = 10;
   // uppb = 30;
-  // integr = intprb_crudeld ( sqrtfunction , n , callf , lowb , uppb )
+  // integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , lowb , uppb )
   //
-  // // Customize the random number generator
-  // function r = shragerand ( m , n )
+  // // Customize the low Discrepancy sequence.
+  // // Uses our own generator (here, a basic random number generator).
+  // function u = shragerand ( m , n )
   //   global shrageseed
-  //   r = zeros(m,n)
+  //   u = zeros(m,n)
   //   for k = 1 : m
   //     for i = 1 : n
   //       [ value , shrageseed ] = intprb_shragerandom ( shrageseed );
-  //       r(k,i) = value
+  //       u(k,i) = value
   //     end
   //   end
   // endfunction
   // global shrageseed;
   // shrageseed = 123456;
-  // n = 3;
-  // callf = 100;
-  // lowb = [];
-  // uppb = [];
-  // integr = intprb_crudeld ( sumfunction , n , callf , lowb , uppb , shragerand )
+  // dim_num = 3;
+  // callf = 1000;
+  // integr = intprb_crudeld ( sumfunction , dim_num , shragerand )
+  //
+  // // Customize randgen, which has additionnal parameters.
+  // function u = mygen ( m , n , seed , gentype )
+  //   grand ( "setgen" , gentype )
+  //   grand ( "setsd" , seed )
+  //   u = grand ( m , n , "def" )
+  // endfunction
+  // dim_num = 3;
+  // ldseq = list(mygen,123456,"urand");
+  // integr = intprb_crudeld ( sumfunction , dim_num , ldseq )
   //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
@@ -148,6 +159,10 @@ function [ integr , evalf ] = intprb_crudeld ( varargin )
   end
   //
   // Check input arguments
+  assert_type ( n , "n" , 2 , "constant" )
+  assert_type ( callf , "callf" , 4 , "constant" )
+  assert_type ( lowb , "lowb" , 5 , "constant" )
+  assert_type ( uppb , "uppb" , 6 , "constant" )
   if ( n < 1 ) then
     errmsg = msprintf(gettext("%s: Unexpected number of dimensions : %d provided while a positive number is expected."), "intprb_crudeld", n);
     error(errmsg)
@@ -156,8 +171,8 @@ function [ integr , evalf ] = intprb_crudeld ( varargin )
     errmsg = msprintf(gettext("%s: Unexpected number of function calls : %d provided while a positive number is expected."), "intprb_crudeld", callf);
     error(errmsg)
   end
-  if ( typeof(ldseq) <> "string" ) then
-    errmsg = msprintf(gettext("%s: Unexpected randgen : a function or list is expected, but current type is %s."), "intprb_crudeld",typeof(randgen));
+  if ( and ( typeof(ldseq) <> [ "string" "function" "list" ] ) ) then
+    errmsg = msprintf(gettext("%s: Unexpected ldseq : a string or function is expected, but current type is %s."), "intprb_crudeld",typeof(ldseq));
     error(errmsg)
   end
   if ( and ( type(func) <> [ 11 13 15 ] ) ) then
@@ -173,58 +188,22 @@ function [ integr , evalf ] = intprb_crudeld ( varargin )
   end
   //
   // Generate the experiments
-  lds = lowdisc_new(ldseq);
-  lds = lowdisc_configure(lds,"-dimension",n);
-  select ldseq
-  case "fauref"
-    base = lowdisc_get(lds,"-faurefprime");
-  case "faure"
-    base = lowdisc_get(lds,"-faureprime");
-  case "halton"
-    // Nothing to do
-  case "haltonf"
-    // Nothing to do
-  case "niederreiter-base-2"
-    base = 2
-  case "niederreiterf"
-    base = lowdisc_niederbase ( n );
-  case "reversehalton"
-    // Nothing to do
-  case "reversehaltonf"
-    // Nothing to do
-  case "sobol"
-    // Nothing to do
-  case "sobolf"
-    // Nothing to do
-  else
-    lds = lowdisc_destroy(lds);
-    msg = msprintf(gettext("%s: Cannot compute base: Unexpected sequence %s.") , "intprb_crudeld",ldseq);
-    error ( msg )
-  end
-  if ( or ( ldseq == [ "faure" "fauref" ] ) ) then
-    [evalf,skip,leap] = lowdisc_fauresuggest ( n , base , callf )
-  elseif ( or ( ldseq == [ "halton" "haltonf" ] ) ) then
-    [evalf,skip,leap] = lowdisc_haltonsuggest ( n , callf )
-  elseif ( or ( ldseq == [ "niederreiter-base-2" "niederreiterf" ] ) ) then
-    [evalf,skip,leap] = lowdisc_niedersuggest ( n , base , callf )
-  elseif ( or ( ldseq == [ "reversehalton" "reversehaltonf" ] ) ) then
-    // No parameter
+  if ( typeof(ldseq) == "string" ) then
+    strict = %t;
+    [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict );
+  elseif ( type(ldseq)==13 | type(ldseq)==11 ) then
+    u = ldseq ( callf , n );
     evalf = callf
-    skip = 0
-    leap = 0
-  elseif ( or ( ldseq == [ "sobol" "sobolf" ] ) ) then
-    purpose = 1
-    [evalf,skip,leap] = lowdisc_sobolsuggest ( n , callf , purpose )
   else
-    lds = lowdisc_destroy(lds);
-    msg = msprintf(gettext("%s: Cannot compute [evalf,skip,leap] Unexpected sequence %s.") , "intprb_crudeld",ldseq);
+    // List or tlist
+    evalf = callf
+    R = ldseq(1); 
+    u = R ( callf , n , ldseq(2:$)); 
+  end
+  if ( size(u) <> [callf n] ) then
+    msg = msprintf(gettext("%s: Error: The expected shape of u from the random number generator is [%d,%d], while computed shape is [%d,%d].") , "intprb_crudeld",callf,n,size(u,"r"),size(u,"c"));
     error ( msg )
   end
-  lds = lowdisc_configure(lds,"-skip",skip);
-  lds = lowdisc_configure(lds,"-leap",leap);
-  lds = lowdisc_startup (lds);
-  [lds,u]=lowdisc_next(lds,evalf);
-  lds = lowdisc_destroy(lds);
   //
   x = ones(evalf,1) * lowb' + (ones(evalf,1) * (uppb - lowb)') .*u;
   if ( type(func)==15 ) then
@@ -247,4 +226,11 @@ function [ integr , evalf ] = intprb_crudeld ( varargin )
   integr = volume * mu
 endfunction
 
+// Generates an error if the given variable is not of expected type
+function assert_type ( var , varname , ivar , expectedtype )
+  if ( typeof ( var ) <> expectedtype ) then
+    errmsg = msprintf(gettext("%s: Expected %s variable for variable %s at input #%d, but got %s instead."),"assert_typereal", expectedtype,varname , ivar , typeof(var) );
+    error(errmsg);
+  end
+endfunction
 

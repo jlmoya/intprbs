@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from intprb_getcrudeld.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="intprb_getcrudeld" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>intprb_getcrudeld</refname><refpurpose>Uses a crude Quasi Monte-Carlo to estimate the integral.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [ integr , accur , varf ] = intprb_getcrudeld ( nprob , n , p , callf )
+   [ integr , accur , varf ] = intprb_getcrudeld ( nprob , n , p , callf , ldseq )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>nprob:</term>
+      <listitem><para> the problem number</para></listitem></varlistentry>
+   <varlistentry><term>n:</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
+   <varlistentry><term>p:</term>
+      <listitem><para> a floating point matrix, the parameters of the problem</para></listitem></varlistentry>
+   <varlistentry><term>callf :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)</para></listitem></varlistentry>
+   <varlistentry><term>ldseq :</term>
+      <listitem><para> a 1 x 1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods().</para></listitem></varlistentry>
+   <varlistentry><term>integr :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
+   <varlistentry><term>accur :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the estimated error on the integral.</para></listitem></varlistentry>
+   <varlistentry><term>varf :</term>
+      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the variance of f.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Uses a crude Quasi Monte-Carlo to approximate the integral corresponding
+to the nprob problem.
+The computation is based on a Low Discrepancy sequence.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+nprob = 1;
+[n,p] = intprb_getsetup(nprob);
+callf = 1.e4;
+[ integr , accur , varf ] = intprb_getcrudeld ( nprob , n , p , callf )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>2010 - Michael Baudin (Scilab version)</member>
+   </simplelist>
+</refsection>
+</refentry>

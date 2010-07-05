@@ -32,7 +32,6 @@
    integr = intprb_crudeld ( func , n , ldseq , callf )
    integr = intprb_crudeld ( func , n , ldseq , callf , lowb )
    integr = intprb_crudeld ( func , n , ldseq , callf , lowb , uppb )
-   [ integr , evalf ] = intprb_crudeld ( ... )
    
    </synopsis>
 </refsynopsisdiv>
@@ -45,19 +44,15 @@
    <varlistentry><term>n:</term>
       <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>ldseq :</term>
-      <listitem><para> a 1 x 1 matrix of strings, the name of the sequence (Default = "sobol").</para></listitem></varlistentry>
+      <listitem><para> a 1 x 1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list.</para></listitem></varlistentry>
    <varlistentry><term>callf :</term>
       <listitem><para> a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e3)</para></listitem></varlistentry>
    <varlistentry><term>lowb :</term>
       <listitem><para> a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))</para></listitem></varlistentry>
    <varlistentry><term>uppb :</term>
       <listitem><para> a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))</para></listitem></varlistentry>
-   <varlistentry><term>randgen :</term>
-      <listitem><para> a function, the random number generator. (default = grand)</para></listitem></varlistentry>
    <varlistentry><term>integr :</term>
       <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
-   <varlistentry><term>evalf :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the actual number of function evaluations. We have evalf &lt;= callf.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -90,21 +85,22 @@ input arguments a1, a2, will be automatically be appended at the
 end of the calling sequence of rg.
    </para>
    <para>
-Some low discrepancy sequences have an optimal number of experiments,
-which may be different from callf.
-This number allows to reduce the discrepancy of the sequence.
-When this optimal number is known, it is used, based on the "suggest" functions
-provided in the Low Discrepancy module.
-The output parameter evalf is the largest integer lower than callf which
-allows to get such an optimum discrepancy.
-   </para>
-   <para>
 If an optional input argument is equal to the empty matrix, it
 is set to its default value.
    </para>
    <para>
-TODO : add a configurable low discrepancy sequence - ldseq might be a list,
-where the first element is a function and remaining elements are input arguments.
+The low discrepancy generator may also be a function, with header u = ldseq ( m , n ) where
+m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
+and u is a m x n matrix of doubles in the interval [0,1].
+   </para>
+   <para>
+It might happen that the low discrepancy generator requires additionnal
+arguments to be evaluated.
+In this case, we can use the following feature.
+The function ldseq can also be a list, with header u = rg ( m , n , a1 , a2 , ... ).
+In this case the ldseq variable should hold the list (rg,a1,a2,...) and the
+input arguments a1, a2, will be automatically be appended at the
+end of the calling sequence of rg.
    </para>
    <para>
 </para>
@@ -121,9 +117,13 @@ v = n/12
 e = n/2
 r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
-grand("setsd",123456);
 n = 10;
 integr = intprb_crudeld ( sumfunction , n )
+
+// Customize the Low Discrepancy sequence
+dim_num = 10;
+ldseq = "haltonf";
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
 
 // Customize the bounds
 // integral_10^30 sqrt(x)  = 88.46266043324404
@@ -132,31 +132,40 @@ integr = intprb_crudeld ( sumfunction , n )
 function r = sqrtfunction (m,n,x)
 r = sqrt(x)
 endfunction
-grand("setsd",123456);
 n = 1;
 callf = [];
+ldseq = [];
 lowb = 10;
 uppb = 30;
-integr = intprb_crudeld ( sqrtfunction , n , callf , lowb , uppb )
+integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , lowb , uppb )
 
-// Customize the random number generator
-function r = shragerand ( m , n )
+// Customize the low Discrepancy sequence.
+// Uses our own generator (here, a basic random number generator).
+function u = shragerand ( m , n )
 global shrageseed
-r = zeros(m,n)
+u = zeros(m,n)
 for k = 1 : m
 for i = 1 : n
 [ value , shrageseed ] = intprb_shragerandom ( shrageseed );
-r(k,i) = value
+u(k,i) = value
 end
 end
 endfunction
 global shrageseed;
 shrageseed = 123456;
-n = 3;
-callf = 100;
-lowb = [];
-uppb = [];
-integr = intprb_crudeld ( sumfunction , n , callf , lowb , uppb , shragerand )
+dim_num = 3;
+callf = 1000;
+integr = intprb_crudeld ( sumfunction , dim_num , shragerand )
+
+// Customize randgen, which has additionnal parameters.
+function u = mygen ( m , n , seed , gentype )
+grand ( "setgen" , gentype )
+grand ( "setsd" , seed )
+u = grand ( m , n , "def" )
+endfunction
+dim_num = 3;
+ldseq = list(mygen,123456,"urand");
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq )
 
    ]]></programlisting>
 </refsection>

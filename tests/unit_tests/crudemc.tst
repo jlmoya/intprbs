@@ -126,7 +126,7 @@ assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-1 );
 
 //
-// Customize randgen
+// Customize randgen, which has additionnal parameters
 function u = mygen ( m , n , seed , gentype )
   grand ( "setgen" , gentype )
   grand ( "setsd" , seed )

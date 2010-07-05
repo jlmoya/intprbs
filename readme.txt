@@ -53,9 +53,11 @@ DONE
  * switched n and m in monte carlo and crude monte carlo : all functions now take m (the number of rows of x), then n (the number of columns)
 
 
-Author
+Authors
 
 2010, Michael Baudin
+2007, John Burkardt
+1987, Alan Genz
 
 Licence
 

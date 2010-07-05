@@ -11,9 +11,14 @@ v = n/12
 e = n/2
 r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
-grand("setsd",123456);
 n = 10;
 integr = intprb_crudeld ( sumfunction , n )
+halt()   // Press return to continue
+ 
+// Customize the Low Discrepancy sequence
+dim_num = 10;
+ldseq = "haltonf";
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
 halt()   // Press return to continue
  
 // Customize the bounds
@@ -23,32 +28,42 @@ halt()   // Press return to continue
 function r = sqrtfunction (m,n,x)
 r = sqrt(x)
 endfunction
-grand("setsd",123456);
 n = 1;
 callf = [];
+ldseq = [];
 lowb = 10;
 uppb = 30;
-integr = intprb_crudeld ( sqrtfunction , n , callf , lowb , uppb )
+integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , lowb , uppb )
 halt()   // Press return to continue
  
-// Customize the random number generator
-function r = shragerand ( m , n )
+// Customize the low Discrepancy sequence.
+// Uses our own generator (here, a basic random number generator).
+function u = shragerand ( m , n )
 global shrageseed
-r = zeros(m,n)
+u = zeros(m,n)
 for k = 1 : m
 for i = 1 : n
 [ value , shrageseed ] = intprb_shragerandom ( shrageseed );
-r(k,i) = value
+u(k,i) = value
 end
 end
 endfunction
 global shrageseed;
 shrageseed = 123456;
-n = 3;
-callf = 100;
-lowb = [];
-uppb = [];
-integr = intprb_crudeld ( sumfunction , n , callf , lowb , uppb , shragerand )
+dim_num = 3;
+callf = 1000;
+integr = intprb_crudeld ( sumfunction , dim_num , shragerand )
+halt()   // Press return to continue
+ 
+// Customize randgen, which has additionnal parameters.
+function u = mygen ( m , n , seed , gentype )
+grand ( "setgen" , gentype )
+grand ( "setsd" , seed )
+u = grand ( m , n , "def" )
+endfunction
+dim_num = 3;
+ldseq = list(mygen,123456,"urand");
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq )
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

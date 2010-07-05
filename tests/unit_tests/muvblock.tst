@@ -58,10 +58,10 @@ mua = mean(xa);
 mub = mean(xb);
 va = variance(xa);
 vb = variance(xb);
-[ mu , v ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb );
+[ mu , var ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb );
 x = [xa' xb']';
 assert_close ( mean(x) , mu , %eps );
-assert_close ( variance(x) , v , %eps );
+assert_close ( variance(x) , var , %eps );
 
 //
 // Practical test case : an empty xa with a non-empty xb.
@@ -74,10 +74,10 @@ mua = 0;
 mub = mean(xb);
 va = 0;
 vb = variance(xb);
-[ mu , v ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb );
+[ mu , var ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb );
 x = [xa' xb']';
 assert_close ( mean(x) , mu , %eps );
-assert_close ( variance(x) , v , %eps );
+assert_close ( variance(x) , var , %eps );
 
 //
 // Ten loops to simulate a practical use.
@@ -88,17 +88,18 @@ assert_close ( variance(x) , v , %eps );
 grand("setsd",123456);
 n = 0;
 mu = 0;
-v = 0;
+var = 0;
 x = [];
 nb = 5;
 for k = 1 : 10
   xb = grand(nb,1,"def");
   mub = mean(xb);
   vb = variance(xb);
-  [ mu , v ] = intprb_muvblockupdate ( n , nb , mu , mub , v , vb );
+  [ mu , var ] = intprb_muvblockupdate ( n , nb , mu , mub , var , vb );
   x = [x' xb']';
   n = n + nb;
 end
 assert_close ( mean(x) , mu , %eps );
-assert_close ( variance(x) , v , 10 * %eps );
+assert_close ( variance(x) , var , 10 * %eps );
+
 

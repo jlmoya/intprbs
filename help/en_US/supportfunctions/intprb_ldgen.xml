@@ -27,7 +27,10 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [ evalf , u ] = intprb_ldgen ( n , callf , ldseq )
+   [ evalf , u ] = intprb_ldgen ( callf , n )
+   [ evalf , u ] = intprb_ldgen ( callf , n , ldseq )
+   [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict )
+   [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict , verbose )
    
    </synopsis>
 </refsynopsisdiv>
@@ -41,6 +44,10 @@
       <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>ldseq :</term>
       <listitem><para> a 1 x 1 matrix of strings, the name of the sequence.</para></listitem></varlistentry>
+   <varlistentry><term>strict :</term>
+      <listitem><para> a 1 x 1 matrix of boolean, set to %t to make so that evalf==callf. (default = %f)</para></listitem></varlistentry>
+   <varlistentry><term>verbose :</term>
+      <listitem><para> a 1 x 1 matrix of boolean, set to %t to enable verbose messages. (default = %f)</para></listitem></varlistentry>
    <varlistentry><term>evalf :</term>
       <listitem><para> a 1 x 1 matrix of floating point integers, the actual number of function evaluations. We have evalf &gt;= callf.</para></listitem></varlistentry>
    <varlistentry><term>u :</term>
@@ -53,8 +60,15 @@
    <para>
 In dimension n, generate more than callf experiments with
 low discrepancy sequence ldseq.
+   </para>
+   <para>
 Returns the number of suggested function evaluations evalf
 and the uniform numbers u in [0,1]^n.
+   </para>
+   <para>
+If strict is false, then the optimum number of simulations evalf is
+used. If strict is true, the number of simulations is equal to
+the required one, that is, we have evalf == callf.
    </para>
    <para>
 </para>

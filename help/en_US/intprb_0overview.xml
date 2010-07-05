@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+ * Ajouter ici d'éventuels commentaires sur le fichier XML
+-->
+<refentry version="5.0-subset Scilab" xml:id="intprb_overview" xml:lang="fr"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns4="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>Overview</refname>
+
+    <refpurpose>An overview of the Integration Test Problems toolbox.</refpurpose>
+  </refnamediv>
+
+  <refsection>
+    <title>Purpose</title>
+
+    <para>
+    The goal of this toolbox is to provide integration test problems
+    in order to test integration algorithms.
+    Each problem is provided as a function which takes a real argument x 
+    in the unit hypercube and returns a real output y=f(x).
+    </para>
+
+    <para>
+    All functions are defined in the unit hypercube <literal>[0,1]^n</literal>
+    where <literal>n</literal> is the number of variables.
+    In this special case, the volume of integration is equal to unity.
+    Hence, the expectation of <literal>f</literal> is
+    equal to the integral of the function.
+    </para>
+
+    <para>
+    See the provided demonstrations for sample examples of this library.
+    </para>
+
+  </refsection>
+
+  <refsection>
+    <title>Features</title>
+
+    <para>The current component has the following features : <itemizedlist>
+        <listitem>
+          <para>provides 23 functions,</para>
+        </listitem>
+
+        <listitem>
+          <para>all functions are defined in the unit hypercube <literal>[0,1]^n</literal>
+          where <literal>n</literal> is the number of variables,</para>
+        </listitem>
+
+        <listitem>
+          <para>provides the expectation and the variance of f when analytical formula is known,</para>
+        </listitem>
+
+        <listitem>
+          <para>function are vectorized, so that evaluating them is fast,</para>
+        </listitem>
+
+        <listitem>
+          <para>most functions can be used with arbitrary dimension.</para>
+        </listitem>
+
+      </itemizedlist> 
+    </para>
+
+  </refsection>
+
+  <refsection>
+    <title>Overview of functions</title>
+
+    <para>
+    In this section, we describe the functions provided in this toolbox.
+    </para>
+
+    <para>
+    A complete description of the function, their behaviour and references
+    using them is available in the <emphasis>"Integration Problems User's Manual"</emphasis> 
+    available in the <literal>doc</literal> directory of this toolbox.
+    </para>
+
+    <para>
+    The exact integral is known for all the functions in this collection.
+    For the problems for which the variance is known, it is equal to unity.
+    In fact, these function have been designed to produce a zero integral
+    and a unity variance.
+    Some problems, especially Genz's function, are associated with an unknown
+    variance. In this cases, the expectation is still known, so that the function has 
+    been scaled to produce a zero integral.
+    Users should be warned that, for the functions for which the variance is unknown,
+    the variance might be large or small, which has an influence on the
+    accuracy of a Monte-Carlo simulation (a function with a small variance
+    may appear to lead to a better estimate of the integral).
+    </para>
+
+    <para>
+    In the following session, we use the <literal>intprb_getproblems</literal> function
+    which displays the list of problems available in the module.
+    </para>
+
+    <programlisting><![CDATA[ 
+-->prbmax = intprb_getproblems();
+-->intprb_getproblems(1:prbmax);
+No.    file      n    Name
+---    ----      -    ----
+#  1.  SUM       (10) Sum       
+#  2.  SQSUM     (10) Sum of Squares
+#  3.  SUMSQROOT (10) Sum of Square Roots
+#  4.  PRODONES  (10) Product of Signed Ones
+#  5.  PRODEXP   (10) Product of Exponentials
+#  6.  PRODCUB   (10) Product of Cubes
+#  7.  PRODX     (10) Product of X
+#  8.  SUMFIFJ   (10) Sum of fi fj
+#  9.  SUMF1FJ   (10) Sum of f1 fj
+# 10.  HELLEKALEK (10) Hellekalek
+# 11.  ROOSARNOLD (10) Roos and Arnold
+# 12.  RST1      (10) Radovic, Sobol, Tichy (aj=1)
+# 13.  RST2      (10) Radovic, Sobol, Tichy (aj=j)
+# 14.  RST3      (10) Radovic, Sobol, Tichy (aj=j^2)
+# 15.  SOBOLPROD (10) Sobol Product
+ ]]></programlisting>
+
+
+  </refsection>
+
+  <refsection>
+    <title>TODO</title>
+
+    <para>
+    <itemizedlist>
+        <listitem> <para> gather more problems</para> </listitem>
+        <listitem> <para>add functions from "The dimension distribution and quadrature test functions" - Owen</para> </listitem>
+        <listitem> <para>add functions from "A nested partitioning procedure for numerical integration" - Friedman - Wright - 1981</para> </listitem>
+        <listitem> <para>add some functions from "Methods of Numerical integration" - Davis - Rabinowitz</para> </listitem>
+    </itemizedlist>
+    </para>
+  </refsection>
+
+  <refsection>
+    <title>DONE</title>
+
+    <para>
+    <itemizedlist>
+        <listitem> <para> added Hellekalek's function</para> </listitem>
+    </itemizedlist>
+    </para>
+  </refsection>
+
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>2009-2010 - DIGITEO - Michael Baudin</member>
+    </simplelist>
+  </refsection>
+
+  <refsection>
+    <title>Acknowledgements</title>
+    
+    <para>
+    Thanks to Yann Collette for the technical help
+    for this project.
+    </para>
+
+  </refsection>
+
+
+  <refsection>
+    <title>Licence</title>
+    
+    <para>
+    This toolbox is distributed under the CeCILL.
+    </para>
+  </refsection>
+
+  <refsection>
+    <title>Bibliography</title>
+
+    <para>
+    "Integration Test Problems User's Manual", Michael Baudin, 2010.
+    </para>
+
+    <para>
+    "Computational investigations of low-discrepancy sequences", Kocis,
+    L. and Whiten, W. J. 1997. ACM Trans. Math. Softw. 23, 2 (Jun. 1997),
+    266-294.
+    </para>
+
+    <para>
+    "Quadrature Rule Applied to Test Integrals", http://people.sc.fsu.edu/~jburkardt/m_src/quadrature_test/quadrature_test.html, John Burkardt, 2007
+    </para>
+
+    <para>
+    "Testing Multidimensional Integration Routines", http://people.sc.fsu.edu/~jburkardt/m_src/testpack/testpack.html, John Burkardt, 2007
+    </para>
+
+    <para>
+    "Multi-dimensional Integration Test Functions", http://people.sc.fsu.edu/~jburkardt/m_src/test_nint/test_nint.html, John Burkardt, 2007
+    </para>
+
+    <para>
+    "Testpack", http://www.math.wsu.edu/faculty/genz/software/fort77/testpack.f, Alan Genz, 1987
+    </para>
+
+  </refsection>
+</refentry>
+

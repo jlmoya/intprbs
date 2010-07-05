@@ -1,0 +1,26 @@
+mode(1)
+//
+// Demo of intprb_getname.sci
+//
+
+// Get all short names
+name = intprb_getname()
+halt()   // Press return to continue
+ 
+// Get the name for Sum test case
+nprob = 1
+name = intprb_getname(nprob)
+halt()   // Press return to continue
+ 
+// Get all names at once
+nprobmax = intprb_getproblems();
+name = intprb_getname(1:nprobmax);
+halt()   // Press return to continue
+ 
+//========= E N D === O F === D E M O =========//
+//
+// Load this script into the editor
+//
+filename = "intprb_getname.sce";
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );

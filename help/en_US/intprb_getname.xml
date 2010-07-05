@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from intprb_getname.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="intprb_getname" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 24-Jun-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>intprb_getname</refname><refpurpose>Returns the name.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   name = intprb_getname()
+   name = intprb_getname(prbmat)
+   name = intprb_getname(prbmat,longflag)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>prbmat:</term>
+      <listitem><para> a column matrix of matrix of floating point integers, the problem number</para></listitem></varlistentry>
+   <varlistentry><term>longflag :</term>
+      <listitem><para> a 1 x 1 matrix of booleans, if true returns the "long name" - human readable - of the test case. If false, returns the short name. (default = %f)</para></listitem></varlistentry>
+   <varlistentry><term>name:</term>
+      <listitem><para> a column matrix of strings, the names of the problems</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Selects the appropriate function based on nprob.
+If no argument is provided, returns all the short names available in the data base.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Get all short names
+name = intprb_getname()
+
+// Get the name for Sum test case
+nprob = 1
+name = intprb_getname(nprob)
+
+// Get all names at once
+nprobmax = intprb_getproblems();
+name = intprb_getname(1:nprobmax);
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin - 2010 - DIGITEO</member>
+   </simplelist>
+</refsection>
+</refentry>

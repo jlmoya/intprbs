@@ -1,0 +1,5 @@
+Integration Problems Scilab Toolbox
+
+This toolbox is released under the terms of the GNU LGPL license.
+http://www.gnu.org/licenses/lgpl.html
+

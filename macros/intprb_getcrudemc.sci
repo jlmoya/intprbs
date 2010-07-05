@@ -1,0 +1,47 @@
+// Copyright (C) 2010 - DIGITEO - Michael Baudin
+//
+// This file must be used under the terms of the GNU LGPL license.
+
+
+
+function [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
+  //  Uses a crude Monte-Carlo to estimate the integral.
+  //
+  // Calling Sequence
+  //   [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
+  //
+  //  Parameters
+  //   nprob: the problem number
+  //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
+  //   p: a floating point matrix, the parameters of the problem
+  //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
+  //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
+  //   accur : a 1 x 1 matrix of doubles, the estimated error on the integral.
+  //   varf : a 1 x 1 matrix of doubles, the approximate value of the variance of f.
+  // 
+  // Description
+  //   Uses a crude Monte-Carlo to approximate the integral corresponding 
+  //   to the nprob problem.
+  //
+  // Examples
+  // nprob = 1;
+  // [n,p] = intprb_getsetup(nprob);
+  // callf = 1.e4;
+  // [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
+  //
+  // Authors
+  //  2010 - Michael Baudin (Scilab version)
+  //
+
+  // Define a wrapper over the intprb function
+  body = [
+    "y = intprb_getfcn ( callf , n , x , p , nprob );"
+  ];
+  prot=funcprot();
+  funcprot(0);
+  deff("y = func ( callf , n , x , p , nprob )",body);
+  funcprot(prot);
+  //
+  [ integr , accur , varf ] = intprb_crudemc ( func , n , callf )
+endfunction
+

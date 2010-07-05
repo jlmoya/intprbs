@@ -1,0 +1,72 @@
+// Copyright (C) 2010 - DIGITEO - Michael Baudin
+//
+// This file must be used under the terms of the GNU LGPL license.
+
+
+
+
+
+function f = intprb_getfcn(m,n,x,p,nprob)
+  // Returns the function value.
+  //
+  // Calling Sequence
+  //   f=intprb_getfcn(m,n,x,nprob)
+  //
+  // Parameters
+  //   m: a floating point integer, the number of experiments
+  //   n: a floating point integer, the dimension of the space
+  //   x: a m x n matrix of doubles, the point where to compute f.
+  //   p: a matrix of doubles, the parameters of the problem
+  //   nprob: the problem number
+  //   f: a mx1 matrix of doubles, the function value
+  //
+  // Description
+  // It is an interface function which calls the function getfunc (which selects  
+  // appropriate test fuction based on nprob).      
+  //
+  // Examples
+  //   // Get function value at [1 1 1] for Sum test case
+  //   nprob = 1
+  //   [n,p] = intprb_getsetup(nprob)
+  //   x = ones(1,n)
+  //   f = intprb_getfcn(m,n,x,p,nprob)
+  //
+  //   // Get function value for randomized experiments for Sum test case
+  //   nprob = 1
+  //   [n,p] = intprb_getsetup(nprob)
+  //   m = 10
+  //   x = grand(m,n,"def")
+  //   f = intprb_getfcn(m,n,x,p,nprob)
+  //   // Print summary statistics 
+  //   [min(f) max(f) mean(f) st_deviation(f)]
+  //
+  //   // Perform a Monte-Carlo on Sum
+  //   nprob = 1;
+  //   [n,p] = intprb_getsetup(nprob)
+  //   e = intprb_getexpect(n,p,nprob)
+  //   v = intprb_getvariance(n,p,nprob)
+  //   for m = logspace(3,5,7)
+  //     x = grand(m,n,"def");
+  //     f = intprb_getfcn(m,n,x,p,nprob);
+  //     meanm = mean(f);
+  //     varm = variance(f);
+  //     mprintf("%10d %+7.5f %.7f %.7f\n",m,meanm,varm,varm/m);
+  //   end
+  //
+  // Authors
+  //   Michael Baudin - 2010 - DIGITEO
+
+  [lhs,rhs]=argn();
+  if ( rhs <> 5 ) then
+    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d are expected."), "intprb_getfcn", rhs,5);
+    error(errmsg)
+  end
+  //
+  if ( size(x) <> [m n] ) then
+    errmsg = msprintf(gettext("%s: Unexpected shape for x : [%d %d] provided while [%d %d] is expected."), "intprb_getfcn", size(x,"r") , size(x,"c") , m , n);
+    error(errmsg)
+  end
+  //
+  f = intprb_getfunc(m,n,x,p,nprob,1)
+endfunction
+

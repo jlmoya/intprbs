@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from intprb_tuplenext.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="intprb_tuplenext" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 24-Jun-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>intprb_tuplenext</refname><refpurpose>Computes the next element of a tuple space.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>m1:</term>
+      <listitem><para> the minimum entry.</para></listitem></varlistentry>
+   <varlistentry><term>m2:</term>
+      <listitem><para> the maximum entry.</para></listitem></varlistentry>
+   <varlistentry><term>n:</term>
+      <listitem><para> the number of components.</para></listitem></varlistentry>
+   <varlistentry><term>rnk:</term>
+      <listitem><para> counts the elements. On first call, set rnk to 0.  On subsequent calls, the input value of rnk should be the output value of rnk from the previous call. On output, the order of the next tuple. When there are no more elements, rnk will be returned as 0.</para></listitem></varlistentry>
+   <varlistentry><term>x:</term>
+      <listitem><para> on input, the previous tuple. On output, the next tuple.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+The elements are n vectors.  Each entry is constrained to lie
+between m1 and m2.  The elements are produced one at a time.
+The first element is
+(m1,m1,...,m1),
+the second element is
+(m1,m1,...,m1+1),
+and the last element is
+(m2,m2,...,m2)
+Intermediate elements are produced in lexicographic order.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+n = 2;
+m1 = 1;
+m2 = 3;
+rnk = 0;
+ic = [];
+computed = [];
+for i = 1 : 12
+[ rnk, ic ] = intprb_tuplenext ( m1, m2, n, rnk, ic );
+disp([rnk ic'])
+end
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>2007 - John Burkardt (MATLAB version)</member>
+   <member>2010 - Michael Baudin (Scilab version)</member>
+   </simplelist>
+</refsection>
+</refentry>

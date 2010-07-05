@@ -1,0 +1,720 @@
+\section{Overview}
+
+The goal of this document is to present the Integration Problems toolbox 
+for Scilab.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+
+The goal of this toolbox is to provide integration problems
+in order to test integration algorithms.
+Each problem is provided as a function which takes a real argument $\bx\in[0,1]^s$
+in the unit hypercube and returns a real output $y=f(\bx)\in\RR$.
+
+This toolbox can be used in the context of the numerical evaluation of 
+any numerical integration algorithms.
+However, it was designed to serve as a base for testing Monte Carlo (MC) 
+and Quasi Monte Carlo (QMC) algorithms.
+
+\subsection{Overview of functions}
+
+The test functions provided in the toolbox are presented in the table \ref{fig-intprb-testfuns}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{|llll|}
+\hline
+No     & File     & $s$   & Name \\
+\hline
+\#  1.  & SUM       & (10) & Sum      \\  
+\#  2.  & SQSUM     & (10) & Sum of Squares \\
+\#  3.  & SUMSQROOT & (10) & Sum of Square Roots \\
+\#  4.  & PRODONES  & (10) & Product of Signed Ones \\
+\#  5.  & PRODEXP   & (10) & Product of Exponentials \\
+\#  6.  & PRODCUB   & (10) & Product of Cubes \\
+\#  7.  & PRODX     & (10) & Product of X \\
+\#  8.  & SUMFIFJ   & (10) & Sum of fi fj \\
+\#  9.  & SUMF1FJ   & (10) & Sum of f1 fj \\
+\# 10.  & HELLEKALEK & (10) & Hellekalek \\
+\# 11.  & ROOSARNOLD & (10) & Roos and Arnold \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Test functions provided in the toolbox.}
+\label{fig-intprb-testfuns}
+\end{figure}
+
+The functions \#1 to \#9 are taken from \cite{KocisWhiten1997}.
+The functions \#10 are taken from \cite{OwenDimdist2003}.
+
+
+\subsection{Designing test functions}
+
+In this section, we describe how and why most functions provided in this 
+toolbox are with expectation zero and variance unity.
+
+We assume that $s$ is a positive integer and that the point $\bx\in[0,1]^s$.
+The function $f:[0,1]^s \rightarrow \RR$ is assumed to have a finite 
+expectation 
+\begin{eqnarray}
+E(f) = \int_{[0,1]^s} f(\bx)d\bx,
+\end{eqnarray}
+and finite variance 
+\begin{eqnarray}
+\sigma^2(f) = \int_{[0,1]^s} f(\bx)^2 d\bx - E(f)^2.
+\end{eqnarray}
+
+Assume that we approximate the expectation of the function by the 
+Monte-Carlo estimate \cite{MontecarloHammersley1964} 
+\begin{eqnarray}
+I = \frac{1}{n} \sum_{k=1,\ldots,n} f(\bx_k),
+\end{eqnarray}
+where the points $\bx_k$ are independent uniformly distributed points in the hypercube $[0,1]^s$.
+The estimate $I$ is an unbiased estimator of $E(f)$, and its variance is 
+\begin{eqnarray}
+\int_{[0,1]^s} (f(\bx) - E(f))^2 d\bx = \frac{\sigma^2(f)}{n}.
+\end{eqnarray}
+
+In \cite{KocisWhiten1995}, Kocis and Whiten provide analysis of 
+test functions by using the functional ANOVA. The purpose of their 
+work is to describe what particular functions are difficult to 
+integrate with Monte-Carlo and Quasi-Monte-Carlo methods.
+They state that "adding a large constant to the test function (assumed 
+small) improves the relative accuracy of the integration, but clearly 
+this is of no significance in testing an integration 
+sequence." Thus, "the first step should be to remove any constant component
+from the test function as follows:"
+\begin{eqnarray}
+f_0 = E(f) = \int_{[0,1]^s} f(\bx)d\bx,
+\end{eqnarray}
+and the remaining part of $f(\bx)$ is $f(\bx) - f_0$.
+
+Later in their text, they notice that, in the case of Monte-Carlo 
+integration, the error depends on the variance of the function being integrated.
+Hence, the suggest that to give comparable results, the variance of the function should be 
+normalised to a constant value, chosen, without loss of generality to be one.
+Let us consider the function $\overline{f}$ defined by 
+\begin{eqnarray}
+\label{intprb-normalizedf}
+\overline{f}(\bx) = \frac{1}{\sqrt{\sigma^2(f)}} \left( f(\bx) - E(f)\right).
+\end{eqnarray}
+Then the expectation of the function $\overline{f}$ is 
+\begin{eqnarray}
+E(\overline{f}(X)) 
+& = & \int_{[0,1]^s} \overline{f}(\bx)d\bx \\
+& = & \frac{1}{\sqrt{\sigma^2(f)}} \int_{[0,1]^s} \left( f(\bx) - E(f)\right) d\bx \\
+& = & \frac{1}{\sqrt{\sigma^2(f)}} \left(  \int_{[0,1]^s} f(\bx) d\bx - E(f) \right) \\
+& = & 0,
+\end{eqnarray}
+and the variance of the function $\overline{f}$ is 
+\begin{eqnarray}
+\sigma^2(\overline{f}) 
+&= &\int_{[0,1]^s} \overline{f}(\bx)^2 d\bx - E(\overline{f})^2 \\
+&= &\frac{1}{\sigma^2(f)} \int_{[0,1]^s} \left( f(\bx) - E(f)\right)^2 d\bx\\
+&= &\frac{1}{\sigma^2(f)} \left( \int_{[0,1]^s} f(\bx)^2 d\bx  - 2 E(f) \int_{[0,1]^s} f(\bx) d\bx  + E(f)^2\right)\\
+&= &\frac{1}{\sigma^2(f)} \left( \int_{[0,1]^s} f(\bx)^2 d\bx  - 2 E(f) E(f)  + E(f)^2\right)\\
+&= &\frac{1}{\sigma^2(f)} \left( \int_{[0,1]^s} f(\bx)^2 d\bx  - E(f)^2\right)\\
+&= &\frac{1}{\sigma^2(f)} \sigma^2(f)\\
+& = & 1.
+\end{eqnarray}
+
+Hence the expectation of the function $\overline{f}$ is zero while its 
+variance is one. 
+In the bibliography, we often find functions with non-zero expectation or non-unity
+variance. In these cases, when both the expectation and the variance are explicitely known, 
+we use the formula \ref{intprb-normalizedf} and provide the function $\overline{f}$ instead of $f$.
+If the expectation only is known, we cannot normalize the variance and we provide 
+the function $f(\bx) - E(f)$ instead of $f$. When the expectation is not known 
+analytically, we provide $f$ directly.
+
+\section{Functions}
+
+In this section, we describe the functions provided in the 
+toolbox. 
+We provide the function definition and the references were the 
+function appeared first. 
+We also list several papers using the function and which may provide 
+an analysis or numerical experiments using the function: this may be useful in 
+comparison studies. 
+
+\subsection{SUM}
+
+This is the function $F_1$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} ( g(\bx) - e ),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+e &=& \frac{s}{2}\\
+v &=& \frac{s}{12}\\
+g(\bx) &=& \sum_{i=1,\ldots,s} x_i.
+\end{eqnarray}
+
+The function $f$ is well behaved and thus satisfies conditions 
+for proper quasi-Monte-Carlo integration. But it is not truly
+multi-dimensional in that it is a sum of lower-dimensional functions.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testsum}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-sum.pdf}
+\end{center}
+\caption{The function SUM.}
+\label{fig-intprb-testsum}
+\end{figure}
+
+\subsection{SQSUM}
+
+This is the function $F_2$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} ( g(\bx) - e ),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+e &=& \frac{s}{3}\\
+v &=& \frac{4n}{45}\\
+g(\bx) &=& \sum_{i=1,\ldots,s} x_i^2.
+\end{eqnarray}
+
+The function $f$ is well behaved and thus satisfies conditions 
+for proper quasi-Monte-Carlo integration. But it is not truly
+multi-dimensional in that it is a sum of lower-dimensional functions.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testsqsum}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-sqsum.pdf}
+\end{center}
+\caption{The function SQSUM.}
+\label{fig-intprb-testsqsum}
+\end{figure}
+
+\subsection{SUMSQROOT}
+
+This is the function $F_3$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} ( g(\bx) - e ),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+e &=& \frac{2n}{3}\\
+v &=& \frac{s}{18}\\
+g(\bx) &=& \sum_{i=1,\ldots,s} \sqrt{x_i}.
+\end{eqnarray}
+
+The function $f$ is well behaved and thus satisfies conditions 
+for proper quasi-Monte-Carlo integration. But it is not truly
+multi-dimensional in that it is a sum of lower-dimensional functions.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testsumsqroot}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-sumsqroot.pdf}
+\end{center}
+\caption{The function SUMSQROOT.}
+\label{fig-intprb-testsumsqroot}
+\end{figure}
+
+\subsection{PRODONES}
+
+This is the function $F_4$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = \prod_{i=1,\ldots,s} g(x_i),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g(z) = 
+\left\{
+\begin{array}{ll}
+-1 & \textrm{ if } z< \frac{1}{2}\\
+1  & \textrm{ otherwise.}
+\end{array}
+\right.
+\end{eqnarray}
+
+The function $f$ is discontinuous, but the function is either 1 or -1
+(i.e. the local extremes of the function do not increase with the dimension $s$). 
+The function is piecewise constant in $2^s$ different regions.
+The conditions for proper quasi-Monte Carlo are not satisfied and the rate 
+of convergence for this function is expected to be low.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testprodones}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-prodones.pdf}
+\end{center}
+\caption{The function PRODONES.}
+\label{fig-intprb-testprodones}
+\end{figure}
+
+\subsection{PRODEXP}
+
+This is the function $F_5$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = w^s \prod_{i=1,\ldots,s} g(x_i),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+w & = & \left( \frac{15\exp(15) + 15}{13\exp(15) + 17} \right)^{\frac{1}{2}} \\
+g(z) & = & \frac{\exp(30z - 15) - 1}{\exp(30z - 15) + 1}
+\end{eqnarray}
+
+The function $f$ is smooth but the number of extremes increases as $2^s$.
+For example, the maximum of the function $f$ in the 
+hypercube $[0,1]^s$ is $2.69 \cdot 10^{12}$ for $s=400$.
+The conditions for proper quasi-Monte Carlo are not satisfied and the rate 
+of convergence for this function is expected to be low.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testprodexp}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-prodexp.pdf}
+\end{center}
+\caption{The function PRODEXP.}
+\label{fig-intprb-testprodexp}
+\end{figure}
+
+\subsection{PRODCUB}
+
+This is the function $F_6$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = \prod_{i=1,\ldots,s} g(x_i),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g(z) & = & -2.4 \sqrt{7} \left(z-\frac{1}{2}\right) + 8 \sqrt{7} \left(z-\frac{1}{2}\right)^3.
+\end{eqnarray}
+
+The function $f$ is smooth but the number of extremes increases as $2^s$.
+For example, the maximum of the function $f$ in the 
+hypercube $[0,1]^s$ is $4.65 \cdot 10^{50}$ for $s=400$.
+The conditions for proper quasi-Monte Carlo are not satisfied and the rate 
+of convergence for this function is expected to be low.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testprodcub}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-prodcub.pdf}
+\end{center}
+\caption{The function PRODCUB.}
+\label{fig-intprb-testprodcub}
+\end{figure}
+
+\subsection{PRODX}
+
+This is the function $F_7$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = w^s \prod_{i=1,\ldots,s} g(x_i),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+w    & = & 2\sqrt{3} \\
+g(z) & = & z-\frac{1}{2}.
+\end{eqnarray}
+
+The function $f$ is smooth but the number of extremes increases as $2^s$.
+For example, the maximum of the function $f$ in the 
+hypercube $[0,1]^s$ is $2.66 \cdot 10^{95}$ for $s=400$.
+The conditions for proper quasi-Monte Carlo are not satisfied and the rate 
+of convergence for this function is expected to be low.
+
+Owen analyses this function in \cite{OwenDimdist2003} and 
+reports previous results from \cite{ScrambledNetOwen1997} and 
+\cite{Owen97scramblingsobol}.
+This test function is fully $s$ dimensional and the improvement 
+of QMC over MC sets in at $n\geq b^s$, where $b$ is the base of the 
+$(\lambda,0,m,s)-net$. 
+In \cite{Owen97scramblingsobol}, Owen indicates that 
+the function $f$ is multilinear, so that $f$ is not artificially
+easy for scrambled nets, at least in terms of the rates of 
+convergence to be expected. Owen writes "there are harder $s$ dimensional 
+integrands, such as oscillatory or localized ones". 
+
+Owen also explains the behavior of MC and QMC algorithms when $s$ becomes large.
+"In large dimensions, this integrand is difficult for MC. Indeed, most of the variation
+is concentrated in $2^s$ small corner regions. For large $s$ and 
+small $n$, the MC estimate will be usually very close to the exact zero, 
+because non of the corner spikes will have been sampled. But, as 
+the number of simulations $n$ increases, a small number of 
+spike samples will be obtained and the result will be erratic
+until $n$ becomes so large that a large number of spike samples 
+has been seen."
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testprodx}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-prodx.pdf}
+\end{center}
+\caption{The function PRODX.}
+\label{fig-intprb-testprodx}
+\end{figure}
+
+\subsection{SUMFIFJ}
+
+This is the function $F_8$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} \sum_{i=1,\ldots,s} g_i(\bx),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g_i(\bx) & = & g(x_i) \sum_{j=1,2,\ldots,i-1} g(x_j).
+\end{eqnarray}
+The function $g$ is defined by 
+\begin{eqnarray}
+g(z) = 
+\left\{
+\begin{array}{ll}
+1 & \textrm{ if } z< \frac{1}{6} \textrm{ or } z > \frac{4}{6}\\
+0 & \textrm{ if } z= \frac{1}{6} \textrm{ or } z = \frac{4}{6}\\
+-1 & \textrm{ if } z> \frac{1}{6} \textrm{ and } z > \frac{4}{6}.
+\end{array}
+\right.
+\end{eqnarray}
+
+The function $f$ has only two-dimensional components being 
+constructed as sum of products of all combinations of two-one variate
+functions. This allows the simultaneous testing and averaging of all the 
+possible two-dimensional functions available within the chosen dimension $s$. 
+The function $F_8$ corresponds to the function $F_5$, having flat regions 
+and discontinuities.
+The number of regions of $F_8$ is $3^s$. 
+The extremes of the function $f$ do not increase rapidly with the number of 
+dimensions $s$.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testsumfifj}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-sumfifj.pdf}
+\end{center}
+\caption{The function SUMFIFJ.}
+\label{fig-intprb-testsumfifj}
+\end{figure}
+
+\subsection{SUMF1FJ}
+
+This is a modification of the function $F_9$ in Kocis and Whiten's \cite{KocisWhiten1997}.
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{s-1}} g(x_1) \sum_{i=2,\ldots,s} g(x_i),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g(z) = 27.20917094 z^3 - 36.19250850 z^2 + 8.983337562 z + 0.7702079855.
+\end{eqnarray}
+
+The function $f$ has only two-dimensional components being 
+constructed as sum of products of all combinations of two-one variate
+functions. This allows the simultaneous testing and averaging of all the 
+possible two-dimensional functions available within the chosen dimension $s$. 
+The function $F_8$ corresponds to the function $F_6$, being smooth and 
+based on one-dimensional cubic functions.
+The extremes of the function $f$ do not increase rapidly with the number of 
+dimensions $s$.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testsumf1fj}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-sumf1fj.pdf}
+\end{center}
+\caption{The function SUMF1FJ.}
+\label{fig-intprb-testsumf1fj}
+\end{figure}
+
+\subsection{HELLEKALEK}
+
+This function is from \cite{Hellekalek1998} and is called "Hellekalek's example" in \cite{OwenDimdist2003}.
+\begin{eqnarray}
+f(\bx) = \prod_{i=1,\ldots,s} g(x_i),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g(z) & = & \frac{h(z)}{\gamma_i}  \\
+h(z) & = & z^\alpha - \frac{1}{\alpha+1}.
+\end{eqnarray}
+The parameter $\alpha$ ranges from 1 to 3. In the toolbox, we have chosen 
+\begin{eqnarray}
+\alpha=1.
+\end{eqnarray}
+The variable $\gamma_i^2$ represents the variance of the function $h(x_i)$ for $i=1,2,\ldots,s$, 
+which satisfies 
+\begin{eqnarray}
+\gamma_i^2 &= & \frac{\alpha^2}{(2\alpha + 1)(\alpha+1)^2}.
+\end{eqnarray}
+
+Owen \cite{OwenDimdist2003} prooves that this function is fully $s$-dimensionnal.
+Hence QMC does not improve on Monte-Carlo. A $(t,m,s)$-net does not balance 
+any elementary intervals of dimension $s$, unless $n \geq b^{t+s}$.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testhellekalek}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-hellekalek.pdf}
+\end{center}
+\caption{The function HELLEKALEK.}
+\label{fig-intprb-testhellekalek}
+\end{figure}
+
+\subsection{ROOSARNOLD1}
+
+This function is from Roos and Arnold \cite{Roos1963} and is presented 
+in Davis and Rabinowitz \cite{Davis1984}.
+It is analysed by Owen \cite{OwenDimdist2003}.
+
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} \left( \sum_{i=1,\ldots,s} g(x_i) - e \right),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g(z) & = & \frac{|4z-2|}{n}, \\
+e & = & 1, \\
+v & = & \frac{1}{3n}.
+\end{eqnarray}
+
+Owen writes in \cite{OwenDimdist2003} that this 
+function is additive and purely one dimensional.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testroosarnold1}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-roosarnold1.pdf}
+\end{center}
+\caption{The function ROOSARNOLD1.}
+\label{fig-intprb-testroosarnold1}
+\end{figure}
+
+\subsection{ROOSARNOLD2}
+
+This function is from Roos and Arnold \cite{Roos1963} and is presented 
+in Davis and Rabinowitz \cite{Davis1984}.
+This integrand is considered in the context of QMC by Fox in \cite{Fox1986}.
+This integrand can be viewed as a particular case of Radovic, Sobol and Tichy's function \cite{RaSoTi1996},
+analysed by Owen \cite{OwenDimdist2003}.
+
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} \left( \prod_{i=1,\ldots,s} g(x_i) - e \right),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g(z) & = & |4z-2|, \\
+e & = & 1, \\
+v & = & \left(\frac{4}{3}\right)^n - 1.
+\end{eqnarray}
+
+All variables are important in this function.
+
+In \cite{Fox1986}, Fox analyses this function. 
+Consider $V(f)$, the variation of $f$ in the sense of Hardy and Krause.
+It is possible to show that 
+\begin{eqnarray}
+V(f) \geq \sup \{ f(\bx) | \bx\in[0,1]^s\} - \inf \{ f(\bx) | \bx\in[0,1]^s\}.
+\end{eqnarray}
+For the current function, we have 
+\begin{eqnarray}
+V(f) \geq 2^s.
+\end{eqnarray}
+This shows that a huge error is possible in any approximation 
+method when $s$ is large.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testroosarnold2}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-roosarnold2.pdf}
+\end{center}
+\caption{The function ROOSARNOLD2.}
+\label{fig-intprb-testroosarnold2}
+\end{figure}
+
+\subsection{ROOSARNOLD3}
+
+This function is from Roos and Arnold \cite{Roos1963} and is presented 
+in Davis and Rabinowitz \cite{Davis1984}.
+It is analysed by Owen \cite{OwenDimdist2003}.
+
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} \left( \prod_{i=1,\ldots,s} g(x_i) - e \right),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g(z) & = & \frac{\pi}{2} \sin(\pi z), \\
+e & = & 1, \\
+v & = & \left(\frac{\pi^2}{8}\right)^n - 1.
+\end{eqnarray}
+
+Owen writes in \cite{OwenDimdist2003} that this 
+function has mean dimensionnality which grows nearly linearly with $s$.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-testroosarnold3}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-roosarnold3.pdf}
+\end{center}
+\caption{The function ROOSARNOLD3.}
+\label{fig-intprb-testroosarnold3}
+\end{figure}
+
+
+\subsection{RST1, RST2, RST3}
+
+This function is from Radovic, Sobol and Tichy \cite{RaSoTi1996}.
+It is analysed by Owen in \cite{OwenDimdist2003}, by Okten, Shah and Goncharov in \cite{Okten2009}.
+
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} \left( \prod_{i=1,\ldots,s} g_i(x_i) - e \right),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g_i(z) & = & \frac{|4z-2|+a_i}{1+a_i}.
+\end{eqnarray}
+The parameters $a_i$ for $i=1,2,\ldots,s$ allows to tune the importance of 
+each variable $x_i$. If $a_i=0$, then the parameter $x_i$ is important and 
+when $a_i\geq 0$ is larger, the variable $x_i$ is less important.
+We use the following set of parameters:
+\begin{itemize}
+\item RST1 uses $a_i=1$ for $i=1,2,\ldots,s$, where all variables have equal importance, 
+\item RST2 uses $a_i=i$ for $i=1,2,\ldots,s$, where the importance of the variable $x_i$ decreases as $i$ increases, 
+\item RST3 uses $a_i=i^2$ for $i=1,2,\ldots,s$, where the importance of the variable $x_i$ decreases as $i$ increases.
+\end{itemize}
+The expectation and variance of the function $f$ can be computed based on the expectation
+and variance of the functions $g_i$. 
+Let us define 
+\begin{eqnarray}
+\mu_i & =& 1, \\
+\gamma_i^2 & =& \frac{1}{3(1+a_i)^2},
+\end{eqnarray}
+for $i=1,2,\ldots,s$. 
+Then, the expectation and variances of the function $f$ are 
+\begin{eqnarray}
+e & =&  \prod_{i=1,\ldots,s} \mu_i \\
+v & =&  \prod_{i=1,\ldots,s} (\mu_i^2 + \gamma_i^2) - \prod_{i=1,\ldots,s} \mu_i^2.
+\end{eqnarray}
+
+For numerical integration, the function RST1 may be difficult, RST2 more easy and RST3 easy.
+
+The contours of this function in the case $s=2$ are 
+presented in the figures \ref{fig-intprb-testrst1}, 
+\ref{fig-intprb-testrst2} and \ref{fig-intprb-testrst3}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-rst1.pdf}
+\end{center}
+\caption{The function RST1.}
+\label{fig-intprb-testrst1}
+\end{figure}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-rst2.pdf}
+\end{center}
+\caption{The function RST2.}
+\label{fig-intprb-testrst2}
+\end{figure}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-rst3.pdf}
+\end{center}
+\caption{The function RST3.}
+\label{fig-intprb-testrst3}
+\end{figure}
+
+\subsection{SOBOLPROD}
+
+This function is designed by Sobol' in \cite{Sobol1994}.
+It is analysed by Owen in \cite{OwenDimdist2003}.
+
+\begin{eqnarray}
+f(\bx) = \frac{1}{\sqrt{v}} \left( \prod_{i=1,\ldots,s} g_i(x_i) - e \right),
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and 
+\begin{eqnarray}
+g_i(z) & = & \frac{i+2z}{i+1}.
+\end{eqnarray}
+The expectation and variance of the function $f$ can be computed based on the expectation
+and variance of the functions $g_i$. 
+Let us define 
+\begin{eqnarray}
+\mu_i & =& 1, \\
+\gamma_i^2 & =& \frac{1}{3(i+1)^2},
+\end{eqnarray}
+for $i=1,2,\ldots,s$. 
+Then, the expectation and variances of the function $f$ are 
+\begin{eqnarray}
+e & =&  \prod_{i=1,\ldots,s} \mu_i \\
+v & =&  \prod_{i=1,\ldots,s} (\mu_i^2 + \gamma_i^2) - \prod_{i=1,\ldots,s} \mu_i^2.
+\end{eqnarray}
+
+This function is an integrand which is favorable for quasi Monte Carlo.
+Sobol's shows in \cite{Sobol1994} a convergence of the error which has 
+the form $1/n$ instead of the $1/\sqrt{n}$ of the Monte Carlo method.
+
+Owen states in \cite{OwenDimdist2003} that each variable $x_{i+1}$ is 
+less important than $x_i$.
+This integrand really depends on few variables. 
+Owen writes that, for $s=100$, the mean dimension is 1.085.
+He writes that, for $s=100$, at least 99.418\% of the variation
+in this function is from its ANOVA components of dimension 4 and smaller.
+
+\subsection{OSCILL}
+\label{intprb-oscill}
+
+The next 6 functions are a part of the 6 functions designed by Genz and available in the 
+Testpack fortran 77 package \cite{GenzTestpack}. 
+These functions have been ported to Matlab by John Burkardt in \cite{BurkardtTestpack}
+and in \cite{BurkardtQuadtest}.
+
+The OSCILL function is designed by Genz in \cite{Genz1984}, \cite{Genz1987},
+where it is named "Oscillatory".
+It is used by Joe and Sloan in \cite{Joe:1993:ILM} (1993), 
+by Sh\"urer in \cite{Shurer2001} (2001), 
+by Owen in \cite{OwenDimdist2003} (2003),
+by Petras in \cite{Petras2003} (2003).
+
+\begin{eqnarray}
+f(\bx) = \cos \left( 2\pi \beta_1 + \sum_{i=1,2,\ldots,s} \alpha_i x_i\right).
+\end{eqnarray}
+
+In this function, the parameters $\ba = (\alpha_1,\alpha_2,\ldots,\alpha_s)$ and 
+$\bb=(\beta_1,\beta_2,\ldots,\beta_s)$ allow to define a family of functions.
+The vector $\bb$ acts as a shift parameter. 
+The components of $\bb$ are uniformly distributed in the interval $[0,1]$.
+The difficulty of the problem is controlled by the vector $\ba$, where 
+increasing values of $\ba$ are generating increasingly difficult problems.
+In Genz's test problems, the magnitude of the vector $\ba$ is 
+controlled by its 1-norm, which is set to 
+\begin{eqnarray}
+\|\ba\|_1 = \frac{110}{s^{3/2}}.
+\end{eqnarray}
+
+For this function, the expectation is known, but not the variance.
+This function is not normalized, in the sense that its integral is not zero
+and its variance is not unity.
+
+
+

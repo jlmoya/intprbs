@@ -15,7 +15,7 @@ halt()   // Press return to continue
  
 // Get all problems
 nprobmax = intprb_getproblems()
-str = intprb_getproblems(1:nprobmax,%f);
+str = intprb_getproblems(1:nprobmax,%f)
 halt()   // Press return to continue
  
 // Do a Monte-Carlo on all problems
@@ -26,8 +26,8 @@ longname = intprb_getname(nprob,%t);
 mprintf("=======================\n");
 mprintf("Problem #%d : %s (%s)\n",nprob,longname,shortname);
 [n,p]=intprb_getsetup(nprob);
-e = intprb_getexpect(n,nprob);
-v = intprb_getvariance(n,nprob);
+e = intprb_getexpect(n,p,nprob);
+v = intprb_getvariance(n,p,nprob);
 for m = logspace(3,5,7)
 x = grand(m,n,"def");
 f = intprb_getfcn(m,n,x,p,nprob);

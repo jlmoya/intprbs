@@ -14,7 +14,7 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
   // Parameters
   //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function.
   //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
-  //   ldseq : a 1 x 1 matrix of strings, the name of the sequence.
+  //   ldseq : a 1 x 1 matrix of strings, the name of the sequence. The list of available sequences can be computed by lowdisc_methods(). 
   //   strict : a 1 x 1 matrix of boolean, set to %t to make so that evalf==callf. (default = %f)
   //   verbose : a 1 x 1 matrix of boolean, set to %t to enable verbose messages. (default = %f)
   //   evalf : a 1 x 1 matrix of floating point integers, the actual number of function evaluations. We have evalf >= callf.
@@ -24,6 +24,13 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
   // In dimension n, generate more than callf experiments with
   // low discrepancy sequence ldseq.
   //
+  // The "lowdisc" module must be installed to use this function.
+  // To install this module, run 
+  //
+  // atomsInstall("lowdisc")
+  //
+  // then restart Scilab.
+  //
   // Returns the number of suggested function evaluations evalf
   // and the uniform numbers u in [0,1]^n.
   //
@@ -31,12 +38,23 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
   // used. If strict is true, the number of simulations is equal to 
   // the required one, that is, we have evalf == callf.
   //
+  // When the optimum number of simulations is used, 
+  // the value of evalf might be extremely large.
+  // Indeed, the rule of thumb is that the asymptotic rate 
+  // of a low discrepancy sequence is reached when the number of
+  // experiments is greater than b^n, where b is the base of the 
+  // sequence and n is the dimension of the space.
+  // If the generated number of experiments is too large, we should 
+  // set strict to %t.
+  //
+  // TODO : remove this function when it is integrated to the lowdisc module.
+  //
   // Examples
   // // Generate more than 100 points from a Halton sequence in dimension 4
   // callf = 100
   // n = 4
   // ldseq = "halton"
-  // [ evalf , u ] = ldgen ( callf , n , ldseq )
+  // [ evalf , u ] = intprb_ldgen ( callf , n , ldseq )
   //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
@@ -73,6 +91,13 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
   assert_type ( ldseq , "ldseq" , 3, "string" )
   assert_type ( strict , "strict" , 4, "boolean" )
   assert_type ( verbose , "verbose" , 5, "boolean" )
+  //
+  // Check that the lowdisc module is there
+  isld = atomsIsLoaded("lowdisc")
+  if ( ~isld ) then
+    errmsg = msprintf(gettext("%s: The Low Discrepancy module is not installed. Type atomsInstall(""lowdisc"") to install this module, then restart Scilab."), "intprb_crudeld");
+    error(errmsg)
+  end
   //
   lds = lowdisc_new(ldseq);
   lds = lowdisc_configure(lds,"-dimension",n);

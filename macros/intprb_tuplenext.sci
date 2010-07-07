@@ -28,6 +28,7 @@ function [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x )
   //    Intermediate elements are produced in lexicographic order.
   //
   //  Examples
+  //    // Displays all tuples of length 2 with elements between 1 and 3.
   //    n = 2;
   //    m1 = 1;
   //    m2 = 3;
@@ -38,6 +39,8 @@ function [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x )
   //      [ rnk, ic ] = intprb_tuplenext ( m1, m2, n, rnk, ic );
   //      disp([rnk ic'])
   //    end
+  //    // Notice that the vector [0 0] announces that the end has been reached.
+  //    // From there, the algorithm circles.
   //
   // Authors
   //  2007 - John Burkardt (MATLAB version)

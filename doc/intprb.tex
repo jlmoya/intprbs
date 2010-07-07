@@ -21,7 +21,8 @@ and Quasi Monte Carlo (QMC) algorithms.
 
 \subsection{Overview of functions}
 
-The test functions provided in the toolbox are presented in the table \ref{fig-intprb-testfuns}.
+The 23 test functions provided in the toolbox are presented 
+in the table \ref{fig-intprb-testfuns}.
 
 \begin{figure}
 \begin{center}
@@ -29,17 +30,29 @@ The test functions provided in the toolbox are presented in the table \ref{fig-i
 \hline
 No     & File     & $s$   & Name \\
 \hline
-\#  1.  & SUM       & (10) & Sum      \\  
-\#  2.  & SQSUM     & (10) & Sum of Squares \\
-\#  3.  & SUMSQROOT & (10) & Sum of Square Roots \\
-\#  4.  & PRODONES  & (10) & Product of Signed Ones \\
-\#  5.  & PRODEXP   & (10) & Product of Exponentials \\
-\#  6.  & PRODCUB   & (10) & Product of Cubes \\
-\#  7.  & PRODX     & (10) & Product of X \\
-\#  8.  & SUMFIFJ   & (10) & Sum of fi fj \\
-\#  9.  & SUMF1FJ   & (10) & Sum of f1 fj \\
-\# 10.  & HELLEKALEK & (10) & Hellekalek \\
-\# 11.  & ROOSARNOLD & (10) & Roos and Arnold \\
+SUM       & (10) & Sum      \\  
+SQSUM     & (10) & Sum of Squares \\
+SUMSQROOT & (10) & Sum of Square Roots \\
+PRODONES  & (10) & Product of Signed Ones \\
+PRODEXP   & (10) & Product of Exponentials \\
+PRODCUB   & (10) & Product of Cubes \\
+PRODX     & (10) & Product of X \\
+SUMFIFJ   & (10) & Sum of fi fj \\
+SUMF1FJ   & (10) & Sum of f1 fj \\
+HELLEKALEK & (10) & Hellekalek \\
+ROOSARNOLD1    & (10) & Roos and Arnold 1 \\
+ROOSARNOLD2    & (10) & Roos and Arnold 2 \\
+ROOSARNOLD3    & (10) & Roos and Arnold 3 \\
+RST1           & (10) & Radovic, Sobol, Tichy ($a_j=1$) \\
+RST2           & (10) & Radovic, Sobol, Tichy ($a_j=j$) \\
+RST3           & (10) & Radovic, Sobol, Tichy ($a_j=j^2$) \\
+SOBOLPROD      & (10) & Sobol Product \\
+OSCILL         & (6) &  Genz - Oscillatory \\
+PRPEAK         & (6) &  Genz - Product Peak \\
+CORPEAK        & (6) &  Genz - Corner Peak \\
+GAUSSIAN       & (6) &  Genz - Gaussian \\
+C0             & (6) &  Genz - C0  \\
+DISCONT        & (6) &  Genz - Discontinuous \\
 \hline
 \end{tabular}
 \end{center}
@@ -47,8 +60,12 @@ No     & File     & $s$   & Name \\
 \label{fig-intprb-testfuns}
 \end{figure}
 
-The functions \#1 to \#9 are taken from \cite{KocisWhiten1997}.
-The functions \#10 are taken from \cite{OwenDimdist2003}.
+The functions SUM, SQSUM, SUMSQROOT, PRODONES, PRODEXP, PRODCUB, 
+PRODX, SUMFIFJ, SUMF1FJ are taken from Kocis and Whiten \cite{KocisWhiten1997}.
+The functions HELLEKALEK, RST1, RST2, RST3, SOBOLPROD are taken from Owen \cite{OwenDimdist2003}.
+The functions ROOSARNOLD1, ROOSARNOLD2, ROOSARNOLD3 are from Roos and Arnold \cite{Roos1963}.
+The functions OSCILL, PRPEAK, CORPEAK, GAUSSIAN, C0, DISCONT are taken from 
+Genz \cite{Genz1984}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -160,10 +177,6 @@ v &=& \frac{s}{12}\\
 g(\bx) &=& \sum_{i=1,\ldots,s} x_i.
 \end{eqnarray}
 
-The function $f$ is well behaved and thus satisfies conditions 
-for proper quasi-Monte-Carlo integration. But it is not truly
-multi-dimensional in that it is a sum of lower-dimensional functions.
-
 The contours of this function in the case $s=2$ are 
 presented in the figure \ref{fig-intprb-testsum}.
 
@@ -174,6 +187,10 @@ presented in the figure \ref{fig-intprb-testsum}.
 \caption{The function SUM.}
 \label{fig-intprb-testsum}
 \end{figure}
+
+The function $f$ is well behaved and thus satisfies conditions 
+for proper quasi-Monte-Carlo integration. But it is not truly
+multi-dimensional in that it is a sum of lower-dimensional functions.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -534,9 +551,9 @@ f(\bx) = \frac{1}{\sqrt{v}} \left( \sum_{i=1,\ldots,s} g(x_i) - e \right),
 \end{eqnarray}
 where $\bx\in[0,1]^s$ and 
 \begin{eqnarray}
-g(z) & = & \frac{|4z-2|}{n}, \\
+g(z) & = & \frac{|4z-2|}{s}, \\
 e & = & 1, \\
-v & = & \frac{1}{3n}.
+v & = & \frac{1}{3s}.
 \end{eqnarray}
 
 Owen writes in \cite{OwenDimdist2003} that this 
@@ -571,7 +588,7 @@ where $\bx\in[0,1]^s$ and
 \begin{eqnarray}
 g(z) & = & |4z-2|, \\
 e & = & 1, \\
-v & = & \left(\frac{4}{3}\right)^n - 1.
+v & = & \left(\frac{4}{3}\right)^s - 1.
 \end{eqnarray}
 
 All variables are important in this function.
@@ -616,7 +633,7 @@ where $\bx\in[0,1]^s$ and
 \begin{eqnarray}
 g(z) & = & \frac{\pi}{2} \sin(\pi z), \\
 e & = & 1, \\
-v & = & \left(\frac{\pi^2}{8}\right)^n - 1.
+v & = & \left(\frac{\pi^2}{8}\right)^s - 1.
 \end{eqnarray}
 
 Owen writes in \cite{OwenDimdist2003} that this 
@@ -742,6 +759,18 @@ Owen writes that, for $s=100$, the mean dimension is 1.085.
 He writes that, for $s=100$, at least 99.418\% of the variation
 in this function is from its ANOVA components of dimension 4 and smaller.
 
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-sobolprod}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-sobolprod.pdf}
+\end{center}
+\caption{The function SOBOLPROD.}
+\label{fig-intprb-sobolprod}
+\end{figure}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{OSCILL}
@@ -756,17 +785,22 @@ The OSCILL function is designed by Genz in \cite{Genz1984}, \cite{Genz1987},
 where it is named "Oscillatory".
 It is used by Joe and Sloan in \cite{Joe:1993:ILM,Joe:1994:CIL} (1993), 
 by Sh\"urer in \cite{Shurer2001} (2001), 
-by Owen in \cite{OwenDimdist2003} (2003),
-by Petras in \cite{Petras2003} (2003).
+by Taylor and Hover in \cite{TaylorHover2007} (2007), 
+by Pirsic in \cite{PirsicWWWGenz,Pirsic01asoftware}.
 
-This function is defined by 
+This function is defined by :
 \begin{eqnarray}
 f(\bx) = \cos \left( 2\pi \beta_1 + \sum_{i=1,2,\ldots,s} \alpha_i x_i\right) - e,
 \end{eqnarray}
+where $\bx\in[0,1]^s$ and $e$ is defined by :
 \begin{eqnarray}
-e = 2^n \cos \left( 2 \pi \beta_1 + \frac{1}{2} \sum_{i=1}^n\alpha_i \right) 
-      \prod_{i=1}^n \frac{ \sin (\alpha_i / 2) }{\alpha_i}
+e & = & 2^s \cos \left( 2 \pi \beta_1 + \frac{1}{2} \hat{\alpha} \right) p \\
+\hat{\alpha} & = & \sum_{i=1}^s\alpha_i \\
+p & = & \prod_{i=1}^s \frac{ \sin (\alpha_i / 2) }{\alpha_i}      
 \end{eqnarray}
+For this function, the expectation is known, but not the variance.
+This function is not completely normalized, in the sense that its integral is zero
+buts its variance is not unity.
 
 In this function, the parameters $\alpha = (\alpha_1,\alpha_2,\ldots,\alpha_s)$ and 
 $\beta=(\beta_1,\beta_2,\ldots,\beta_s)$ allow to define a family of functions.
@@ -775,30 +809,323 @@ In \cite{Genz1984}, Genz distinguish two types of parameters
 which appear in an integration function.
 \begin{enumerate}
 \item Affective parameters are the parameters which affect the difficulty
-of the integration problem. This is the parameter $\alpha$.
+of the integration problem. This is the parameter $\alpha$ (denoted by $\ba$ in \cite{Genz1984}).
 \item Unaffective parameters are the one which do not affect the 
-difficulty of the integration problem. This is the parameter $\beta$.
+difficulty of the integration problem. This is the parameter $\beta$  (denoted by $\bu$ in \cite{Genz1984}).
 \end{enumerate}
 
+The components of $\hat{\alpha}$ and $\beta$ are uniformly distributed in the interval $[0,1]$.
 The vector $\beta$ acts as a shift parameter. 
-The components of $\beta$ are uniformly distributed in the interval $[0,1]$.
+As detailed below, the vector $\alpha$ is then computed by scaling $\hat{\alpha}$.
+
+Genz uses the uniform random number generator designed by Shrage in \cite{Shrage1979}. 
+The generator is based on the multiplicative congruential generator 
+\begin{eqnarray}
+x = A x (\pmod M) 
+\end{eqnarray}
+with $A = 16807$ and $M = 2^{31} - 1 = 2147483647$. 
+Schrage states that the generator is full cycle, with period $M$.
+In our implementation, the seed is constantly set to 123456.
+
 The difficulty of the problem is controlled by the vector $\alpha$, where 
 increasing values of $\alpha$ are generating increasingly difficult problems.
-In Genz's test problems, the magnitude of the vector $\alpha$ is 
-controlled by its 1-norm, which is set to 
+The scaling of $\alpha$ is done by the formula 
+\begin{eqnarray}
+\label{intprb-oscill-1}
+\alpha = \frac{1}{\omega} \hat{\alpha}
+\end{eqnarray}
+where $\omega > 0$ is defined by :
+\begin{eqnarray}
+\label{intprb-oscill-2}
+\omega = \frac{s^e}{h} \sum_{i=1}^s \alpha_i.
+\end{eqnarray}
+The parameters $e$ and $h$ are chosen depending on the problem 
+in order to control the difficulty of the integration.
+The previous equation leads to the equality $\|\alpha\|_1=\frac{h}{s^e}$.
+
+For this function, we have $e=1.5$ and $h=110$, which leads to 
 \begin{eqnarray}
 \|\alpha\|_1 = \frac{110}{s^{3/2}}.
 \end{eqnarray}
-
-For this function, the expectation is known, but not the variance.
-This function is not completely normalized, in the sense that its integral is zero
-buts its variance is not unity.
 
 A little modification was done to the function with respect to the 
 Testpack library \cite{GenzTestpack}.
 In Genz's testpack, the integration is done over an interval $[\ba,\bb]$, 
 with $\ba=(0,0,\ldots,0)^T$ and $\bb = (\alpha,\alpha,\ldots,\alpha)^T$.
-Here, the integration is done over the unit interval $[0,1]^n$, 
+Here, the integration is done over the unit interval $[0,1]^s$, 
 so that multiplying $x$ by $\alpha$ is necessary to get the same problem.
 
+According to Schurer, this integrand is very smooth, 
+such that adaptive algorithms based on cubature performs 
+better than Quasi-Monte-Carlo, even for a dimension as high 
+as $s=40$. 
+On \cite{PirsicWWWGenz}, Pirsic used the Oscillatory function 
+in dimensions $s=4$ to $s=16$ with a number of experiments 
+$n=2^{21}\approx 10^6$. The results show a good 
+improvement of QMC over crude Monte-Carlo, especially for 
+low dimension, e.g. for $s\leq 10$. 
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-oscill}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-oscill.pdf}
+\end{center}
+\caption{The function OSCILL.}
+\label{fig-intprb-oscill}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{PRPEAK}
+\label{intprb-prpeak}
+
+This function is part of the 6 functions designed by Genz and available in the 
+Testpack fortran 77 package \cite{GenzTestpack}. 
+This function has been ported to Matlab by John Burkardt in \cite{BurkardtTestpack}
+and in \cite{BurkardtQuadtest}.
+
+The PRPEAK function is designed by Genz in \cite{Genz1984}, \cite{Genz1987},
+where it is named "Product Peak".
+It is used by Joe and Sloan in \cite{Joe:1993:ILM,Joe:1994:CIL} (1993), 
+by Sh\"urer in \cite{Shurer2001} (2001), 
+by Owen in \cite{OwenDimdist2003} (2003).
+
+This function is defined by 
+\begin{eqnarray}
+f(\bx) = \prod_{i=1}^s \left( \alpha_i^{-2} + (x_i-\beta_i)^2 \right)^{-1} - e,
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and $e$ is defined by :
+\begin{eqnarray}
+e   & = & \prod_{i=1}^s \left( (s_i - t_i) \alpha_i \right),\\
+s_i & = & \arctan ((1-\beta_i)\alpha_i),\\
+t_i & = & \arctan(-\beta_i \alpha_i).
+\end{eqnarray}
+For this function, the expectation is known, but not the variance.
+This function is not completely normalized, in the sense that its integral is zero
+buts its variance is not unity.
+
+The vector $\alpha$ is scaled by the equations \ref{intprb-oscill-1}-\ref{intprb-oscill-2}
+with $e=2$ and $h=600$.
+
+In \cite{PirsicWWWGenz}, Pirsic used the Oscillatory function 
+in dimensions $s=4$ to $s=16$ with a number of experiments 
+$n=2^{21}\approx 10^6$. The results show a good 
+improvement of QMC over crude Monte-Carlo, whatever the dimension. 
+
+In \cite{OwenDimdist2003}, Owen states that the hard cases for this 
+function are only of approximate dimension $s/2$.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-prpeak}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-prpeak.pdf}
+\end{center}
+\caption{The function PRPEAK.}
+\label{fig-intprb-prpeak}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{CORPEAK}
+\label{intprb-corpeak}
+
+The CORPEAK function is designed by Genz in \cite{Genz1984}, \cite{Genz1987},
+where it is named "Corner Peak".
+
+It is used by Sh\"urer in \cite{Shurer2001} (2001),
+by Joe and Sloan in \cite{Joe:1993:ILM,Joe:1994:CIL} (1993).
+
+This function is defined by 
+\begin{eqnarray}
+f(\bx) = \left( 1 + \sum_{i=1}^s t_i\right)^{-n-1} - e,
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and $t_i$ is defined by :
+\begin{eqnarray}
+t_i = 
+\left\{
+\begin{array}{ll}
+\alpha_i x_i,            & \textrm{ if } \beta_i < 0.5 \\
+\alpha_i - \alpha_i x_i, & \textrm{ if not.}
+\end{array}
+\right.
+\end{eqnarray}
+The computation of $e$ is done based on an algorithm which is 
+not straightforward (see the source code for details).
+For this function, the expectation is known, but not the variance.
+This function is not completely normalized, in the sense that its integral is zero
+buts its variance is not unity.
+
+The vector $\alpha$ is scaled by the equations \ref{intprb-oscill-1}-\ref{intprb-oscill-2}
+with $e=2$ and $h=600$.
+
+A little modification was done to the function with respect to the 
+Testpack library \cite{GenzTestpack}.
+In Genz's testpack, the integration is done over an interval $[\ba,\bb]$, 
+with $\ba=(0,0,\ldots,0)^T$ and $\bb = (\alpha,\alpha,\ldots,\alpha)^T$.
+Here, the integration is done over the unit interval $[0,1]^s$, 
+so that multiplying $x$ by $\alpha$ is necessary to get the same problem.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-corpeak}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-corpeak.pdf}
+\end{center}
+\caption{The function CORPEAK.}
+\label{fig-intprb-corpeak}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{GAUSSIAN}
+\label{intprb-gaussian}
+
+The GAUSSIAN function is designed by Genz in \cite{Genz1984}, \cite{Genz1987},
+where it is named "Gaussian".
+It is used by Owen in \cite{OwenDimdist2003} (2003), 
+by Sh\"urer in \cite{Shurer2001} (2001),
+by Joe and Sloan in \cite{Joe:1993:ILM,Joe:1994:CIL} (1993).
+
+This function is defined by 
+\begin{eqnarray}
+f(\bx) = \exp \left( -\sum_{i=1}^s \alpha_i^2 (x_i-\beta_i)^2 \right) - e,
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and $e$ is defined by :
+\begin{eqnarray}
+e   & = & \prod_{i=1}^s \frac{\sqrt{\pi}}{\alpha_i} \left( r_i -  t_i \right), \\
+r_i & = & \phi \left(( 1 - \beta_i ) \sqrt{2} \alpha_i \right), \\
+t_i & = & \phi \left( - \beta_i \sqrt{2} \alpha_i \right),
+\end{eqnarray}
+where $\phi$ is the standard normal (Laplace-Gauss) cumulated distribution function, 
+defined by 
+\begin{eqnarray}
+\phi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^x \exp \left(-\frac{s^2}{2} \right) ds.
+\end{eqnarray}
+For this function, the expectation is known, but not the variance.
+This function is not completely normalized, in the sense that its integral is zero
+buts its variance is not unity.
+
+The vector $\alpha$ is scaled by the equations \ref{intprb-oscill-1}-\ref{intprb-oscill-2}
+with $e=1$ and $h=100$.
+
+Genz provides in Testpack \cite{GenzTestpack} its own implementation of the 
+function $\phi$. In Scilab, we use the \scifun{cdfnor} function.
+
+In \cite{OwenDimdist2003}, Owen states that if 
+the parameters $\alpha_i$ are large enough, this function is essentially
+full dimension $s$.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-gaussian}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-gaussian.pdf}
+\end{center}
+\caption{The function GAUSSIAN.}
+\label{fig-intprb-gaussian}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{C0}
+\label{intprb-C0}
+
+The C0 function is designed by Genz in \cite{Genz1984}, \cite{Genz1987},
+where it is named "C0 Function" (other authors uses the term "Continuous").
+
+It is used by Petras in \cite{Petras2003} (2003), 
+by Owen in \cite{OwenDimdist2003} (2003),
+by Sh\"urer in \cite{Shurer2001} (2001),
+by Joe and Sloan in \cite{Joe:1993:ILM,Joe:1994:CIL} (1993).
+
+This function is defined by 
+\begin{eqnarray}
+f(\bx) = \exp \left( -\sum_{i=1}^s \alpha_i | x_i - \alpha_i | \right) - e,
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and $e$ is defined by :
+\begin{eqnarray}
+e   & = & \prod_{i=1}^s t_i, \\
+t_i & = & \left( 2 -  \exp ( - \alpha_i\beta_i ) - \exp ( \alpha_i\beta_i - \alpha_i ) \right) / \alpha_i.
+\end{eqnarray}
+For this function, the expectation is known, but not the variance.
+This function is not completely normalized, in the sense that its integral is zero
+buts its variance is not unity.
+
+The vector $\alpha$ is scaled by the equations \ref{intprb-oscill-1}-\ref{intprb-oscill-2}
+with $e=2$ and $h=150$.
+
+In \cite{OwenDimdist2003}, Owen states that if 
+the parameters $\alpha_i$ are large enough, this function is essentially
+full dimension $s$.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-c0}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-c0.pdf}
+\end{center}
+\caption{The function C0.}
+\label{fig-intprb-c0}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{DISCONT}
+\label{intprb-discont}
+
+The DISCONT function is designed by Genz in \cite{Genz1984}, \cite{Genz1987},
+where it is named "Discontinuous".
+It is used by Petras in \cite{Petras2003} (2003), 
+by Owen in \cite{OwenDimdist2003} (2003), 
+by Sh\"urer in \cite{Shurer2001} (2001),
+by Joe and Sloan in \cite{Joe:1993:ILM,Joe:1994:CIL} (1993).
+
+This function is defined by 
+\begin{eqnarray}
+f(\bx) = 
+\left\{
+\begin{array}{l}
+-e, \textrm{ if } x_1 > \beta_1, \textrm{ and } x_2 > \beta_2, \ldots, \textrm{ and } x_s > \beta_s,\\
+\exp \left( \sum_{i=1}^s \alpha_i x_i\right) - e, \textrm{ if not.}
+\end{array}
+\right.,
+\end{eqnarray}
+where $\bx\in[0,1]^s$ and $e$ is defined by :
+\begin{eqnarray}
+e   & = & \prod_{i=1}^s \frac{\exp ( \alpha_i \beta_i ) - 1}{ \alpha_i}.
+\end{eqnarray}
+For this function, the expectation is known, but not the variance.
+This function is not completely normalized, in the sense that its integral is zero
+buts its variance is not unity.
+
+The vector $\alpha$ is scaled by the equations \ref{intprb-oscill-1}-\ref{intprb-oscill-2}
+with $e=2$ and $h=100$.
+
+Notice that the simpler condition "$x_1>\beta_1\textrm{ or } x_2>\beta_2$" is 
+used in \cite{Genz1984}.
+
+In \cite{OwenDimdist2003}, considering the same function with the 
+condition "$x_1>\beta_1\textrm{ or } x_2>\beta_2$", Owen states that if 
+the parameters $\alpha_i$ are large enough, this function is essentially
+full dimension $s$.
+
+The contours of this function in the case $s=2$ are 
+presented in the figure \ref{fig-intprb-discont}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{test-discont.pdf}
+\end{center}
+\caption{The function DISCONT.}
+\label{fig-intprb-discont}
+\end{figure}
 

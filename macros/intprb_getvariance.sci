@@ -26,6 +26,9 @@ function v = intprb_getvariance ( n , p , nprob )
   // If the variance is unknown, the returned value of v is the empty matrix.
   // For Genz's functions, the variance is unknown.
   //
+  // See the "Integration Problems User's Manual" available in the doc 
+  // directory of this toolbox for a detailed description of this function.
+  //
   // Examples
   //   // Get v for Sum test case
   //   nprob = 1
@@ -34,6 +37,9 @@ function v = intprb_getvariance ( n , p , nprob )
   //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
+  //
+  // Bibliography
+  //   "Integration Problems User's Manual", Michael Baudin, 2010
 
   [lhs,rhs]=argn();
   if ( rhs <> 3 ) then

@@ -3,9 +3,13 @@ mode(1)
 // Demo of intprb_getcrudemc.sci
 //
 
+// Consider problem #1
 nprob = 1;
 [n,p] = intprb_getsetup(nprob);
 callf = 1.e4;
+// Get the exact result
+e = intprb_getexpect(n,p,nprob)
+// Use a Monte Carlo
 [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
 halt()   // Press return to continue
  

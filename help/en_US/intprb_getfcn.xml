@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -57,6 +57,10 @@ It is an interface function which calls the function getfunc (which selects
 appropriate test fuction based on nprob).
    </para>
    <para>
+See the "Integration Problems User's Manual" available in the doc
+directory of this toolbox for a detailed description of this function.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -67,6 +71,7 @@ appropriate test fuction based on nprob).
 nprob = 1
 [n,p] = intprb_getsetup(nprob)
 x = ones(1,n)
+m = 10
 f = intprb_getfcn(m,n,x,p,nprob)
 
 // Get function value for randomized experiments for Sum test case
@@ -83,7 +88,7 @@ nprob = 1;
 [n,p] = intprb_getsetup(nprob)
 e = intprb_getexpect(n,p,nprob)
 v = intprb_getvariance(n,p,nprob)
-for m = logspace(3,5,7)
+for m = logspace(3,5,3)
 x = grand(m,n,"def");
 f = intprb_getfcn(m,n,x,p,nprob);
 meanm = mean(f);
@@ -99,5 +104,10 @@ end
    <simplelist type="vert">
    <member>Michael Baudin - 2010 - DIGITEO</member>
    </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Integration Problems User's Manual", Michael Baudin, 2010</para>
 </refsection>
 </refentry>

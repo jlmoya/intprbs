@@ -121,34 +121,56 @@ for ldseq = lowdisc_methods()'
   integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf );
 end
 
-//
-// Customize the Low Discrepancy sequence 
-function u = shragerand ( m , n )
-  global shrageseed
-  u = zeros(m,n)
+// Customize ldseq with a home-made Halton sequence 
+// restricted to dimension 10.
+function result = vdc ( i , basis )
+  current = i
+  ib = 1.0 / basis
+  result = 0.0
+  while (current>0)
+    digit = modulo ( current , basis )
+    current = int ( current / basis )
+    result = result + digit * ib
+    ib = ib / basis
+  end
+endfunction
+function next = haltonsequence ( m , n )
+  next = zeros ( m , n )
+  primematrix = [2,3,5,7,11,13,17,19,23,29]
   for k = 1 : m
     for i = 1 : n
-      [ value , shrageseed ] = intprb_shragerandom ( shrageseed );
-      u(k,i) = value
+      basis = primematrix ( i )
+      next(k,i) = vdc ( k , basis )
     end
   end
 endfunction
-global shrageseed;
-shrageseed = 123456;
 dim_num = 3;
-callf = 1000;
-integr = intprb_crudeld ( sumfunction , dim_num , shragerand );
+callf = 100;
+integr = intprb_crudeld ( sumfunction , dim_num , haltonsequence , callf );
 assert_close ( integr , 0 , 1.e-1 );
 
 //
-// Customize randgen, which has additionnal parameters
-function u = mygen ( m , n , seed , gentype )
-  grand ( "setgen" , gentype )
-  grand ( "setsd" , seed )
-  u = grand ( m , n , "def" )
+// Customize ldseq, which has additionnal parameters
+function next = haltonsequence2 ( m , n , skip , leap , prmat )
+  next = zeros ( m , n )
+  k = skip + 1
+  index = 0
+  for index = 1 : m
+    for i = 1 : n
+      basis = prmat ( i )
+      next(index,i) = vdc ( k , basis )
+    end
+    k = k + leap
+  end
 endfunction
 dim_num = 3;
-ldseq = list(mygen,123456,"urand");
-integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
+primematrix = [2,3,5,7,11,13,17,19,23,29];
+skip = 10;
+// Kocis and Whiten recommend leap = 409.
+leap = 409;
+ldseq = list(haltonsequence2,skip,leap,primematrix);
+callf = 100;
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf );
 assert_close ( integr , 0 , 1.e-1 );
+
 

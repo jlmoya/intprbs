@@ -30,10 +30,11 @@ function [ mu , v ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb )
   // But it can be used as a template for other uses.
   //
   // Examples
+  // // Compare our algorithm with the functions (mean,variance)
+  // na = 10
+  // nb = 10
   // xa = (1 : na)'
-  // na = size(xa,"*")
   // xb = (11 : 20)'
-  // nb = size(xb,"*")
   // mua = mean(xa)
   // mub = mean(xb)
   // va = variance(xa)

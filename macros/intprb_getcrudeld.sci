@@ -8,8 +8,8 @@ function integr = intprb_getcrudeld ( varargin )
   //  Uses a crude Quasi Monte-Carlo to estimate the integral.
   //
   // Calling Sequence
-  //   [ integr , accur , varf ] = intprb_getcrudeld ( nprob , n , p , callf )
-  //   [ integr , accur , varf ] = intprb_getcrudeld ( nprob , n , p , callf , ldseq )
+  //   integr = intprb_getcrudeld ( nprob , n , p , callf )
+  //   integr = intprb_getcrudeld ( nprob , n , p , callf , ldseq )
   //
   //  Parameters
   //   nprob: the problem number
@@ -25,12 +25,17 @@ function integr = intprb_getcrudeld ( varargin )
   //   Uses a crude Quasi Monte-Carlo to approximate the integral corresponding 
   //   to the nprob problem.
   //   The computation is based on a Low Discrepancy sequence.
+  //   This function is a wrapper on intprb_crudeld.
   //
   // Examples
+  // // Consider problem #1
   // nprob = 1;
   // [n,p] = intprb_getsetup(nprob);
   // callf = 1.e4;
-  // [ integr , accur , varf ] = intprb_getcrudeld ( nprob , n , p , callf )
+  // // Get the exact result
+  // e = intprb_getexpect(n,p,nprob)
+  // // Use a Low Discrepancy sequence
+  // integr = intprb_getcrudeld ( nprob , n , p , callf )
   //
   // Authors
   //  2010 - Michael Baudin (Scilab version)

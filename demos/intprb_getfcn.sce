@@ -7,6 +7,7 @@ mode(1)
 nprob = 1
 [n,p] = intprb_getsetup(nprob)
 x = ones(1,n)
+m = 10
 f = intprb_getfcn(m,n,x,p,nprob)
 halt()   // Press return to continue
  
@@ -25,7 +26,7 @@ nprob = 1;
 [n,p] = intprb_getsetup(nprob)
 e = intprb_getexpect(n,p,nprob)
 v = intprb_getvariance(n,p,nprob)
-for m = logspace(3,5,7)
+for m = logspace(3,5,3)
 x = grand(m,n,"def");
 f = intprb_getfcn(m,n,x,p,nprob);
 meanm = mean(f);

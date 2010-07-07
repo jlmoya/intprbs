@@ -98,13 +98,20 @@
     </para>
 
     <para>
-    In the following session, we use the <literal>intprb_getproblems</literal> function
+    In the following script, we use the <literal>intprb_getproblems</literal> function
     which displays the list of problems available in the module.
     </para>
 
     <programlisting><![CDATA[ 
--->prbmax = intprb_getproblems();
--->intprb_getproblems(1:prbmax);
+prbmax = intprb_getproblems();
+intprb_getproblems(1:prbmax);
+ ]]></programlisting>
+
+    <para>
+    The previous script produces the following output.
+    </para>
+
+    <programlisting><![CDATA[ 
 No.    file            n    Name
 ---    ----            -    ----
 #  1.  SUM             (10) Sum of X  

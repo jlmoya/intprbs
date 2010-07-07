@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -49,6 +49,7 @@
    <para>
 This routine is used in an algorithm which uses the step-by-step
 variance computation.
+It is designed to be used with intprb_muvstepupdate and intprb_muvstepstop.
 The sum of squares stored in v is divided by n - 1.
    </para>
    <para>

@@ -16,8 +16,14 @@ function [ n , mu , v ] = intprb_muvstepstart ( )
   // Description
   // This routine is used in an algorithm which uses the step-by-step 
   // variance computation.
+  // It is designed to be used with intprb_muvstepupdate and intprb_muvstepstop.
+  // This function is useful in Monte-Carlo algorithms which 
+  // do not keep track of all the function values, but only
+  // keep the last function value and update the mean and the variance 
+  // dynamically.
   //
   // Examples
+  // // Compare our algorithm with the functions (mean,variance)
   //   x = 1 : 10
   //   [ n , mu , v ] = intprb_muvstepstart ( );
   //   for i = 1 : 10

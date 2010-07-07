@@ -12,13 +12,15 @@ e = n/2
 r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
 n = 10;
+// The exact answer is 0.
 integr = intprb_crudeld ( sumfunction , n )
 halt()   // Press return to continue
  
 // Customize the Low Discrepancy sequence
 dim_num = 10;
 ldseq = "haltonf";
-integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
+// The exact answer is 0.
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq )
 halt()   // Press return to continue
  
 // Customize the bounds
@@ -33,37 +35,63 @@ callf = [];
 ldseq = [];
 lowb = 10;
 uppb = 30;
+// The exact answer is 88.46266043324404.
 integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , lowb , uppb )
 halt()   // Press return to continue
  
 // Customize the low Discrepancy sequence.
 // Uses our own generator (here, a basic random number generator).
-function u = shragerand ( m , n )
-global shrageseed
-u = zeros(m,n)
+// Caution : this is a wrong use of the function, which expects
+// a Low Discrepancy sequence.
+// Customize ldseq with a home-made Halton sequence
+restricted to dimension 10.
+function result = vdc ( i , basis )
+current = i
+ib = 1.0 / basis
+result = 0.0
+while (current>0)
+digit = modulo ( current , basis )
+current = int ( current / basis )
+result = result + digit * ib
+ib = ib / basis
+end
+endfunction
+function next = haltonsequence ( m , n )
+next = zeros ( m , n )
+primematrix = [2,3,5,7,11,13,17,19,23,29]
 for k = 1 : m
 for i = 1 : n
-[ value , shrageseed ] = intprb_shragerandom ( shrageseed );
-u(k,i) = value
+basis = primematrix ( i )
+next(k,i) = vdc ( k , basis )
 end
 end
 endfunction
-global shrageseed;
-shrageseed = 123456;
 dim_num = 3;
-callf = 1000;
-integr = intprb_crudeld ( sumfunction , dim_num , shragerand )
+callf = 100;
+integr = intprb_crudeld ( sumfunction , dim_num , haltonsequence , callf )
 halt()   // Press return to continue
  
-// Customize randgen, which has additionnal parameters.
-function u = mygen ( m , n , seed , gentype )
-grand ( "setgen" , gentype )
-grand ( "setsd" , seed )
-u = grand ( m , n , "def" )
+// Customize ldseq, which has additionnal parameters
+function next = haltonsequence2 ( m , n , skip , leap , prmat )
+next = zeros ( m , n )
+k = skip + 1
+index = 0
+for index = 1 : m
+for i = 1 : n
+basis = prmat ( i )
+next(index,i) = vdc ( k , basis )
+end
+k = k + leap
+end
 endfunction
 dim_num = 3;
-ldseq = list(mygen,123456,"urand");
-integr = intprb_crudeld ( sumfunction , dim_num , ldseq )
+primematrix = [2,3,5,7,11,13,17,19,23,29];
+skip = 10;
+// Kocis and Whiten recommend leap = 409.
+leap = 409;
+ldseq = list(haltonsequence2,skip,leap,primematrix);
+callf = 100;
+integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf )
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

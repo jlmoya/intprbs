@@ -15,11 +15,11 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
-    <refname>intprb_montecarlo</refname><refpurpose>Estimates a multidimensional integral using Monte Carlo.</refpurpose>
+    <refname>intprb_montecarlo</refname><refpurpose>Estimates a multidimensional integral using iterated Monte Carlo.</refpurpose>
   </refnamediv>
 
 

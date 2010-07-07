@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -74,10 +74,11 @@ But it can be used as a template for other uses.
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
+// Compare our algorithm with the functions (mean,variance)
+na = 10
+nb = 10
 xa = (1 : na)'
-na = size(xa,"*")
 xb = (11 : 20)'
-nb = size(xb,"*")
 mua = mean(xa)
 mub = mean(xb)
 va = variance(xa)

@@ -36,8 +36,6 @@ function r = intprb_corpeak (m,n,x,p,option)
     //  a corner for the peak.
     //
     x = x .* (ones(m,1) * palpha')
-    // Wrong implementation : 
-    // the function value DOES NOT correspond to the expectation
     iblow = find(pbeta < 0.5)
     terms = ones(m,1) * (palpha') - x
     terms(1:m,iblow) = x(1:m,iblow)

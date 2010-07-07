@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -56,6 +56,10 @@ If the variance is unknown, the returned value of v is the empty matrix.
 For Genz's functions, the variance is unknown.
    </para>
    <para>
+See the "Integration Problems User's Manual" available in the doc
+directory of this toolbox for a detailed description of this function.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -75,5 +79,10 @@ v=intprb_getvariance(n,p,nprob)
    <simplelist type="vert">
    <member>Michael Baudin - 2010 - DIGITEO</member>
    </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Integration Problems User's Manual", Michael Baudin, 2010</para>
 </refsection>
 </refentry>

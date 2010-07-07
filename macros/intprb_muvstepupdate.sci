@@ -17,6 +17,7 @@ function [ n , mu , v ] = intprb_muvstepupdate ( n , mu , v , x )
   // Description
   // This routine is used in an algorithm which uses the step-by-step 
   // variance computation.
+  // It is designed to be used with intprb_muvstepupdate and intprb_muvstepstop.
   // During the update, the variable v holds the sum of squares, not 
   // the sample variance.
   //

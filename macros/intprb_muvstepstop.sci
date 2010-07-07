@@ -17,6 +17,7 @@ function [ n , mu , v ] = intprb_muvstepstop ( n , mu , v )
   // Description
   // This routine is used in an algorithm which uses the step-by-step 
   // variance computation.
+  // It is designed to be used with intprb_muvstepupdate and intprb_muvstepstop.
   // The sum of squares stored in v is divided by n - 1.
   //
   // Authors

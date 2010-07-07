@@ -77,6 +77,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // endfunction
   // grand("setsd",123456);
   // n = 10;
+  // // Exact integral is 0.
   // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n )
   //
   // // Customize the bounds
@@ -91,6 +92,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // callf = [];
   // lowb = 10;
   // uppb = 30;
+  // // Exact integral is 88.46266043324404.
   // [ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , lowb , uppb )
   //
   // // Customize the random number generator
@@ -124,7 +126,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // lowb = [];
   // uppb = [];
   // randgen = list(mygen,123456,"urand");
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , lowb , uppb , randgen );
+  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , lowb , uppb , randgen )
   //
   // // Customize the function :
   // // use a function which has additionnal parameters.
@@ -136,7 +138,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // lowb = [];
   // uppb = [];
   // func = list(sumfunction2,n/2,n/12);
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n );
+  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n )
   //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO

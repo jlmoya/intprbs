@@ -3,6 +3,7 @@ mode(1)
 // Demo of intprb_muvstepstart.sci
 //
 
+// Compare our algorithm with the functions (mean,variance)
 x = 1 : 10
 [ n , mu , v ] = intprb_muvstepstart ( );
 for i = 1 : 10

@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -43,7 +43,7 @@
    <varlistentry><term>n:</term>
       <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>ldseq :</term>
-      <listitem><para> a 1 x 1 matrix of strings, the name of the sequence.</para></listitem></varlistentry>
+      <listitem><para> a 1 x 1 matrix of strings, the name of the sequence. The list of available sequences can be computed by lowdisc_methods().</para></listitem></varlistentry>
    <varlistentry><term>strict :</term>
       <listitem><para> a 1 x 1 matrix of boolean, set to %t to make so that evalf==callf. (default = %f)</para></listitem></varlistentry>
    <varlistentry><term>verbose :</term>
@@ -62,6 +62,16 @@ In dimension n, generate more than callf experiments with
 low discrepancy sequence ldseq.
    </para>
    <para>
+The "lowdisc" module must be installed to use this function.
+To install this module, run
+   </para>
+   <para>
+atomsInstall("lowdisc")
+   </para>
+   <para>
+then restart Scilab.
+   </para>
+   <para>
 Returns the number of suggested function evaluations evalf
 and the uniform numbers u in [0,1]^n.
    </para>
@@ -69,6 +79,19 @@ and the uniform numbers u in [0,1]^n.
 If strict is false, then the optimum number of simulations evalf is
 used. If strict is true, the number of simulations is equal to
 the required one, that is, we have evalf == callf.
+   </para>
+   <para>
+When the optimum number of simulations is used,
+the value of evalf might be extremely large.
+Indeed, the rule of thumb is that the asymptotic rate
+of a low discrepancy sequence is reached when the number of
+experiments is greater than b^n, where b is the base of the
+sequence and n is the dimension of the space.
+If the generated number of experiments is too large, we should
+set strict to %t.
+   </para>
+   <para>
+TODO : remove this function when it is integrated to the lowdisc module.
    </para>
    <para>
 </para>
@@ -81,7 +104,7 @@ the required one, that is, we have evalf == callf.
 callf = 100
 n = 4
 ldseq = "halton"
-[ evalf , u ] = ldgen ( callf , n , ldseq )
+[ evalf , u ] = intprb_ldgen ( callf , n , ldseq )
 
    ]]></programlisting>
 </refsection>

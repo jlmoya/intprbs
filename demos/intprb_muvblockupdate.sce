@@ -3,10 +3,11 @@ mode(1)
 // Demo of intprb_muvblockupdate.sci
 //
 
+// Compare our algorithm with the functions (mean,variance)
+na = 10
+nb = 10
 xa = (1 : na)'
-na = size(xa,"*")
 xb = (11 : 20)'
-nb = size(xb,"*")
 mua = mean(xa)
 mub = mean(xb)
 va = variance(xa)

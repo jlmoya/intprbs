@@ -166,6 +166,7 @@ helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
 // Generate the support functions help
 helpdir = fullfile(cwd,"supportfunctions");
 funmat = [
+  "intprb_contour"
   "intprb_shragerandom"
   "intprb_tuplenext"
   "intprb_montecarlo"

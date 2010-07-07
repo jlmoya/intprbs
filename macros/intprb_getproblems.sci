@@ -39,7 +39,7 @@ function result = intprb_getproblems(varargin)
   //
   //   // Get all problems
   //   nprobmax = intprb_getproblems()
-  //   str = intprb_getproblems(1:nprobmax,%f);
+  //   str = intprb_getproblems(1:nprobmax,%f)
   //
   //   // Do a Monte-Carlo on all problems
   //   nprobmax = intprb_getproblems();
@@ -49,8 +49,8 @@ function result = intprb_getproblems(varargin)
   //     mprintf("=======================\n");
   //     mprintf("Problem #%d : %s (%s)\n",nprob,longname,shortname);
   //     [n,p]=intprb_getsetup(nprob);
-  //     e = intprb_getexpect(n,nprob);
-  //     v = intprb_getvariance(n,nprob);
+  //     e = intprb_getexpect(n,p,nprob);
+  //     v = intprb_getvariance(n,p,nprob);
   //     for m = logspace(3,5,7)
   //       x = grand(m,n,"def");
   //       f = intprb_getfcn(m,n,x,p,nprob);

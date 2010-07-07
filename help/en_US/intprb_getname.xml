@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -53,6 +53,10 @@ Selects the appropriate function based on nprob.
 If no argument is provided, returns all the short names available in the data base.
    </para>
    <para>
+See the "Integration Problems User's Manual" available in the doc
+directory of this toolbox for a detailed description of this function.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -68,7 +72,11 @@ name = intprb_getname(nprob)
 
 // Get all names at once
 nprobmax = intprb_getproblems();
-name = intprb_getname(1:nprobmax);
+name = intprb_getname(1:nprobmax)
+
+// Given a short name, find the problem number
+shortname = "roosarnold1"
+nprob = find(intprb_getname()==shortname)
 
    ]]></programlisting>
 </refsection>
@@ -78,5 +86,10 @@ name = intprb_getname(1:nprobmax);
    <simplelist type="vert">
    <member>Michael Baudin - 2010 - DIGITEO</member>
    </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Integration Problems User's Manual", Michael Baudin, 2010</para>
 </refsection>
 </refentry>

@@ -22,11 +22,16 @@ function [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
   // Description
   //   Uses a crude Monte-Carlo to approximate the integral corresponding 
   //   to the nprob problem.
+  //   This function is a wrapper on intprb_crudemc.
   //
   // Examples
+  // // Consider problem #1
   // nprob = 1;
   // [n,p] = intprb_getsetup(nprob);
   // callf = 1.e4;
+  // // Get the exact result
+  // e = intprb_getexpect(n,p,nprob)
+  // // Use a Monte Carlo
   // [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
   //
   // Authors

@@ -23,6 +23,9 @@ function name = intprb_getname(varargin)
   // Selects the appropriate function based on nprob.
   // If no argument is provided, returns all the short names available in the data base.
   //
+  // See the "Integration Problems User's Manual" available in the doc 
+  // directory of this toolbox for a detailed description of this function.
+  //
   // Examples
   //   // Get all short names
   //   name = intprb_getname()
@@ -33,11 +36,18 @@ function name = intprb_getname(varargin)
   //
   //   // Get all names at once
   //   nprobmax = intprb_getproblems();
-  //   name = intprb_getname(1:nprobmax);
+  //   name = intprb_getname(1:nprobmax)
+  //
+  //   // Given a short name, find the problem number
+  //   shortname = "roosarnold1"
+  //   nprob = find(intprb_getname()==shortname)
   //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
-  
+  //
+  // Bibliography
+  //   "Integration Problems User's Manual", Michael Baudin, 2010
+
   [lhs,rhs]=argn();
   if ( rhs > 2 ) then
     errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while at most 2 are expected."), "intprb_getname", rhs);

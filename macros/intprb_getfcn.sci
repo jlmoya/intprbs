@@ -24,11 +24,15 @@ function f = intprb_getfcn(m,n,x,p,nprob)
   // It is an interface function which calls the function getfunc (which selects  
   // appropriate test fuction based on nprob).      
   //
+  // See the "Integration Problems User's Manual" available in the doc 
+  // directory of this toolbox for a detailed description of this function.
+  //
   // Examples
   //   // Get function value at [1 1 1] for Sum test case
   //   nprob = 1
   //   [n,p] = intprb_getsetup(nprob)
   //   x = ones(1,n)
+  //   m = 10
   //   f = intprb_getfcn(m,n,x,p,nprob)
   //
   //   // Get function value for randomized experiments for Sum test case
@@ -45,7 +49,7 @@ function f = intprb_getfcn(m,n,x,p,nprob)
   //   [n,p] = intprb_getsetup(nprob)
   //   e = intprb_getexpect(n,p,nprob)
   //   v = intprb_getvariance(n,p,nprob)
-  //   for m = logspace(3,5,7)
+  //   for m = logspace(3,5,3)
   //     x = grand(m,n,"def");
   //     f = intprb_getfcn(m,n,x,p,nprob);
   //     meanm = mean(f);
@@ -55,6 +59,9 @@ function f = intprb_getfcn(m,n,x,p,nprob)
   //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
+  //
+  // Bibliography
+  //   "Integration Problems User's Manual", Michael Baudin, 2010
 
   [lhs,rhs]=argn();
   if ( rhs <> 5 ) then

@@ -14,7 +14,12 @@ halt()   // Press return to continue
  
 // Get all names at once
 nprobmax = intprb_getproblems();
-name = intprb_getname(1:nprobmax);
+name = intprb_getname(1:nprobmax)
+halt()   // Press return to continue
+ 
+// Given a short name, find the problem number
+shortname = "roosarnold1"
+nprob = find(intprb_getname()==shortname)
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 05-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -57,6 +57,7 @@
    <para>
 Uses a crude Monte-Carlo to approximate the integral corresponding
 to the nprob problem.
+This function is a wrapper on intprb_crudemc.
    </para>
    <para>
 </para>
@@ -65,9 +66,13 @@ to the nprob problem.
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
+// Consider problem #1
 nprob = 1;
 [n,p] = intprb_getsetup(nprob);
 callf = 1.e4;
+// Get the exact result
+e = intprb_getexpect(n,p,nprob)
+// Use a Monte Carlo
 [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
 
    ]]></programlisting>

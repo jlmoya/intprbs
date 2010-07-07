@@ -1,0 +1,16 @@
+mode(1)
+//
+// Demo of intprb_contour.sci
+//
+
+// Draw the contour of the SUM  function
+intprb_contour ( 1 )
+halt()   // Press return to continue
+ 
+//========= E N D === O F === D E M O =========//
+//
+// Load this script into the editor
+//
+filename = "intprb_contour.sce";
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );

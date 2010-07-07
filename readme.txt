@@ -39,7 +39,11 @@ TODO:
   the estimate may be be completely wrong.
  * add examples in intprb_montecarlo
  * finish to test intprb_montecarlo
- * add reference to the Manual in getexpect and getvar.
+ * add RST4, with ai=(s-i+1)^2 as in "Generalized Halton Sequences in 2007 : a Comparative Study", Faure, Lemieux, 2007.
+ * add SOBASOS, as a product of 1+c(xi-0.5) where (c,s) are chosen as (c=0.1,s=120), (c=0.25,s=96), (c=1,s=150) as in 
+  "Generalized Halton Sequences in 2007 : a Comparative Study", Faure, Lemieux, 2007 
+   and "One more experiment on estimating high dimensional integrals by quasi Monte Carlo methods", Sobol, Asostsky, 
+   Math. Comput. Simul., 62, 2003, 255-263
 
 References
 
@@ -47,12 +51,13 @@ DONE
  * removed intprb_getdim, intprb_getparams
  * fixed Oscillatory function for scaling.
  * fixed corner peak, vectorized
- * fix discontinuous
+ * fixed discontinuous
  * finished crude Monte-Carlo integration routine
  * switched n and m in monte carlo and crude monte carlo : all functions now take m (the number of rows of x), then n (the number of columns)
- * finish crudeld.
- * finish benchmark ldgen
- * update the help pages
+ * finished crudeld.
+ * finished benchmark ldgen
+ * updated the help pages
+ * added reference to the Manual in getexpect and getvar.
 
 
 Authors

@@ -31,7 +31,7 @@ function intprb_contour ( nprob )
   "[n,p]=intprb_getsetup("+string(nprob)+")"
   "n = 2"
   "m = size(x,""r"")"
-  "y = intprb_getfcn(n,m,x,p,"+string(nprob)+");"
+  "y = intprb_getfcn(m,n,x,p,"+string(nprob)+");"
   ];
   prot=funcprot();
   funcprot(0);
@@ -43,5 +43,10 @@ function intprb_contour ( nprob )
   x2 = linspace ( 0 , 1 , nx )
   nlevels = 10
   contour(x1,x2,funForContour,nlevels)
+  h = gcf()
+  h.children.data_bounds = [
+    0    0.
+    1    1.
+    ]
 endfunction
 

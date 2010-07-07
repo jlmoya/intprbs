@@ -19,13 +19,19 @@ function prb_n = intprb_getvarprbs()
   // For these problems, the user can set the size of the 
   // problem to an arbitrary value.
   //
+  // See the "Integration Problems User's Manual" available in the doc 
+  // directory of this toolbox for a detailed description of this function.
+  //
   // Examples
   //   // Get the matrix of variable size problems
   //   prbmat = intprb_getvarprbs()
   //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
-  
+  //
+  // Bibliography
+  //   "Integration Problems User's Manual", Michael Baudin, 2010
+
   nprobmax = intprb_getproblems()
   prb_n = []
   for nprob = 1 : nprobmax

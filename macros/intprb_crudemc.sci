@@ -8,17 +8,15 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // Calling Sequence
   //   integr = intprb_crudemc ( func , n )
   //   integr = intprb_crudemc ( func , n , callf )
-  //   integr = intprb_crudemc ( func , n , callf , lowb )
-  //   integr = intprb_crudemc ( func , n , callf , lowb , uppb )
-  //   integr = intprb_crudemc ( func , n , callf , lowb , uppb , randgen )
+  //   integr = intprb_crudemc ( func , n , callf , bounds )
+  //   integr = intprb_crudemc ( func , n , callf , bounds , randgen )
   //   [ integr , accur , varf ] = intprb_crudemc ( ... )
   //
   // Parameters
   //   func : the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.
   //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
   //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
-  //   lowb : a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))
-  //   uppb : a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))
+  //   bounds : a n x 2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
   //   randgen : a function, the random number generator. (default = grand)
   //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
   //   accur : a 1 x 1 matrix of doubles, the estimated error on the integral.
@@ -92,8 +90,9 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // callf = [];
   // lowb = 10;
   // uppb = 30;
+  // bounds = [lowb uppb];
   // // Exact integral is 88.46266043324404.
-  // [ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , lowb , uppb )
+  // [ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , bounds )
   //
   // // Customize the random number generator
   // function r = shragerand ( m , n )
@@ -110,9 +109,8 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // shrageseed = 123456;
   // n = 3;
   // callf = 100;
-  // lowb = [];
-  // uppb = [];
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , lowb , uppb , shragerand )
+  // bounds = [];
+  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , shragerand )
   //
   // // Customize the random number generator :
   // // configure a random number generator which has optionnal arguments.
@@ -123,10 +121,9 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // endfunction
   // n = 3;
   // callf = 1000;
-  // lowb = [];
-  // uppb = [];
+  // bounds = [];
   // randgen = list(mygen,123456,"urand");
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , lowb , uppb , randgen )
+  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , randgen )
   //
   // // Customize the function :
   // // use a function which has additionnal parameters.
@@ -134,9 +131,6 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //     r = sqrt(1/v) * (sum(x,"c") - e)
   // endfunction
   // n = 3;
-  // callf = 1000;
-  // lowb = [];
-  // uppb = [];
   // func = list(sumfunction2,n/2,n/12);
   // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n )
   //
@@ -149,8 +143,8 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //    genz/software/fort77/mvtexoh.f/RCRUDE, "Crude Monte-Carlo Algorithm with simple antithetic variates and weighted results on restart", Alan Genz
 
   [lhs, rhs] = argn();
-  if ( rhs < 2 | rhs > 6 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while the number of expected is between %d and %d."), "intprb_montecarlo", rhs, 2 , 6);
+  if ( rhs < 2 | rhs > 5 ) then
+    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while the number of expected is between %d and %d."), "intprb_montecarlo", rhs, 2 , 5);
     error(errmsg)
   end
   //
@@ -162,16 +156,10 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
       callf = varargin(3)
     end
   end
-  lowb = zeros(n,1)
+  bounds = [zeros(n,1) ones(n,1)]
   if ( rhs >= 4 ) then
     if ( varargin(4) <> [] ) then
-      lowb = varargin(4)
-    end
-  end
-  uppb = ones(n,1)
-  if ( rhs >= 5 ) then
-    if ( varargin(5) <> [] ) then
-      uppb = varargin(5)
+      bounds = varargin(4)
     end
   end
   body = [
@@ -191,6 +179,11 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   end
   //
   // Check input arguments
+  assert_type ( n , "n" , 2 , "constant" )
+  assert_type ( evalf , "evalf" , 3 , "constant" )
+  assert_type ( bounds , "bounds" , 4 , "constant" )
+  assert_type ( verbose , "verbose" , 5 , "boolean" )
+  //
   if ( n < 1 ) then
     errmsg = msprintf(gettext("%s: Unexpected number of dimensions : %d provided while a positive number is expected."), "intprb_crudemc", n);
     error(errmsg)
@@ -207,6 +200,13 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
     errmsg = msprintf(gettext("%s: Unexpected func : a function or list is expected, but current type is %s."), "intprb_crudemc",typeof(func));
     error(errmsg)
   end
+  if ( size(bounds) <> [n 2] ) then
+    errmsg = msprintf(gettext("%s: Unexpected bounds : expected size is [%d %d], but current size is [%d %d]."), "intprb_crudemc",n,2,size(bounds,"r"),size(bounds,"c"));
+    error(errmsg)
+  end
+  //
+  lowb = bounds (:,1)
+  uppb = bounds (:,2)
   //
   if ( type(randgen)==15 ) then  
     // List or tlist
@@ -243,4 +243,14 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   varf = sum((y-mu).^2) / (callf - 1)
   accur = volume * sqrt(varf) / sqrt(callf - 1)
 endfunction
+
+// Generates an error if the given variable is not of expected type
+function assert_type ( var , varname , ivar , expectedtype )
+  if ( typeof ( var ) <> expectedtype ) then
+    errmsg = msprintf(gettext("%s: Expected %s variable for variable %s at input #%d, but got %s instead."),"assert_typereal", expectedtype,varname , ivar , typeof(var) );
+    error(errmsg);
+  end
+endfunction
+
+
 

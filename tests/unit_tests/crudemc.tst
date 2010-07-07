@@ -98,7 +98,8 @@ dim_num = 1;
 callf = [];
 lowb = 10;
 uppb = 30;
-[ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , dim_num , callf , lowb , uppb );
+bounds = [lowb uppb];
+[ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , dim_num , callf , bounds );
 assert_close ( integr , 88.462660433244027 , 1.e-2 );
 assert_equal ( accur < 2.e-1 , %t );
 assert_close ( varf , 0.4358942726814049 , 1.e-1 );
@@ -118,9 +119,8 @@ global shrageseed;
 shrageseed = 123456;
 dim_num = 3;
 callf = 1000;
-lowb = [];
-uppb = [];
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , dim_num , callf , lowb , uppb , shragerand );
+bounds = [];
+[ integr , accur , varf ] = intprb_crudemc ( sumfunction , dim_num , callf , bounds , shragerand );
 assert_close ( integr , 0 , 1.e-1 );
 assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-1 );
@@ -134,10 +134,9 @@ function u = mygen ( m , n , seed , gentype )
 endfunction
 dim_num = 3;
 callf = 1000;
-lowb = [];
-uppb = [];
+bounds = [];
 randgen = list(mygen,123456,"urand");
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , dim_num , callf , lowb , uppb , randgen );
+[ integr , accur , varf ] = intprb_crudemc ( sumfunction , dim_num , callf , bounds , randgen );
 assert_close ( integr , 0 , 1.e-1 );
 assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-1 );
@@ -149,9 +148,6 @@ function r = sumfunction2 (m,n,x,e,v)
     r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
 dim_num = 3;
-callf = 1000;
-lowb = [];
-uppb = [];
 func = list(sumfunction2,dim_num/2,dim_num/12);
 [ integr , accur , varf ] = intprb_crudemc ( sumfunction , dim_num );
 assert_close ( integr , 0 , 1.e-1 );

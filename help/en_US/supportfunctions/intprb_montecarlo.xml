@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 09-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -28,13 +28,11 @@
    <title>Calling Sequence</title>
    <synopsis>
    integr = intprb_montecarlo ( func , n )
-   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf
-   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf )
-   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel )
-   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel , tolabs )
-   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel , tolabs , factsig )
-   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel , tolabs , factsig , randgen )
-   integr = intprb_montecarlo ( func , n , lowb , uppb , maxevalf , minevalf , tolrel , tolabs , factsig , randgen , verbose )
+   integr = intprb_montecarlo ( func , n , evalf )
+   integr = intprb_montecarlo ( func , n , evalf , bounds )
+   integr = intprb_montecarlo ( func , n , evalf , bounds , tol )
+   integr = intprb_montecarlo ( func , n , evalf , bounds , tol , randgen )
+   integr = intprb_montecarlo ( func , n , evalf , bounds , tol , randgen , verbose )
    [ integr , accur , varf , evalf ] = intprb_montecarlo ( ... )
    
    </synopsis>
@@ -47,20 +45,12 @@
       <listitem><para> the name of the function to be evaluated.</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
       <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
-   <varlistentry><term>lowb :</term>
-      <listitem><para> a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))</para></listitem></varlistentry>
-   <varlistentry><term>uppb :</term>
-      <listitem><para> a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))</para></listitem></varlistentry>
-   <varlistentry><term>maxevalf :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the maximum number of function evaluations. (default = 10^4)</para></listitem></varlistentry>
-   <varlistentry><term>minevalf :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the minimum number of function evaluations. (default = 10^2)</para></listitem></varlistentry>
-   <varlistentry><term>tolrel :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the relative tolerance on the accuracy. (default = 10^-2)</para></listitem></varlistentry>
-   <varlistentry><term>tolabs :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the absolute tolerance on the accuracy. (default = 10^-2)</para></listitem></varlistentry>
-   <varlistentry><term>factsig :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the multiplier of the standard deviation used in the stopping rule. (default = 2)</para></listitem></varlistentry>
+   <varlistentry><term>bounds :</term>
+      <listitem><para> a n x 2 matrix of doubles, where bounds(:,1) = lower bound and bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])</para></listitem></varlistentry>
+   <varlistentry><term>evalf :</term>
+      <listitem><para> a 2 x 1 matrix of floating point integers, evalf(1) = the maximum number of function evaluations and evalf(2) = the minimum number of function evaluations (default maxevalf = 10^4, minevalf = 10^2)</para></listitem></varlistentry>
+   <varlistentry><term>tol :</term>
+      <listitem><para> a 2 x 1 matrix of floating point integers, tol(1) = relative tolerance on the accuracy, tol(2) = absolute tolerance on the accuracy (default tolrel = 10^-2, tolabs = 10^-2)</para></listitem></varlistentry>
    <varlistentry><term>randgen :</term>
       <listitem><para> a function, the random number generator. (default = grand)</para></listitem></varlistentry>
    <varlistentry><term>verbose :</term>
@@ -109,14 +99,12 @@ In order to get good performance, the number of calls to the function is general
 not lower than minevalf.
    </para>
    <para>
-The error is estimated as accur = varf * stdy / sqrt(evalf), where stdy is the standard
-deviation associated with the outputs of the function. The default value varf = 2
+The error is estimated as accur = 2 * stdy / sqrt(evalf), where stdy is the standard
+deviation associated with the outputs of the function. This error
 ensures that the probability that the actual integral is in the interval [integr-accur,integr+accur]
 is greater than 95%. This is because the Monte-Carlo estimate follows a Normal (Laplace-Gauss) law,
 with variance variance(f)/sqrt(evalf). The probability 95% comes as the approximate probability
 that a normal variable is in the range [mu-2*sigma,mu+2*sigma].
-Larger values of the parameter varf will result in a tighter
-estimate of that probability, hence, a more accurate estimate of the integral.
    </para>
    <para>
 If the randgen input argument is the empty matrix, the grand function is used to produce
@@ -127,9 +115,6 @@ The algorithm stops if the condition accur &lt; tolrel * integr + tolabs is met.
 The default value of tolrel and tolabs is 10^-2. This corresponds to the order of magnitude
 of the expected accuracy for a function with mean zero and variance one, if the number of simulations
 is equal to 10^4 and varf = 2 (in this case, we have 2 * 1 / sqrt(10^2) = 2.10^-2).
-   </para>
-   <para>
-TODO : add optionnal parameters for the function, for the random number generator
    </para>
    <para>
 </para>

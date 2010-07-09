@@ -29,8 +29,9 @@ n = 1;
 callf = [];
 lowb = 10;
 uppb = 30;
+bounds = [lowb uppb];
 // Exact integral is 88.46266043324404.
-[ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , lowb , uppb )
+[ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , bounds )
 halt()   // Press return to continue
  
 // Customize the random number generator
@@ -48,9 +49,8 @@ global shrageseed;
 shrageseed = 123456;
 n = 3;
 callf = 100;
-lowb = [];
-uppb = [];
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , lowb , uppb , shragerand )
+bounds = [];
+[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , shragerand )
 halt()   // Press return to continue
  
 // Customize the random number generator :
@@ -62,10 +62,9 @@ u = grand ( m , n , "def" )
 endfunction
 n = 3;
 callf = 1000;
-lowb = [];
-uppb = [];
+bounds = [];
 randgen = list(mygen,123456,"urand");
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , lowb , uppb , randgen )
+[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , randgen )
 halt()   // Press return to continue
  
 // Customize the function :
@@ -74,9 +73,6 @@ function r = sumfunction2 (m,n,x,e,v)
 r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
 n = 3;
-callf = 1000;
-lowb = [];
-uppb = [];
 func = list(sumfunction2,n/2,n/12);
 [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n )
 halt()   // Press return to continue

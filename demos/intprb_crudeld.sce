@@ -33,10 +33,9 @@ endfunction
 n = 1;
 callf = [];
 ldseq = [];
-lowb = 10;
-uppb = 30;
+bounds = [10 30];
 // The exact answer is 88.46266043324404.
-integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , lowb , uppb )
+integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , bounds )
 halt()   // Press return to continue
  
 // Customize the low Discrepancy sequence.

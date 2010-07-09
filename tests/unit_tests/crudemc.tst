@@ -124,6 +124,8 @@ bounds = [];
 assert_close ( integr , 0 , 1.e-1 );
 assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-1 );
+assert_equal ( shrageseed , 1554624259 );
+
 
 //
 // Customize randgen, which has additionnal parameters
@@ -149,7 +151,7 @@ function r = sumfunction2 (m,n,x,e,v)
 endfunction
 dim_num = 3;
 func = list(sumfunction2,dim_num/2,dim_num/12);
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , dim_num );
+[ integr , accur , varf ] = intprb_crudemc ( func , dim_num );
 assert_close ( integr , 0 , 1.e-1 );
 assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-1 );

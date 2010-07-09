@@ -185,4 +185,22 @@ demosdir = cwd +"../../demos";
 modulename = "intprb";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename )
 
+//
+// Generate the API functions help
+helpdir = fullfile(cwd,"apifun");
+funmat = [
+  "intprb_checkrhs"
+  "intprb_checklhs"
+  "intprb_checktype"
+  "intprb_checkoption"
+  "intprb_checkdims"
+  "intprb_checksquare"
+  "intprb_checkvector"
+  "intprb_checkscalar"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = cwd +"../../demos";
+modulename = "intprb";
+helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename )
+
 

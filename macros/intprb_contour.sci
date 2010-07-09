@@ -26,6 +26,10 @@ function intprb_contour ( nprob )
   //   Michael Baudin - 2010 - DIGITEO
   
   //
+  // Check input arguments
+  intprb_checktype   ( "intprb_contour" , nprob ,    "nprob" ,    1 , "constant" )
+  intprb_checkscalar ( "intprb_contour" , nprob ,    "nprob" ,    1 )
+  //
   body = [
   "x = [x1 x2]"
   "[n,p]=intprb_getsetup("+string(nprob)+")"

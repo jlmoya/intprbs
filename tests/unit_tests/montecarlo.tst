@@ -169,8 +169,38 @@ dim_num = 3;
 evalf = [1000 1000];
 bounds = [];
 tol = [];
-// FIX THIS : DOES NOT WORK
 [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , shragerand );
+assert_close ( integr , 0 , 1.e-1 );
+assert_equal ( accur < 1.e-1 , %t );
+assert_close ( varf , 1 , 1.e-1 );
+assert_equal ( shrageseed , 1554624259 );
+
+//
+// Customize randgen, which has additionnal parameters
+function u = mygen ( m , n , seed , gentype )
+  grand ( "setgen" , gentype )
+  grand ( "setsd" , seed )
+  u = grand ( m , n , "def" )
+endfunction
+dim_num = 3;
+callf = [1000 1000];
+bounds = [];
+tol = [];
+randgen = list(mygen,123456,"urand");
+[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , callf , bounds , tol , randgen );
+assert_close ( integr , 0 , 1.e-1 );
+assert_equal ( accur < 1.e-1 , %t );
+assert_close ( varf , 1 , 1.e-1 );
+
+//
+// Customize the function :
+// use a function which has additionnal parameters.
+function r = sumfunction2 (m,n,x,e,v)
+  r = sqrt(1/v) * (sum(x,"c") - e)
+endfunction
+dim_num = 3;
+func = list(sumfunction2,dim_num/2,dim_num/12);
+[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( func , dim_num );
 assert_close ( integr , 0 , 1.e-1 );
 assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-1 );

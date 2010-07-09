@@ -6,7 +6,7 @@
 
 
 
-function result = intprb_getproblems(varargin)
+function result = intprb_getproblems (varargin)
   // Lists the problems.
   //
   // Calling Sequence
@@ -64,10 +64,8 @@ function result = intprb_getproblems(varargin)
   //   Michael Baudin - 2010 - DIGITEO
   
   [lhs, rhs] = argn();
-  if ( rhs > 2 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while at most 1 is expected."), "intprb_getproblems", rhs);
-    error(errmsg)
-  end
+  intprb_checkrhs ( "intprb_getproblems" , rhs , 0 , 2 )
+  intprb_checklhs ( "intprb_getproblems" , lhs , 0 , 1 )
   //
   namematrix = intprb_getname()
   //

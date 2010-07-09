@@ -9,16 +9,14 @@ function integr = intprb_crudeld ( varargin )
   //   integr = intprb_crudeld ( func , n )
   //   integr = intprb_crudeld ( func , n , ldseq )
   //   integr = intprb_crudeld ( func , n , ldseq , callf )
-  //   integr = intprb_crudeld ( func , n , ldseq , callf , lowb )
-  //   integr = intprb_crudeld ( func , n , ldseq , callf , lowb , uppb )
+  //   integr = intprb_crudeld ( func , n , ldseq , callf , bounds )
   //
   // Parameters
   //   func : the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.
   //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
   //   ldseq : a 1 x 1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list.
   //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e3)
-  //   lowb : a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))
-  //   uppb : a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))
+  //   bounds : a n x 2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
   //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
   //
   // Description
@@ -88,10 +86,9 @@ function integr = intprb_crudeld ( varargin )
   // n = 1;
   // callf = [];
   // ldseq = [];
-  // lowb = 10;
-  // uppb = 30;
+  // bounds = [10 30];
   // // The exact answer is 88.46266043324404.
-  // integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , lowb , uppb )
+  // integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , bounds )
   //
   // // Customize the low Discrepancy sequence.
   // // Uses our own generator (here, a basic random number generator).
@@ -155,10 +152,8 @@ function integr = intprb_crudeld ( varargin )
   //    genz/software/fort77/mvtexoh.f/RCRUDE, "Crude Monte-Carlo Algorithm with simple antithetic variates and weighted results on restart", Alan Genz
 
   [lhs, rhs] = argn();
-  if ( rhs < 2 | rhs > 6 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while the number of expected is between %d and %d."), "intprb_montecarlo", rhs, 2 , 6);
-    error(errmsg)
-  end
+  intprb_checkrhs ( "intprb_crudeld" , rhs , 2 , 6 )
+  intprb_checklhs ( "intprb_crudeld" , lhs , 0 , 1 )
   //
   func = varargin(1)
   n = varargin(2)
@@ -174,38 +169,33 @@ function integr = intprb_crudeld ( varargin )
       callf = varargin(4)
     end
   end
-  lowb = zeros(n,1)
+  bounds = [zeros(n,1) ones(n,1)]
   if ( rhs >= 5 ) then
     if ( varargin(5) <> [] ) then
-      lowb = varargin(5)
-    end
-  end
-  uppb = ones(n,1)
-  if ( rhs >= 6 ) then
-    if ( varargin(6) <> [] ) then
-      uppb = varargin(6)
+      bounds = varargin(5)
     end
   end
   //
   // Check input arguments
-  assert_type ( n , "n" , 2 , "constant" )
-  assert_type ( callf , "callf" , 4 , "constant" )
-  assert_type ( lowb , "lowb" , 5 , "constant" )
-  assert_type ( uppb , "uppb" , 6 , "constant" )
+  intprb_checktype ( "intprb_crudeld" , func ,   "func" ,  1 , [ "function" "list" ] )
+  intprb_checktype ( "intprb_crudeld" , n ,      "n" ,     2 , "constant" )
+  intprb_checktype ( "intprb_crudeld" , ldseq ,  "ldseq" , 3 , [ "string" "function" "list" ] )
+  intprb_checktype ( "intprb_crudeld" , callf ,  "callf" , 4 , "constant" )
+  intprb_checktype ( "intprb_crudeld" , bounds , "bounds" ,  5 , "constant" )
+  //
+  intprb_checkscalar ( "intprb_crudeld" , n ,       "n" ,       2 )
+  if ( typeof(ldseq) == "string" ) then
+  intprb_checkscalar ( "intprb_crudeld" , ldseq ,   "ldseq" ,   3 )
+  end
+  intprb_checkscalar ( "intprb_crudeld" , callf ,   "callf" ,   4 )
+  intprb_checkdims   ( "intprb_crudeld" , bounds ,  "bounds" ,    5 , [n 2] )
+  //
   if ( n < 1 ) then
     errmsg = msprintf(gettext("%s: Unexpected number of dimensions : %d provided while a positive number is expected."), "intprb_crudeld", n);
     error(errmsg)
   end
   if ( callf < 1 ) then
     errmsg = msprintf(gettext("%s: Unexpected number of function calls : %d provided while a positive number is expected."), "intprb_crudeld", callf);
-    error(errmsg)
-  end
-  if ( and ( typeof(ldseq) <> [ "string" "function" "list" ] ) ) then
-    errmsg = msprintf(gettext("%s: Unexpected ldseq : a string or function is expected, but current type is %s."), "intprb_crudeld",typeof(ldseq));
-    error(errmsg)
-  end
-  if ( and ( type(func) <> [ 11 13 15 ] ) ) then
-    errmsg = msprintf(gettext("%s: Unexpected func : a function or list is expected, but current type is %s."), "intprb_crudeld",typeof(func));
     error(errmsg)
   end
   //
@@ -216,11 +206,15 @@ function integr = intprb_crudeld ( varargin )
     error(errmsg)
   end
   //
+  lowb = bounds (:,1)
+  uppb = bounds (:,2)
+  //
   // Generate the experiments
   if ( typeof(ldseq) == "string" ) then
     strict = %t;
     [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict );
-  elseif ( type(ldseq)==13 | type(ldseq)==11 ) then
+  elseif ( typeof(ldseq) == "function" ) then
+    // Macro
     u = ldseq ( callf , n );
     evalf = callf
   else
@@ -235,16 +229,13 @@ function integr = intprb_crudeld ( varargin )
   end
   //
   x = ones(evalf,1) * lowb' + (ones(evalf,1) * (uppb - lowb)') .*u;
-  if ( type(func)==15 ) then
+  if ( typeof(func) == "list" ) then
     // List or tlist
     R = func(1); 
     y = R ( evalf , n , func(2:$)); 
-  elseif ( type(func)==13 | type(func)==11 ) then
+  elseif ( typeof(func) == "function" ) then
     // Macro or compiled macro
     y = func ( evalf , n , x );
-  else
-    msg = msprintf(gettext("%s: Unknown type %d for func.") , "intprb_crudeld",type(func));
-    error ( msg )
   end
   if ( size(y) <> [evalf 1] ) then
     msg = msprintf(gettext("%s: Error: The expected shape of y = func(m,n,x) is [%d,%d], while computed shape is [%d,%d].") , "intprb_crudeld",m,1,size(y,"r"),size(y,"c"));
@@ -255,11 +246,4 @@ function integr = intprb_crudeld ( varargin )
   integr = volume * mu
 endfunction
 
-// Generates an error if the given variable is not of expected type
-function assert_type ( var , varname , ivar , expectedtype )
-  if ( typeof ( var ) <> expectedtype ) then
-    errmsg = msprintf(gettext("%s: Expected %s variable for variable %s at input #%d, but got %s instead."),"assert_typereal", expectedtype,varname , ivar , typeof(var) );
-    error(errmsg);
-  end
-endfunction
 

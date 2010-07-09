@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 09-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -30,8 +30,7 @@
    integr = intprb_crudeld ( func , n )
    integr = intprb_crudeld ( func , n , ldseq )
    integr = intprb_crudeld ( func , n , ldseq , callf )
-   integr = intprb_crudeld ( func , n , ldseq , callf , lowb )
-   integr = intprb_crudeld ( func , n , ldseq , callf , lowb , uppb )
+   integr = intprb_crudeld ( func , n , ldseq , callf , bounds )
    
    </synopsis>
 </refsynopsisdiv>
@@ -47,10 +46,8 @@
       <listitem><para> a 1 x 1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list.</para></listitem></varlistentry>
    <varlistentry><term>callf :</term>
       <listitem><para> a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e3)</para></listitem></varlistentry>
-   <varlistentry><term>lowb :</term>
-      <listitem><para> a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))</para></listitem></varlistentry>
-   <varlistentry><term>uppb :</term>
-      <listitem><para> a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))</para></listitem></varlistentry>
+   <varlistentry><term>bounds :</term>
+      <listitem><para> a n x 2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])</para></listitem></varlistentry>
    <varlistentry><term>integr :</term>
       <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
    </variablelist>
@@ -105,6 +102,9 @@ input arguments a1, a2, will be automatically be appended at the
 end of the calling sequence of rg.
    </para>
    <para>
+TODO : update lowb, uppb to bounds
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -139,10 +139,9 @@ endfunction
 n = 1;
 callf = [];
 ldseq = [];
-lowb = 10;
-uppb = 30;
+bounds = [10 30];
 // The exact answer is 88.46266043324404.
-integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , lowb , uppb )
+integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , bounds )
 
 // Customize the low Discrepancy sequence.
 // Uses our own generator (here, a basic random number generator).

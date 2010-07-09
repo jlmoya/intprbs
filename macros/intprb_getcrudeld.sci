@@ -42,10 +42,8 @@ function integr = intprb_getcrudeld ( varargin )
   //
 
   [lhs, rhs] = argn();
-  if ( rhs < 4 | rhs > 5 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while the number of expected is between %d and %d."), "intprb_getcrudeld", rhs, 4 , 5);
-    error(errmsg)
-  end
+  intprb_checkrhs ( "intprb_getcrudeld" , rhs , 4 , 5 )
+  intprb_checklhs ( "intprb_getcrudeld" , lhs , 0 , 1 )
   //
   nprob = varargin(1)
   n = varargin(2)
@@ -59,11 +57,17 @@ function integr = intprb_getcrudeld ( varargin )
   end
   //
   // Check arguments
-  assert_type ( nprob , "nprob" , 1 , "constant" )
-  assert_type ( n , "n" , 2 , "constant" )
-  assert_type ( p , "p" , 3 , "constant" )
-  assert_type ( callf , "callf" , 4 , "constant" )
-  assert_type ( ldseq , "ldseq" , 5 , "string" )
+  intprb_checktype ( "intprb_getcrudeld" , nprob , "nprob" , 1 , "constant" )
+  intprb_checktype ( "intprb_getcrudeld" , n ,     "n" ,     2 , "constant" )
+  intprb_checktype ( "intprb_getcrudeld" , p ,     "p" ,     3 , "constant" )
+  intprb_checktype ( "intprb_getcrudeld" , callf , "callf" , 4 , "constant" )
+  intprb_checktype ( "intprb_getcrudeld" , ldseq , "ldseq" , 5 , "string" )
+  //
+  intprb_checkscalar ( "intprb_getcrudeld" , nprob , "nprob" , 1 )
+  intprb_checkscalar ( "intprb_getcrudeld" , n ,     "n" ,     2 )
+  // Do not check the size of p : let the particular function manage its own data
+  intprb_checkscalar ( "intprb_getcrudeld" , callf , "callf" , 4 )
+  intprb_checkscalar ( "intprb_getcrudeld" , ldseq , "ldseq" , 5 )
   //
   // Define a wrapper over the intprb function
   body = [
@@ -77,11 +81,4 @@ function integr = intprb_getcrudeld ( varargin )
   integr = intprb_crudeld ( func , n , ldseq , callf )
 endfunction
 
-// Generates an error if the given variable is not of expected type
-function assert_type ( var , varname , ivar , expectedtype )
-  if ( typeof ( var ) <> expectedtype ) then
-    errmsg = msprintf(gettext("%s: Expected %s variable for variable %s at input #%d, but got %s instead."),"assert_typereal", expectedtype,varname , ivar , typeof(var) );
-    error(errmsg);
-  end
-endfunction
 

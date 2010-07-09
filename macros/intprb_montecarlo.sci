@@ -79,10 +79,8 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   //    genz/software/fort77/mvtexoh.f/RCRUDE, "Crude Monte-Carlo Algorithm with simple antithetic variates and weighted results on restart", Alan Genz
 
   [lhs, rhs] = argn();
-  if ( rhs < 2 | rhs > 7 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d to %d are expected."), "intprb_montecarlo", rhs , 2 , 7 );
-    error(errmsg)
-  end
+  intprb_checkrhs ( "intprb_montecarlo" , rhs , 2 , 7 )
+  intprb_checklhs ( "intprb_montecarlo" , lhs , 0 , 5 )
   //
   func = varargin(1)
   n = varargin(2)
@@ -124,11 +122,19 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   end
   //
   // Check input arguments
-  assert_type ( n , "n" , 2 , "constant" )
-  assert_type ( evalf , "evalf" , 3 , "constant" )
-  assert_type ( bounds , "bounds" , 4 , "constant" )
-  assert_type ( tol , "tol" , 5 , "constant" )
-  assert_type ( verbose , "verbose" , 7 , "boolean" )
+  intprb_checktype ( "intprb_montecarlo" , func ,    "func" ,    1 , [ "function" "list" ] )
+  intprb_checktype ( "intprb_montecarlo" , n ,       "n" ,       2 , "constant" )
+  intprb_checktype ( "intprb_montecarlo" , evalf ,   "evalf" ,   3 , "constant" )
+  intprb_checktype ( "intprb_montecarlo" , bounds ,  "bounds" ,  4 , "constant" )
+  intprb_checktype ( "intprb_montecarlo" , tol ,     "tol" ,     5 , "constant" )
+  intprb_checktype ( "intprb_montecarlo" , randgen , "randgen" , 6 , [ "function" "list" ] )
+  intprb_checktype ( "intprb_montecarlo" , verbose , "verbose" , 7 , "boolean" )
+  //
+  intprb_checkscalar ( "intprb_montecarlo" , n ,       "n" ,       2 )
+  intprb_checkvector ( "intprb_montecarlo" , evalf ,   "evalf" ,   3 , 2 )
+  intprb_checkdims   ( "intprb_montecarlo" , bounds ,  "bounds" ,  4 , [n 2] )
+  intprb_checkvector ( "intprb_montecarlo" , tol ,     "tol" ,     5 , 2 )
+  intprb_checkscalar ( "intprb_montecarlo" , verbose , "verbose" , 7 )
   //
   if ( n < 1 ) then
     errmsg = msprintf(gettext("%s: Unexpected number of dimensions : %d provided while a positive number is expected."), "intprb_montecarlo", n);
@@ -152,14 +158,6 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   end
   if ( tol(2) < 0 ) then
     errmsg = msprintf(gettext("%s: Unexpected tolabs = tol(2) : %e provided while it is expected to be positive."), "intprb_montecarlo", tol(2));
-    error(errmsg)
-  end
-  if ( typeof(verbose) <> "boolean" ) then
-    errmsg = msprintf(gettext("%s: Unexpected verbose : a boolean is expected, but current type is %s."), "intprb_montecarlo",typeof(verbose));
-    error(errmsg)
-  end
-  if ( typeof(randgen) <> "function" ) then
-    errmsg = msprintf(gettext("%s: Unexpected randgen : a function is expected, but current type is %s."), "intprb_montecarlo",typeof(randgen));
     error(errmsg)
   end
   //
@@ -217,14 +215,4 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
     evalf = evalf + minevalf
   end
 endfunction
-
-// Generates an error if the given variable is not of expected type
-function assert_type ( var , varname , ivar , expectedtype )
-  if ( typeof ( var ) <> expectedtype ) then
-    errmsg = msprintf(gettext("%s: Expected %s variable for variable %s at input #%d, but got %s instead."),"assert_typereal", expectedtype,varname , ivar , typeof(var) );
-    error(errmsg);
-  end
-endfunction
-
-
 

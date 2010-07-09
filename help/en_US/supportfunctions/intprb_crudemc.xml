@@ -15,7 +15,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <info>
-    <pubdate>$LastChangedDate: 07-Jul-2010 $</pubdate>
+    <pubdate>$LastChangedDate: 09-Jul-2010 $</pubdate>
   </info>
 
   <refnamediv>
@@ -29,9 +29,8 @@
    <synopsis>
    integr = intprb_crudemc ( func , n )
    integr = intprb_crudemc ( func , n , callf )
-   integr = intprb_crudemc ( func , n , callf , lowb )
-   integr = intprb_crudemc ( func , n , callf , lowb , uppb )
-   integr = intprb_crudemc ( func , n , callf , lowb , uppb , randgen )
+   integr = intprb_crudemc ( func , n , callf , bounds )
+   integr = intprb_crudemc ( func , n , callf , bounds , randgen )
    [ integr , accur , varf ] = intprb_crudemc ( ... )
    
    </synopsis>
@@ -46,10 +45,8 @@
       <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>callf :</term>
       <listitem><para> a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)</para></listitem></varlistentry>
-   <varlistentry><term>lowb :</term>
-      <listitem><para> a n x 1 matrix of doubles, the lower bound of integration (default = zeros(n,1))</para></listitem></varlistentry>
-   <varlistentry><term>uppb :</term>
-      <listitem><para> a n x 1 matrix of doubles, the upper bound of integration (default = ones(n,1))</para></listitem></varlistentry>
+   <varlistentry><term>bounds :</term>
+      <listitem><para> a n x 2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])</para></listitem></varlistentry>
    <varlistentry><term>randgen :</term>
       <listitem><para> a function, the random number generator. (default = grand)</para></listitem></varlistentry>
    <varlistentry><term>integr :</term>
@@ -144,8 +141,9 @@ n = 1;
 callf = [];
 lowb = 10;
 uppb = 30;
+bounds = [lowb uppb];
 // Exact integral is 88.46266043324404.
-[ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , lowb , uppb )
+[ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , bounds )
 
 // Customize the random number generator
 function r = shragerand ( m , n )
@@ -162,9 +160,8 @@ global shrageseed;
 shrageseed = 123456;
 n = 3;
 callf = 100;
-lowb = [];
-uppb = [];
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , lowb , uppb , shragerand )
+bounds = [];
+[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , shragerand )
 
 // Customize the random number generator :
 // configure a random number generator which has optionnal arguments.
@@ -175,10 +172,9 @@ u = grand ( m , n , "def" )
 endfunction
 n = 3;
 callf = 1000;
-lowb = [];
-uppb = [];
+bounds = [];
 randgen = list(mygen,123456,"urand");
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , lowb , uppb , randgen )
+[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , randgen )
 
 // Customize the function :
 // use a function which has additionnal parameters.
@@ -186,9 +182,6 @@ function r = sumfunction2 (m,n,x,e,v)
 r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
 n = 3;
-callf = 1000;
-lowb = [];
-uppb = [];
 func = list(sumfunction2,n/2,n/12);
 [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n )
 

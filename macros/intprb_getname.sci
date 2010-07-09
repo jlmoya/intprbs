@@ -6,7 +6,7 @@
 
 
 
-function name = intprb_getname(varargin)
+function name = intprb_getname ( varargin )
   // Returns the name.
   //
   // Calling Sequence
@@ -49,10 +49,8 @@ function name = intprb_getname(varargin)
   //   "Integration Problems User's Manual", Michael Baudin, 2010
 
   [lhs,rhs]=argn();
-  if ( rhs > 2 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while at most 2 are expected."), "intprb_getname", rhs);
-    error(errmsg)
-  end
+  intprb_checkrhs ( "intprb_getname" , rhs , 0 , 2 )
+  intprb_checklhs ( "intprb_getname" , lhs , 0 , 1 )
   //
   if ( rhs < 1 ) then
     prbmat = []

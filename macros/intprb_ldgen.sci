@@ -60,10 +60,8 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
   //   Michael Baudin - 2010 - DIGITEO
   
   [lhs, rhs] = argn();
-  if ( rhs < 2 | rhs > 5 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while from %d to %d are expected."), "intprb_ldgen", rhs,2,5);
-    error(errmsg)
-  end
+  intprb_checkrhs ( "intprb_ldgen" , rhs , 2 , 5 )
+  intprb_checklhs ( "intprb_ldgen" , lhs , 0 , 2 )
   //
   callf = varargin(1)
   n = varargin(2)
@@ -86,11 +84,18 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
     end
   end
   //
-  assert_type ( callf , "callf" , 1 , "constant" )
-  assert_type ( n , "n" , 2, "constant" )
-  assert_type ( ldseq , "ldseq" , 3, "string" )
-  assert_type ( strict , "strict" , 4, "boolean" )
-  assert_type ( verbose , "verbose" , 5, "boolean" )
+  // Check input arguments
+  intprb_checktype ( "intprb_ldgen" , callf ,   "callf" ,   1 , "constant" )
+  intprb_checktype ( "intprb_ldgen" , n ,       "n" ,       2 , "constant" )
+  intprb_checktype ( "intprb_ldgen" , ldseq ,   "ldseq" ,   3 , "string" )
+  intprb_checktype ( "intprb_ldgen" , strict ,  "strict" ,  4 , "boolean" )
+  intprb_checktype ( "intprb_ldgen" , verbose , "verbose" , 5 , "boolean" )
+  //
+  intprb_checkscalar ( "intprb_ldgen" , callf ,    "callf" ,    1 )
+  intprb_checkscalar ( "intprb_ldgen" , n ,        "n" ,        2 )
+  intprb_checkscalar ( "intprb_ldgen" , ldseq ,    "ldseq" ,    3 )
+  intprb_checkscalar ( "intprb_ldgen" , strict ,   "strict" ,   4 )
+  intprb_checkscalar ( "intprb_ldgen" , verbose ,  "verbose" ,  5 )
   //
   // Check that the lowdisc module is there
   isld = atomsIsLoaded("lowdisc")
@@ -168,14 +173,5 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
   [lds,u]=lowdisc_next(lds,evalf);
   lds = lowdisc_destroy(lds);
 endfunction
-
-// Generates an error if the given variable is not of expected type
-function assert_type ( var , varname , ivar , expectedtype )
-  if ( typeof ( var ) <> expectedtype ) then
-    errmsg = msprintf(gettext("%s: Expected %s variable for variable %s at input #%d, but got %s instead."),"assert_typereal", expectedtype,varname , ivar , typeof(var) );
-    error(errmsg);
-  end
-endfunction
-
 
 

@@ -97,9 +97,8 @@ endfunction
 dim_num = 1;
 callf = [];
 ldseq = [];
-lowb = 10;
-uppb = 30;
-integr = intprb_crudeld ( sqrtfunction , dim_num , ldseq , callf , lowb , uppb );
+bounds = [10 30];
+integr = intprb_crudeld ( sqrtfunction , dim_num , ldseq , callf , bounds );
 assert_close ( integr , 88.462660433244027 , 1.e-6 );
 
 //

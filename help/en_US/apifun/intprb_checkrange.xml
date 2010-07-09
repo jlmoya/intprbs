@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from intprb_checkrange.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="intprb_checkrange" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 09-Jul-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>intprb_checkrange</refname><refpurpose>Check that the value is in a given range.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   errmsg = intprb_checkrange ( funname , var , varname , ivar , expectedopt )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>funname :</term>
+      <listitem><para> a 1 x 1 matrix of strings, the name of the calling function.</para></listitem></varlistentry>
+   <varlistentry><term>var :</term>
+      <listitem><para> a 1 x 1 matrix of valid Scilab data type, the variable</para></listitem></varlistentry>
+   <varlistentry><term>varname :</term>
+      <listitem><para> a 1 x 1 matrix of string, the name of the variable</para></listitem></varlistentry>
+   <varlistentry><term>ivar :</term>
+      <listitem><para> a 1 x 1 matrix of floating point integers, the index of the input argument in the calling sequence</para></listitem></varlistentry>
+   <varlistentry><term>vmin :</term>
+      <listitem><para> a matrix of values, the minimum value for the variable #ivar</para></listitem></varlistentry>
+   <varlistentry><term>vmax :</term>
+      <listitem><para> a matrix of values, the maximum value for the variable #ivar</para></listitem></varlistentry>
+   <varlistentry><term>errmsg :</term>
+      <listitem><para> a 1 x 1 matrix of strings, the error message. If there was no error, the error message is the empty matrix.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function is designed to be used to design functions where an
+input argument is expected to be greater or equal to a threshold.
+The error is generated if the condition and ( vmin &lt;= var &amp; var &lt;= vmax ) is false.
+This function can be used for whatever variable type for which
+the comparison "&lt;=" can be evaluated.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// The function takes an argument x such that 0<= x <=1.
+function y = myfunction ( x )
+intprb_checkrange ( "myfunction" , x , "x" , 1 , 0 , 1 )
+y = sqrt(1-x)
+endfunction
+// Calling sequences which work
+myfunction ( [0.1 0.2 0.8] )
+// Calling sequences which generate an error
+myfunction ( [-0.1 0.2 0.8] )
+myfunction ( [0.1 0.2 1.8] )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin - 2010 - DIGITEO</member>
+   </simplelist>
+</refsection>
+</refentry>

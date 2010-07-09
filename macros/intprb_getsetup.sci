@@ -6,7 +6,7 @@
 
 
 
-function [n,p] = intprb_getsetup(nprob)
+function [n,p] = intprb_getsetup (nprob)
   // Returns the parameters of the problem.
   //
   // Calling Sequence
@@ -36,8 +36,8 @@ function [n,p] = intprb_getsetup(nprob)
 
   //
   // Check input arguments
-  intprb_checktype   ( "intprb_getvariance" , nprob ,    "nprob" ,    1 , "constant" )
-  intprb_checkscalar ( "intprb_getvariance" , nprob ,    "nprob" ,    1 )
+  intprb_checktype   ( "intprb_getsetup" , nprob ,    "nprob" ,    1 , "constant" )
+  intprb_checkscalar ( "intprb_getsetup" , nprob ,    "nprob" ,    1 )
   //
   n = intprb_getfunc([],[],[],[],nprob,4)
   p = intprb_getfunc([],n,[],[],nprob,7)

@@ -6,7 +6,7 @@
 
 
 
-function f = intprb_getfcn(m,n,x,p,nprob)
+function f = intprb_getfcn (m,n,x,p,nprob)
   // Returns the function value.
   //
   // Calling Sequence
@@ -63,16 +63,17 @@ function f = intprb_getfcn(m,n,x,p,nprob)
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010
 
-  [lhs,rhs]=argn();
-  if ( rhs <> 5 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d are expected."), "intprb_getfcn", rhs,5);
-    error(errmsg)
-  end
   //
-  if ( size(x) <> [m n] ) then
-    errmsg = msprintf(gettext("%s: Unexpected shape for x : [%d %d] provided while [%d %d] is expected."), "intprb_getfcn", size(x,"r") , size(x,"c") , m , n);
-    error(errmsg)
-  end
+  intprb_checktype   ( "intprb_getfcn" , m ,       "m" ,      1 , "constant" )
+  intprb_checkscalar ( "intprb_getfcn" , m ,       "m" ,      1 )
+  intprb_checktype   ( "intprb_getfcn" , n ,       "n" ,      2 , "constant" )
+  intprb_checkscalar ( "intprb_getfcn" , n ,       "n" ,      2 )
+  intprb_checktype   ( "intprb_getfcn" , x ,       "x" ,      3 , "constant" )
+  intprb_checkdims   ( "intprb_getfcn" , x ,       "x" ,      3 , [m n] )
+  intprb_checktype   ( "intprb_getfcn" , p ,       "p" ,      4 , "constant" )
+  // Do not check the size of p : let the function manage it.
+  intprb_checktype   ( "intprb_getfcn" , nprob ,   "nprob" ,  5 , "constant" )
+  intprb_checkscalar ( "intprb_getfcn" , nprob ,   "nprob" ,  5 )
   //
   f = intprb_getfunc(m,n,x,p,nprob,1)
 endfunction

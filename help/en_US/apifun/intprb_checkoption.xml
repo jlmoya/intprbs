@@ -19,7 +19,7 @@
   </info>
 
   <refnamediv>
-    <refname>intprb_checkoption</refname><refpurpose>Generates an error if the value corresponding to an input argument is unknown.</refpurpose>
+    <refname>intprb_checkoption</refname><refpurpose>Generates an error if the value of an input argument is not expected.</refpurpose>
   </refnamediv>
 
 

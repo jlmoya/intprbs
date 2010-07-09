@@ -18,6 +18,8 @@ function errmsg = intprb_checkrhs ( funname , rhs , rhsmin , rhsmax )
   // Description
   // This function is designed to be used to design functions with 
   // variable number of input arguments.
+  // Notice that it is useless to call this function if the 
+  // function definition does not use the varargin statement.
   //
   // Examples
   // // The function takes 2/3 input arguments and 0/1 output arguments

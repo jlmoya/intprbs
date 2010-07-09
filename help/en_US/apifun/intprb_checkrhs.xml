@@ -53,6 +53,8 @@
    <para>
 This function is designed to be used to design functions with
 variable number of input arguments.
+Notice that it is useless to call this function if the
+function definition does not use the varargin statement.
    </para>
    <para>
 </para>

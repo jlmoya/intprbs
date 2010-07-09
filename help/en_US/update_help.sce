@@ -210,6 +210,9 @@ funmat = [
   "intprb_checkvecrow"
   "intprb_checkveccol"
   "intprb_checkscalar"
+  "intprb_checkgreq"
+  "intprb_checkloweq"
+  "intprb_checkrange"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

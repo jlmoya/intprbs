@@ -6,11 +6,11 @@
 
 
 
-function e=intprb_getexpect(n,p,nprob)
+function e = intprb_getexpect (n,p,nprob)
   // Returns the expectation of the problem.
   //
   // Calling Sequence
-  //   e=intprb_getexpect(n,p,nprob)
+  //   e = intprb_getexpect (n,p,nprob)
   //
   // Parameters
   //   n: the number of variables, i.e. the size of x
@@ -37,12 +37,14 @@ function e=intprb_getexpect(n,p,nprob)
   //
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010
-
-  [lhs,rhs]=argn();
-  if ( rhs <> 3 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d are expected."), "intprb_getexpect", rhs,3);
-    error(errmsg)
-  end
+  
+  //
+  intprb_checktype   ( "intprb_getexpect" , n ,       "n" ,      1 , "constant" )
+  intprb_checkscalar ( "intprb_getexpect" , n ,       "n" ,      1 )
+  intprb_checktype   ( "intprb_getexpect" , p ,       "p" ,      2 , "constant" )
+  // Do not check the size of p : let the function manage it.
+  intprb_checktype   ( "intprb_getexpect" , nprob ,   "nprob" ,  3 , "constant" )
+  intprb_checkscalar ( "intprb_getexpect" , nprob ,   "nprob" ,  3 )
   //
   x = []
   m = []

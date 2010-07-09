@@ -3,7 +3,7 @@
 // This file must be used under the terms of the GNU LGPL license.
 
 function errmsg = intprb_checkoption ( funname , var , varname , ivar , expectedopt )
-  // Generates an error if the value corresponding to an input argument is unknown.
+  // Generates an error if the value of an input argument is not expected.
   //
   // Calling Sequence
   //   errmsg = intprb_checkoption ( funname , var , varname , ivar , expectedopt )

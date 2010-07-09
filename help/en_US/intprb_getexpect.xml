@@ -27,7 +27,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   e=intprb_getexpect(n,p,nprob)
+   e = intprb_getexpect (n,p,nprob)
    
    </synopsis>
 </refsynopsisdiv>

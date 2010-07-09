@@ -6,7 +6,7 @@
 
 
 
-function prb_n = intprb_getvarprbs()
+function prb_n = intprb_getvarprbs ()
   // Returns the array of problems with variable n.
   //
   // Calling Sequence
@@ -31,7 +31,7 @@ function prb_n = intprb_getvarprbs()
   //
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010
-
+  
   nprobmax = intprb_getproblems()
   prb_n = []
   for nprob = 1 : nprobmax

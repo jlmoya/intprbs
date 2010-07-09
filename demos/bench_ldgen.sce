@@ -4,10 +4,17 @@
 
 
 
-
-// Check the performances of all sequences
 callf = 1000;
 n = 4;
+
+mprintf("=======================================================\n");
+mprintf("Check the performances of Low Discrepancy sequences\n");
+mprintf("We generate %d elements in dimension %d with various sequences.\n",callf,n);
+mprintf("This implies that the total number of numbers is : %d \n",callf * n);
+mprintf("The column Time (s) is the time in seconds to generate the numbers.\n");
+mprintf("The column T/10^6 Nb is the equivalent time in seconds to \n")
+mprintf("generate a total of 10^6 numbers (number of elements times the number of dimensions).\n");
+mprintf("=======================================================\n");
 seqmat = lowdisc_methods ();
 mprintf("%-20s %10s %10s %10s\n","Name","Eval f", "Time (s)", "T/10^6 Nb")
 k = 0;

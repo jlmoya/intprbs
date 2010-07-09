@@ -42,6 +42,7 @@ function result = intprb_getproblems (varargin)
   //   str = intprb_getproblems(1:nprobmax,%f)
   //
   //   // Do a Monte-Carlo on all problems
+  //   stacksize("max");
   //   nprobmax = intprb_getproblems();
   //   for nprob = 1 : nprobmax
   //     shortname = intprb_getname(nprob);

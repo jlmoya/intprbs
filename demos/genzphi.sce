@@ -119,9 +119,16 @@ endfunction
 
 // Shows that genz_phi is the same as cdfnor
 
+mprintf("Shows that genz_phi is the same as cdfnor\n");
 for x = (-10:10)
   mprintf("x=%+10e, phi(x)=%+10e, cdfnor(x)=%e\n",x , genz_phi(x), cdfnor("PQ",x,0,1))
 end
 
 
+//
+// Load this script into the editor
+//
+filename = "genzphi.sce";
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 

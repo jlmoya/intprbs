@@ -35,7 +35,7 @@ bounds = [lowb uppb];
 halt()   // Press return to continue
  
 // Customize the random number generator
-function r = shragerand ( m , n )
+function r = shrand ( m , n )
 global shrageseed
 r = zeros(m,n)
 for k = 1 : m
@@ -50,7 +50,7 @@ shrageseed = 123456;
 n = 3;
 callf = 100;
 bounds = [];
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , shragerand )
+[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , shrand )
 halt()   // Press return to continue
  
 // Customize the random number generator :

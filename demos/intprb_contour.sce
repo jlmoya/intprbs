@@ -4,6 +4,8 @@ mode(1)
 //
 
 // Draw the contour of the SUM  function
+f = scf(100001);
+mprintf("Please wait...\n")
 intprb_contour ( 1 )
 halt()   // Press return to continue
  

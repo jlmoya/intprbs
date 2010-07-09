@@ -87,12 +87,14 @@ mprintf("Problem #%d : %s (%s)\n",nprob,longname,shortname);
 [n,p]=intprb_getsetup(nprob);
 e = intprb_getexpect(n,p,nprob);
 v = intprb_getvariance(n,p,nprob);
-for m = logspace(3,5,7)
+for m = logspace(3,5,3)
 x = grand(m,n,"def");
 f = intprb_getfcn(m,n,x,p,nprob);
 meanm = mean(f);
 varm = variance(f);
 mprintf("%10d %+7.5f %.7f %.7f\n",m,meanm,varm,varm/m);
+clear("f");
+clear("x");
 end
 end
 

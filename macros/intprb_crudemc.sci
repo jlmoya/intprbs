@@ -95,7 +95,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // [ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , bounds )
   //
   // // Customize the random number generator
-  // function r = shragerand ( m , n )
+  // function r = shrand ( m , n )
   //   global shrageseed
   //   r = zeros(m,n)
   //   for k = 1 : m
@@ -110,7 +110,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // n = 3;
   // callf = 100;
   // bounds = [];
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , shragerand )
+  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , shrand )
   //
   // // Customize the random number generator :
   // // configure a random number generator which has optionnal arguments.

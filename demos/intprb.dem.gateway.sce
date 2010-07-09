@@ -1,5 +1,5 @@
 // This file is released into the public domain
-// This help file was generated using helpupdate at 2010/7/9 - 11:30:51
+// This help file was generated using helpupdate at 2010/7/9 - 13:10:48
 demopath = get_absolute_file_path("intprb.dem.gateway.sce");
 subdemolist = [
 "intprb_tuplenext", "intprb_tuplenext.sce"; ..
@@ -17,7 +17,6 @@ subdemolist = [
 "intprb_getname", "intprb_getname.sce"; ..
 "intprb_getfcn", "intprb_getfcn.sce"; ..
 "intprb_getexpect", "intprb_getexpect.sce"; ..
-"intprb_getdim", "intprb_getdim.sce"; ..
 "intprb_getcrudemc", "intprb_getcrudemc.sce"; ..
 "intprb_getcrudeld", "intprb_getcrudeld.sce"; ..
 "intprb_crudemc", "intprb_crudemc.sce"; ..

@@ -153,7 +153,7 @@ assert_equal ( iter > 1 , %t );
 
 //
 // Customize randgen
-function u = shragerand ( m , n )
+function u = shrand ( m , n )
   global shrageseed
   u = zeros(m,n)
   for k = 1 : m
@@ -169,7 +169,7 @@ dim_num = 3;
 evalf = [1000 1000];
 bounds = [];
 tol = [];
-[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , shragerand );
+[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , shrand );
 assert_close ( integr , 0 , 1.e-1 );
 assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-1 );
@@ -183,11 +183,11 @@ function u = mygen ( m , n , seed , gentype )
   u = grand ( m , n , "def" )
 endfunction
 dim_num = 3;
-callf = [1000 1000];
+evalf = [1000 1000];
 bounds = [];
 tol = [];
 randgen = list(mygen,123456,"urand");
-[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , callf , bounds , tol , randgen );
+[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , randgen );
 assert_close ( integr , 0 , 1.e-1 );
 assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-1 );

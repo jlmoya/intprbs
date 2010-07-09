@@ -20,6 +20,8 @@ function intprb_contour ( nprob )
   //
   // Examples
   //   // Draw the contour of the SUM  function
+  //   f = scf(100001);
+  //   mprintf("Please wait...\n")
   //   intprb_contour ( 1 )
   //
   // Authors

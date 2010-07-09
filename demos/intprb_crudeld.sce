@@ -43,7 +43,7 @@ halt()   // Press return to continue
 // Caution : this is a wrong use of the function, which expects
 // a Low Discrepancy sequence.
 // Customize ldseq with a home-made Halton sequence
-restricted to dimension 10.
+// restricted to dimension 10.
 function result = vdc ( i , basis )
 current = i
 ib = 1.0 / basis

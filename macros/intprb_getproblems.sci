@@ -11,7 +11,7 @@ function result = intprb_getproblems (varargin)
   //
   // Calling Sequence
   //   nprobmax = intprb_getproblems()
-  //   str = intprb_getproblems(nprob)
+  //   str = intprb_getproblems(prbmat)
   //   str = intprb_getproblems(prbmat,verbose)
   //
   // Parameters
@@ -73,10 +73,6 @@ function result = intprb_getproblems (varargin)
   namematrix = intprb_getname()
   //
   if (rhs == 0) then
-    if ( lhs <> 1 ) then
-      errmsg = msprintf(gettext("%s: Unexpected number of output arguments : %d provided while %d is expected."), "intprb_getproblems", rhs,1);
-      error(errmsg)
-    end
     // The maximum number of problems available
     result = size ( namematrix , "*" )
     return;
@@ -89,10 +85,12 @@ function result = intprb_getproblems (varargin)
     verbose = varargin(2)
   end
   //
-  if ( size(prbmat,"r") <> 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number rows in prbmat : %d provided while 1 is expected."), "intprb_getname", size(prbmat,"r"));
-    error(errmsg)
-  end
+  // Check input arguments
+  intprb_checktype ( "intprb_getproblems" , prbmat ,    "prbmat" ,    1 , "constant" )
+  nbp = size(prbmat,"*")
+  intprb_checkdims ( "intprb_getproblems" , prbmat ,    "prbmat" ,    1 , [1 nbp] )
+  intprb_checktype   ( "intprb_getproblems" , verbose ,    "verbose" ,    2 , "boolean" )
+  intprb_checkscalar ( "intprb_getproblems" , verbose ,    "verbose" ,    2 )
   //
   str(1) = "No.    file            n    Name"
   str(2) = "---    ----            -    ----"

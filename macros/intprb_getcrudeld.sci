@@ -65,7 +65,7 @@ function integr = intprb_getcrudeld ( varargin )
   //
   intprb_checkscalar ( "intprb_getcrudeld" , nprob , "nprob" , 1 )
   intprb_checkscalar ( "intprb_getcrudeld" , n ,     "n" ,     2 )
-  // Do not check the size of p : let the particular function manage its own data
+  // Do not check the size of p : let the particular function manage its own data.
   intprb_checkscalar ( "intprb_getcrudeld" , callf , "callf" , 4 )
   intprb_checkscalar ( "intprb_getcrudeld" , ldseq , "ldseq" , 5 )
   //

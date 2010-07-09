@@ -34,11 +34,10 @@ function [n,p] = intprb_getsetup(nprob)
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
 
-  [lhs,rhs]=argn()
-  if ( rhs <> 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d are expected."), "intprb_getsetup", rhs,1)
-    error(errmsg)
-  end
+  //
+  // Check input arguments
+  intprb_checktype   ( "intprb_getvariance" , nprob ,    "nprob" ,    1 , "constant" )
+  intprb_checkscalar ( "intprb_getvariance" , nprob ,    "nprob" ,    1 )
   //
   n = intprb_getfunc([],[],[],[],nprob,4)
   p = intprb_getfunc([],n,[],[],nprob,7)

@@ -41,11 +41,13 @@ function v = intprb_getvariance ( n , p , nprob )
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010
 
-  [lhs,rhs]=argn();
-  if ( rhs <> 3 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d are expected."), "intprb_getexpect", rhs,3);
-    error(errmsg)
-  end
+  //
+  // Check input arguments
+  intprb_checktype   ( "intprb_getvariance" , n ,        "n" ,    1 , "constant" )
+  intprb_checkscalar ( "intprb_getvariance" , n ,        "n" ,    1 )
+  // Do not check p : let the test functions manage it as they want.
+  intprb_checktype   ( "intprb_getvariance" , nprob ,    "nprob" ,    3 , "constant" )
+  intprb_checkscalar ( "intprb_getvariance" , nprob ,    "nprob" ,    3 )
   //
   v = intprb_getfunc([],n,[],p,nprob,3)
 endfunction

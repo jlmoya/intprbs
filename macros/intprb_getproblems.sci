@@ -86,11 +86,11 @@ function result = intprb_getproblems (varargin)
   end
   //
   // Check input arguments
-  intprb_checktype ( "intprb_getproblems" , prbmat ,    "prbmat" ,    1 , "constant" )
+  intprb_checktype   ( "intprb_getproblems" , prbmat ,    "prbmat" ,    1 , "constant" )
   nbp = size(prbmat,"*")
-  intprb_checkdims ( "intprb_getproblems" , prbmat ,    "prbmat" ,    1 , [1 nbp] )
-  intprb_checktype   ( "intprb_getproblems" , verbose ,    "verbose" ,    2 , "boolean" )
-  intprb_checkscalar ( "intprb_getproblems" , verbose ,    "verbose" ,    2 )
+  intprb_checkvecrow ( "intprb_getname" ,     prbmat ,     "prbmat" ,   1 , nbp );
+  intprb_checktype   ( "intprb_getproblems" , verbose ,    "verbose" ,  2 , "boolean" )
+  intprb_checkscalar ( "intprb_getproblems" , verbose ,    "verbose" ,  2 )
   //
   str(1) = "No.    file            n    Name"
   str(2) = "---    ----            -    ----"

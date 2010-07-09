@@ -97,11 +97,11 @@ function name = intprb_getname ( varargin )
   end
   //
   // Check input arguments
-  intprb_checktype ( "intprb_getname" , prbmat ,    "prbmat" ,    1 , "constant" )
+  intprb_checktype   ( "intprb_getname" , prbmat ,      "prbmat" ,     1 , "constant" )
   nbp = size(prbmat,"*")
-  intprb_checkdims ( "intprb_getname" , prbmat ,    "prbmat" ,    1 , [1 nbp] )
-  intprb_checktype   ( "intprb_getname" , longflag ,    "longflag" ,    2 , "boolean" )
-  intprb_checkscalar ( "intprb_getname" , longflag ,    "longflag" ,    2 )
+  intprb_checkvecrow ( "intprb_getname" , prbmat ,      "prbmat" ,     1 , nbp );
+  intprb_checktype   ( "intprb_getname" , longflag ,    "longflag" ,   2 , "boolean" )
+  intprb_checkscalar ( "intprb_getname" , longflag ,    "longflag" ,   2 )
   //
   nprobmax = size ( namematrix , "*" )
   //

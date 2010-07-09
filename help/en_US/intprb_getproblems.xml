@@ -28,7 +28,7 @@
    <title>Calling Sequence</title>
    <synopsis>
    nprobmax = intprb_getproblems()
-   str = intprb_getproblems(nprob)
+   str = intprb_getproblems(prbmat)
    str = intprb_getproblems(prbmat,verbose)
    
    </synopsis>

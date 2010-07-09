@@ -207,6 +207,8 @@ funmat = [
   "intprb_checkdims"
   "intprb_checksquare"
   "intprb_checkvector"
+  "intprb_checkvecrow"
+  "intprb_checkveccol"
   "intprb_checkscalar"
   ];
 macrosdir = cwd +"../../macros";

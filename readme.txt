@@ -1,7 +1,5 @@
 Integration Test Problems Toolbox
 
-18/06/2010 : THIS WORK IS UNFINISHED YET.
-
 Purpose
 
 The goal of this toolbox is to provide integration test problems
@@ -23,6 +21,52 @@ In spirit, this module has the same motivations as the Unconstrained
 Optimization Scilab toolbox based on the More, Garbow and Hillstrom 
 collection of functions.
 
+Overview
+
+The module currently provides 23 functions :
+
+No.    file            n    Name
+---    ----            -    ----
+#  1.  SUM             (10) Sum of X  
+#  2.  SQSUM           (10) Sum of Squares
+#  3.  SUMSQROOT       (10) Sum of Square Roots
+#  4.  PRODONES        (10) Product of Signed Ones
+#  5.  PRODEXP         (10) Product of Exponentials
+#  6.  PRODCUB         (10) Product of Cubes
+#  7.  PRODX           (10) Product of X
+#  8.  SUMFIFJ         (10) Sum of fi fj
+#  9.  SUMF1FJ         (10) Sum of f1 fj
+# 10.  HELLEKALEK      (10) Hellekalek
+# 11.  ROOSARNOLD1     (10) Roos and Arnold 1
+# 12.  ROOSARNOLD2     (10) Roos and Arnold 2
+# 13.  ROOSARNOLD3     (10) Roos and Arnold 3
+# 14.  RST1            (10) Radovic, Sobol, Tichy (aj=1)
+# 15.  RST2            (10) Radovic, Sobol, Tichy (aj=j)
+# 16.  RST3            (10) Radovic, Sobol, Tichy (aj=j^2)
+# 17.  SOBOLPROD       (10) Sobol Product
+# 18.  OSCILL          (6)  Genz - Oscillatory
+# 19.  PRPEAK          (6)  Genz - Product Peak
+# 20.  CORPEAK         (6)  Genz - Corner Peak
+# 21.  GAUSSIAN        (6)  Genz - Gaussian
+# 22.  C0              (6)  Genz - C0 
+# 23.  DISCONT         (6)  Genz - Discontinuous
+
+
+The following is a list of functions of the module.
+
+intprb_getexpect ? Returns the expectation of the problem.
+intprb_getfcn ? Returns the function value.
+intprb_getname ? Returns the name.
+intprb_getproblems ? Lists the problems.
+intprb_getsetup ? Returns the parameters of the problem.
+intprb_getvariance ? Compute the variance.
+intprb_getvarprbs ? Returns the array of problems with variable n.
+
+A manual, available in pdf, is provided in the doc directory
+of this module.
+It provides a detailed analysis of each function and references
+where each function is used or analysed.
+
 Adding One Test Function
 
 In order to add one new test function, we must perform the 
@@ -32,13 +76,10 @@ following modifications :
 
 TODO: 
  * gather more problems
- * finish multi-steps Monte-Carlo integration routine
  * create a routine to give the estimated number of iterations 
   This may work for smooth functions. For discontinuous functions, 
   for example where the function is nonzero only for a small region,
   the estimate may be be completely wrong.
- * add examples in intprb_montecarlo
- * finish to test intprb_montecarlo
  * add RST4, with ai=(s-i+1)^2 as in "Generalized Halton Sequences in 2007 : a Comparative Study", Faure, Lemieux, 2007.
  * add SOBASOS, as a product of 1+c(xi-0.5) where (c,s) are chosen as (c=0.1,s=120), (c=0.25,s=96), (c=1,s=150) as in 
   "Generalized Halton Sequences in 2007 : a Comparative Study", Faure, Lemieux, 2007 
@@ -48,6 +89,9 @@ TODO:
 References
 
 DONE
+ * finished multi-steps Monte-Carlo integration routine
+ * added examples in intprb_montecarlo
+ * finished to test intprb_montecarlo
  * removed intprb_getdim, intprb_getparams
  * fixed Oscillatory function for scaling.
  * fixed corner peak, vectorized

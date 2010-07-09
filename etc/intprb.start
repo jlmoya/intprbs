@@ -1,8 +1,6 @@
-mprintf("Start intprb Toolbox\n");
+mprintf("Start intprbs Toolbox\n");
 
-mprintf("18/06/2010 : THIS WORK IS UNFINISHED YET.\n")
-
-etc_tlbx  = get_absolute_file_path("intprb.start");
+etc_tlbx  = get_absolute_file_path("intprbs.start");
 etc_tlbx  = getshortpathname(etc_tlbx);
 root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
@@ -44,7 +42,7 @@ end
 if ( %t ) then
 if or(getscilabmode() == ["NW";"STD"]) then
     mprintf("\tLoad demos\n");
-    pathdemos = pathconvert(root_tlbx+"/demos/intprb.dem.gateway.sce",%f,%t);
+    pathdemos = pathconvert(root_tlbx+"/demos/intprbs.dem.gateway.sce",%f,%t);
     add_demo("Integration Test Problems",pathdemos);
     clear pathdemos ;
 end

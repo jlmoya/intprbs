@@ -17,7 +17,7 @@ if ~with_module("development_tools") then
   error(msprintf(gettext("%s module not installed."),"development_tools"));
 end
 // ====================================================================
-TOOLBOX_NAME = "intprb";
+TOOLBOX_NAME = "intprbs";
 TOOLBOX_TITLE = "Integration Problems Toolbox";
 // ====================================================================
 toolbox_dir = get_absolute_file_path("builder.sce");

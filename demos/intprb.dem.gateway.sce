@@ -1,7 +1,8 @@
 // This file is released into the public domain
-// This help file was generated using helpupdate at 2010/7/9 - 15:13:43
+// This help file was generated using helpupdate at 2010/7/9 - 15:23:28
 demopath = get_absolute_file_path("intprb.dem.gateway.sce");
 subdemolist = [
+"runtests", "runtests.sce"; ..
 "intprb_tuplenext", "intprb_tuplenext.sce"; ..
 "intprb_shragerandom", "intprb_shragerandom.sce"; ..
 "intprb_muvstepupdate", "intprb_muvstepupdate.sce"; ..

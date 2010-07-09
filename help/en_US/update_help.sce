@@ -169,7 +169,7 @@ funarray = [
   ];
 macrosdir = helpdir +"../../macros";
 demosdir = helpdir +"../../demos";
-modulename = "intprb";
+modulename = "intprbs";
 helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
 
 //
@@ -192,7 +192,7 @@ funmat = [
   ];
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";
-modulename = "intprb";
+modulename = "intprbs";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename )
 
 //
@@ -216,7 +216,7 @@ funmat = [
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
-modulename = "intprb";
+modulename = "intprbs";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename )
 
 

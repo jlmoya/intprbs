@@ -1,6 +1,6 @@
 // This file is released into the public domain
-// This help file was generated using helpupdate at 2010/7/9 - 15:23:28
-demopath = get_absolute_file_path("intprb.dem.gateway.sce");
+// This help file was generated using helpupdate at 2010/7/9 - 15:28:47
+demopath = get_absolute_file_path("intprbs.dem.gateway.sce");
 subdemolist = [
 "runtests", "runtests.sce"; ..
 "intprb_tuplenext", "intprb_tuplenext.sce"; ..

@@ -15,7 +15,7 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   //   [ integr , accur , varf , evalf ] = intprb_montecarlo ( ... )
   //
   // Parameters
-  //   func : the name of the function to be evaluated. 
+  //   func : a function or a list, the name of the function to be evaluated. 
   //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
   //   bounds : a n x 2 matrix of doubles, where bounds(:,1) = lower bound and bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
   //   evalf : a 2 x 1 matrix of floating point integers, evalf(1) = the maximum number of function evaluations and evalf(2) = the minimum number of function evaluations (default maxevalf = 10^4, minevalf = 10^2) 

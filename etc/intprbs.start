@@ -1,5 +1,10 @@
 mprintf("Start intprbs Toolbox\n");
 
+if ( isdef("intprblib") ) then
+	warning("	Library is already loaded");
+        return;
+end
+
 etc_tlbx  = get_absolute_file_path("intprbs.start");
 etc_tlbx  = getshortpathname(etc_tlbx);
 root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );

@@ -72,14 +72,15 @@ The following is a list of functions of the module.
  * intprb_getsetup : Returns the parameters of the problem.
  * intprb_getvariance : Compute the variance.
  * intprb_getvarprbs : Returns the array of problems with variable n.
- * Support Functions
-   * intprb_contour : Draws a 2D contour of the function.
+ * Integration Algorithms
    * intprb_crudeld : Estimates a multidimensional integral using a Low Discrepancy sequence.
    * intprb_crudemc : Estimates a multidimensional integral using Monte Carlo.
    * intprb_getcrudeld : Uses a crude Quasi Monte-Carlo to estimate the integral.
    * intprb_getcrudemc : Uses a crude Monte-Carlo to estimate the integral.
-   * intprb_ldgen : Returns uniform numbers from a low discrepancy sequence.
    * intprb_montecarlo : Estimates a multidimensional integral using iterated Monte Carlo.
+ * Support Functions
+   * intprb_contour : Draws a 2D contour of the function.
+   * intprb_ldgen : Returns uniform numbers from a low discrepancy sequence.
    * intprb_muvblockupdate : Update the mean and the variance of x, given the mean and the value of disjoint parts of x.
    * intprb_muvstepstart : Returns the starting values for the step-by-step (mean,variance) computation.
    * intprb_muvstepstop : Finish the computation of the step-by-step (mean,variance) computation.
@@ -123,6 +124,10 @@ ATOMS
 
 http://atoms.scilab.org/toolboxes/intprbs
 
+Forge
+-----
+
+http://forge.scilab.org/index.php/p/intprbs/
 
 Authors
 -------
@@ -132,6 +137,7 @@ Authors
  * 1987, Alan Genz
 
 Licence
+-------
 
 This toolbox is released under the GNU LGPL license.
 

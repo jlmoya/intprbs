@@ -40,15 +40,15 @@ function [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
 
   //
   // Check input arguments
-  intprb_checktype ( "intprb_getcrudemc" , nprob ,   "nprob" ,   1 , "constant" )
-  intprb_checktype ( "intprb_getcrudemc" , n ,       "n" ,       2 , "constant" )
-  intprb_checktype ( "intprb_getcrudemc" , p ,       "p" ,       3 , "constant" )
-  intprb_checktype ( "intprb_getcrudemc" , callf ,   "callf" ,   4 , "constant" )
+  apifun_checktype ( "intprb_getcrudemc" , nprob ,   "nprob" ,   1 , "constant" )
+  apifun_checktype ( "intprb_getcrudemc" , n ,       "n" ,       2 , "constant" )
+  apifun_checktype ( "intprb_getcrudemc" , p ,       "p" ,       3 , "constant" )
+  apifun_checktype ( "intprb_getcrudemc" , callf ,   "callf" ,   4 , "constant" )
   //
-  intprb_checkscalar ( "intprb_getcrudemc" , nprob ,   "nprob" ,   1 )
-  intprb_checkscalar ( "intprb_getcrudemc" , n ,       "n" ,       2 )
+  apifun_checkscalar ( "intprb_getcrudemc" , nprob ,   "nprob" ,   1 )
+  apifun_checkscalar ( "intprb_getcrudemc" , n ,       "n" ,       2 )
   // Do not check p : let the test functions manage it as they want.
-  intprb_checkscalar ( "intprb_getcrudemc" , callf ,   "callf" ,   4 )
+  apifun_checkscalar ( "intprb_getcrudemc" , callf ,   "callf" ,   4 )
   //
   // Define a wrapper over the intprb function
   body = [

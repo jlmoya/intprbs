@@ -32,7 +32,7 @@ function f = intprb_getfcn (m,n,x,p,nprob)
   //   nprob = 1
   //   [n,p] = intprb_getsetup(nprob)
   //   x = ones(1,n)
-  //   m = 10
+  //   m = 1
   //   f = intprb_getfcn(m,n,x,p,nprob)
   //
   //   // Get function value for randomized experiments for Sum test case
@@ -63,17 +63,20 @@ function f = intprb_getfcn (m,n,x,p,nprob)
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010
 
+  [lhs, rhs] = argn();
+  apifun_checkrhs ( "intprb_getfcn" , rhs , 5 )
+  apifun_checklhs ( "intprb_getfcn" , lhs , 0 : 1 )
   //
-  intprb_checktype   ( "intprb_getfcn" , m ,       "m" ,      1 , "constant" )
-  intprb_checkscalar ( "intprb_getfcn" , m ,       "m" ,      1 )
-  intprb_checktype   ( "intprb_getfcn" , n ,       "n" ,      2 , "constant" )
-  intprb_checkscalar ( "intprb_getfcn" , n ,       "n" ,      2 )
-  intprb_checktype   ( "intprb_getfcn" , x ,       "x" ,      3 , "constant" )
-  intprb_checkdims   ( "intprb_getfcn" , x ,       "x" ,      3 , [m n] )
-  intprb_checktype   ( "intprb_getfcn" , p ,       "p" ,      4 , "constant" )
+  apifun_checktype   ( "intprb_getfcn" , m ,       "m" ,      1 , "constant" )
+  apifun_checkscalar ( "intprb_getfcn" , m ,       "m" ,      1 )
+  apifun_checktype   ( "intprb_getfcn" , n ,       "n" ,      2 , "constant" )
+  apifun_checkscalar ( "intprb_getfcn" , n ,       "n" ,      2 )
+  apifun_checktype   ( "intprb_getfcn" , x ,       "x" ,      3 , "constant" )
+  apifun_checkdims   ( "intprb_getfcn" , x ,       "x" ,      3 , [m n] )
+  apifun_checktype   ( "intprb_getfcn" , p ,       "p" ,      4 , "constant" )
   // Do not check the size of p : let the function manage it.
-  intprb_checktype   ( "intprb_getfcn" , nprob ,   "nprob" ,  5 , "constant" )
-  intprb_checkscalar ( "intprb_getfcn" , nprob ,   "nprob" ,  5 )
+  apifun_checktype   ( "intprb_getfcn" , nprob ,   "nprob" ,  5 , "constant" )
+  apifun_checkscalar ( "intprb_getfcn" , nprob ,   "nprob" ,  5 )
   //
   f = intprb_getfunc(m,n,x,p,nprob,1)
 endfunction

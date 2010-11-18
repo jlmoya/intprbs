@@ -143,82 +143,61 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //    genz/software/fort77/mvtexoh.f/RCRUDE, "Crude Monte-Carlo Algorithm with simple antithetic variates and weighted results on restart", Alan Genz
 
   [lhs, rhs] = argn();
-  intprb_checkrhs ( "intprb_crudemc" , rhs , 2 , 5 )
-  intprb_checklhs ( "intprb_crudemc" , lhs , 0 , 3 )
+  apifun_checkrhs ( "intprb_crudemc" , rhs , 2 : 5 )
+  apifun_checklhs ( "intprb_crudemc" , lhs , 0 : 3 )
   //
-  func = varargin(1)
+  // Define a default random number generator
+  function x=__mcrandgen_default__(m,n)
+    x=grand ( m , n , "def")
+  endfunction
+  //
+  __crudemc_func__ = varargin(1)
   n = varargin(2)
-  callf = 1.e4
-  if ( rhs >= 3 ) then
-    if ( varargin(3) <> [] ) then
-      callf = varargin(3)
-    end
-  end
-  bounds = [zeros(n,1) ones(n,1)]
-  if ( rhs >= 4 ) then
-    if ( varargin(4) <> [] ) then
-      bounds = varargin(4)
-    end
-  end
-  body = [
-    "x=grand ( m , n , ""def"")"
-  ];
-  prot=funcprot();
-  funcprot(0);
-  deff("x=randgen(m,n)",body);
-  funcprot(prot);
-  if ( rhs >= 5 ) then
-    if ( varargin(5) <> [] ) then
-      prot=funcprot();
-      funcprot(0);
-      randgen = varargin(5)
-      funcprot(prot);
-    end
-  end
+  callf = argindefault ( rhs , varargin , 3 , 1.e4 )
+  bounds = argindefault ( rhs , varargin , 4 , [zeros(n,1) ones(n,1)] )
+  __crudemcrandgen__ = argindefault ( rhs , varargin , 5 , __mcrandgen_default__ )
   //
   // Check input arguments
-  intprb_checktype ( "intprb_crudemc" , func ,    "func" ,    1 , [ "function" "list" ] )
-  intprb_checktype ( "intprb_crudemc" , n ,       "n" ,       2 , "constant" )
-  intprb_checktype ( "intprb_crudemc" , callf ,   "callf" ,   3 , "constant" )
-  intprb_checktype ( "intprb_crudemc" , bounds ,  "bounds" ,  4 , "constant" )
-  intprb_checktype ( "intprb_crudemc" , randgen , "randgen" , 5 , [ "function" "list" ] )
   //
-  intprb_checkscalar ( "intprb_crudemc" , n ,       "n" ,       2 )
-  intprb_checkscalar ( "intprb_crudemc" , callf ,   "callf" ,   3 )
-  intprb_checkdims   ( "intprb_crudemc" , bounds ,  "bounds" ,  4 , [n 2] )
+  // Check type
+  apifun_checktype ( "intprb_crudemc" , __crudemc_func__ ,    "func" ,    1 , [ "function" "list" ] )
+  apifun_checktype ( "intprb_crudemc" , n ,       "n" ,       2 , "constant" )
+  apifun_checktype ( "intprb_crudemc" , callf ,   "callf" ,   3 , "constant" )
+  apifun_checktype ( "intprb_crudemc" , bounds ,  "bounds" ,  4 , "constant" )
+  apifun_checktype ( "intprb_crudemc" , __crudemcrandgen__ , "randgen" , 5 , [ "function" "list" ] )
   //
-  if ( n < 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of dimensions : %d provided while a positive number is expected."), "intprb_crudemc", n);
-    error(errmsg)
-  end
-  if ( callf < 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of function calls : %d provided while a positive number is expected."), "intprb_crudemc", callf);
-    error(errmsg)
-  end
+  // Check size
+  apifun_checkscalar ( "intprb_crudemc" , n ,       "n" ,       2 )
+  apifun_checkscalar ( "intprb_crudemc" , callf ,   "callf" ,   3 )
+  apifun_checkdims   ( "intprb_crudemc" , bounds ,  "bounds" ,  4 , [n 2] )
+  //
+  // Check content
+  apifun_checkgreq ( "intprb_montecarlo" , n ,       "n" ,       2 , 1 )
+  apifun_checkgreq ( "intprb_montecarlo" , callf ,   "callf" ,   3 , 1 )
   //
   lowb = bounds (:,1)
   uppb = bounds (:,2)
   //
-  if ( typeof(randgen) == "list" ) then  
+  if ( typeof(__crudemcrandgen__) == "list" ) then  
     // List
-    R = randgen(1); 
-    u = R ( callf , n , randgen(2:$)); 
+    R = __crudemcrandgen__(1); 
+    u = R ( callf , n , __crudemcrandgen__(2:$)); 
   else
     // Macro or compiled macro
-    u = randgen ( callf , n );
+    u = __crudemcrandgen__ ( callf , n );
   end
   if ( size(u) <> [callf n] ) then
     msg = msprintf(gettext("%s: Error: The expected shape of u from the random number generator is [%d,%d], while computed shape is [%d,%d].") , "intprb_crudemc",callf,n,size(u,"r"),size(u,"c"));
     error ( msg )
   end
   x = ones(callf,1) * lowb' + (ones(callf,1) * (uppb - lowb)') .*u;
-  if ( typeof(func) == "list" ) then  
+  if ( typeof(__crudemc_func__) == "list" ) then  
     // List or tlist
-    R = func(1); 
-    y = R ( callf , n , x , func(2:$)); 
+    R = __crudemc_func__(1); 
+    y = R ( callf , n , x , __crudemc_func__(2:$)); 
   else
     // Macro or compiled macro
-    y = func ( callf , n, x );
+    y = __crudemc_func__ ( callf , n, x );
   end
   if ( size(y) <> [callf 1] ) then
     msg = msprintf(gettext("%s: Error: The expected shape of y = func(m,n,x) is [%d,%d], while computed shape is [%d,%d].") , "intprb_crudemc",m,1,size(y,"r"),size(y,"c"));
@@ -230,5 +209,19 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // Do not use the variance function : saves the evaluation of mu
   varf = sum((y-mu).^2) / (callf - 1)
   accur = volume * sqrt(varf) / sqrt(callf - 1)
+endfunction
+function argin = argindefault ( rhs , vararglist , ivar , default )
+    // Returns the value of the input argument #ivar.
+    // If this argument was not provided, or was equal to the 
+    // empty matrix, returns the default value.
+    if ( rhs < ivar ) then
+        argin = default
+    else
+        if ( vararglist(ivar) <> [] ) then
+            argin = vararglist(ivar)
+        else
+            argin = default
+        end
+    end
 endfunction
 

@@ -38,13 +38,16 @@ function e = intprb_getexpect (n,p,nprob)
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010
   
+  [lhs, rhs] = argn();
+  apifun_checkrhs ( "intprb_getexpect" , rhs , 3 )
+  apifun_checklhs ( "intprb_getexpect" , lhs , 0 : 1 )
   //
-  intprb_checktype   ( "intprb_getexpect" , n ,       "n" ,      1 , "constant" )
-  intprb_checkscalar ( "intprb_getexpect" , n ,       "n" ,      1 )
-  intprb_checktype   ( "intprb_getexpect" , p ,       "p" ,      2 , "constant" )
+  apifun_checktype   ( "intprb_getexpect" , n ,       "n" ,      1 , "constant" )
+  apifun_checkscalar ( "intprb_getexpect" , n ,       "n" ,      1 )
+  apifun_checktype   ( "intprb_getexpect" , p ,       "p" ,      2 , "constant" )
   // Do not check the size of p : let the function manage it.
-  intprb_checktype   ( "intprb_getexpect" , nprob ,   "nprob" ,  3 , "constant" )
-  intprb_checkscalar ( "intprb_getexpect" , nprob ,   "nprob" ,  3 )
+  apifun_checktype   ( "intprb_getexpect" , nprob ,   "nprob" ,  3 , "constant" )
+  apifun_checkscalar ( "intprb_getexpect" , nprob ,   "nprob" ,  3 )
   //
   x = []
   m = []

@@ -68,7 +68,7 @@ directory of this toolbox for a detailed description of this function.
 nprob = 1
 [n,p] = intprb_getsetup(nprob)
 x = ones(1,n)
-m = 10
+m = 1
 f = intprb_getfcn(m,n,x,p,nprob)
 
 // Get function value for randomized experiments for Sum test case

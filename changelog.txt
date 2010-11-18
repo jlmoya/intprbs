@@ -1,6 +1,27 @@
 changelog of the Integration Problems Toolbox
 
+intprb (0.2)
+ * Removed the internal apifun functions from the public API.
+ * Updated the readme.txt.
+ * Updated the help builder script.
+ * Updated the startup script.
+ * Used apifun and more consistently.
+ * Improved managemend of callbacks.
+
 intprb (0.1)
-    * Initial version
+ * Initial version
+ * finished multi-steps Monte-Carlo integration routine
+ * added examples in intprb_montecarlo
+ * finished to test intprb_montecarlo
+ * removed intprb_getdim, intprb_getparams
+ * fixed Oscillatory function for scaling.
+ * fixed corner peak, vectorized
+ * fixed discontinuous
+ * finished crude Monte-Carlo integration routine
+ * switched n and m in monte carlo and crude monte carlo : all functions now take m (the number of rows of x), then n (the number of columns)
+ * finished crudeld.
+ * finished benchmark ldgen
+ * updated the help pages
+ * added reference to the Manual in getexpect and getvar.
  -- Michael Baudin <michael.baudin@scilab.org>  July 2010
 

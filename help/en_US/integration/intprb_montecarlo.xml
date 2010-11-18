@@ -198,12 +198,15 @@ grand ( "setgen" , gentype )
 grand ( "setsd" , seed )
 u = grand ( m , n , "def" )
 endfunction
+backgen = grand("getgen");
 dim_num = 3;
 evalf = [1000 1000];
 bounds = [];
 tol = [];
 randgen = list(mygen,123456,"urand");
 [ integr , accur ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , randgen )
+// Configure back the default generator.
+grand("setgen",backgen);
 
 // Customize the function :
 // use a function which has additionnal parameters.

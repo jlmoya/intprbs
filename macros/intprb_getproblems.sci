@@ -67,8 +67,8 @@ function result = intprb_getproblems (varargin)
   //   Michael Baudin - 2010 - DIGITEO
   
   [lhs, rhs] = argn();
-  intprb_checkrhs ( "intprb_getproblems" , rhs , 0 , 2 )
-  intprb_checklhs ( "intprb_getproblems" , lhs , 0 , 1 )
+  apifun_checkrhs ( "intprb_getproblems" , rhs , 0 : 2 )
+  apifun_checklhs ( "intprb_getproblems" , lhs , 0 : 1 )
   //
   namematrix = intprb_getname()
   //
@@ -86,11 +86,11 @@ function result = intprb_getproblems (varargin)
   end
   //
   // Check input arguments
-  intprb_checktype   ( "intprb_getproblems" , prbmat ,    "prbmat" ,    1 , "constant" )
+  apifun_checktype   ( "intprb_getproblems" , prbmat ,    "prbmat" ,    1 , "constant" )
   nbp = size(prbmat,"*")
-  intprb_checkvecrow ( "intprb_getname" ,     prbmat ,     "prbmat" ,   1 , nbp );
-  intprb_checktype   ( "intprb_getproblems" , verbose ,    "verbose" ,  2 , "boolean" )
-  intprb_checkscalar ( "intprb_getproblems" , verbose ,    "verbose" ,  2 )
+  apifun_checkvecrow ( "intprb_getname" ,     prbmat ,     "prbmat" ,   1 , nbp );
+  apifun_checktype   ( "intprb_getproblems" , verbose ,    "verbose" ,  2 , "boolean" )
+  apifun_checkscalar ( "intprb_getproblems" , verbose ,    "verbose" ,  2 )
   //
   str(1) = "No.    file            n    Name"
   str(2) = "---    ----            -    ----"

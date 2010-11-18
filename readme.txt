@@ -1,6 +1,7 @@
 Integration Test Problems Toolbox
 
 Purpose
+-------
 
 The goal of this toolbox is to provide integration test problems
 in order to test integration algorithms.
@@ -21,7 +22,15 @@ In spirit, this module has the same motivations as the Unconstrained
 Optimization Scilab toolbox based on the More, Garbow and Hillstrom 
 collection of functions.
 
+A manual, available in pdf, is provided in the doc directory
+of this module.
+It provides a detailed analysis of each function and references
+where each function is used or analysed.
+
+This module depends on the apifun module.
+
 Overview
+--------
 
 The module currently provides 23 functions :
 
@@ -51,23 +60,35 @@ No.    file            n    Name
 # 22.  C0              (6)  Genz - C0 
 # 23.  DISCONT         (6)  Genz - Discontinuous
 
+Features
+---------
 
 The following is a list of functions of the module.
 
-intprb_getexpect ? Returns the expectation of the problem.
-intprb_getfcn ? Returns the function value.
-intprb_getname ? Returns the name.
-intprb_getproblems ? Lists the problems.
-intprb_getsetup ? Returns the parameters of the problem.
-intprb_getvariance ? Compute the variance.
-intprb_getvarprbs ? Returns the array of problems with variable n.
-
-A manual, available in pdf, is provided in the doc directory
-of this module.
-It provides a detailed analysis of each function and references
-where each function is used or analysed.
+ * intprb_getexpect : Returns the expectation of the problem.
+ * intprb_getfcn : Returns the function value.
+ * intprb_getname : Returns the name.
+ * intprb_getproblems : Lists the problems.
+ * intprb_getsetup : Returns the parameters of the problem.
+ * intprb_getvariance : Compute the variance.
+ * intprb_getvarprbs : Returns the array of problems with variable n.
+ * Support Functions
+   * intprb_contour : Draws a 2D contour of the function.
+   * intprb_crudeld : Estimates a multidimensional integral using a Low Discrepancy sequence.
+   * intprb_crudemc : Estimates a multidimensional integral using Monte Carlo.
+   * intprb_getcrudeld : Uses a crude Quasi Monte-Carlo to estimate the integral.
+   * intprb_getcrudemc : Uses a crude Monte-Carlo to estimate the integral.
+   * intprb_ldgen : Returns uniform numbers from a low discrepancy sequence.
+   * intprb_montecarlo : Estimates a multidimensional integral using iterated Monte Carlo.
+   * intprb_muvblockupdate : Update the mean and the variance of x, given the mean and the value of disjoint parts of x.
+   * intprb_muvstepstart : Returns the starting values for the step-by-step (mean,variance) computation.
+   * intprb_muvstepstop : Finish the computation of the step-by-step (mean,variance) computation.
+   * intprb_muvstepupdate : Update values for the step-by-step (mean,variance) computation.
+   * intprb_shragerandom : A portable random number generator by Schrage.
+   * intprb_tuplenext : Computes the next element of a tuple space.
 
 Adding One Test Function
+------------------------
 
 In order to add one new test function, we must perform the 
 following modifications :
@@ -75,6 +96,7 @@ following modifications :
  * update intprb_getname() and add "mynewf" at the end of namematrix 
 
 TODO: 
+-------
  * gather more problems
  * create a routine to give the estimated number of iterations 
   This may work for smooth functions. For discontinuous functions, 
@@ -87,28 +109,27 @@ TODO:
    Math. Comput. Simul., 62, 2003, 255-263
 
 References
+----------
 
-DONE
- * finished multi-steps Monte-Carlo integration routine
- * added examples in intprb_montecarlo
- * finished to test intprb_montecarlo
- * removed intprb_getdim, intprb_getparams
- * fixed Oscillatory function for scaling.
- * fixed corner peak, vectorized
- * fixed discontinuous
- * finished crude Monte-Carlo integration routine
- * switched n and m in monte carlo and crude monte carlo : all functions now take m (the number of rows of x), then n (the number of columns)
- * finished crudeld.
- * finished benchmark ldgen
- * updated the help pages
- * added reference to the Manual in getexpect and getvar.
+ * "Integration Test Problems User's Manual", Michael Baudin, 2010.
+ * "Computational investigations of low-discrepancy sequences", Kocis, L. and Whiten, W. J. 1997. ACM Trans. Math. Softw. 23, 2 (Jun. 1997), 266-294.
+ * "Quadrature Rule Applied to Test Integrals", http://people.sc.fsu.edu/~jburkardt/m_src/quadrature_test/quadrature_test.html, John Burkardt, 2007
+ * "Testing Multidimensional Integration Routines", http://people.sc.fsu.edu/~jburkardt/m_src/testpack/testpack.html, John Burkardt, 2007
+ * "Multi-dimensional Integration Test Functions", http://people.sc.fsu.edu/~jburkardt/m_src/test_nint/test_nint.html, John Burkardt, 2007
+ * "Testpack", http://www.math.wsu.edu/faculty/genz/software/fort77/testpack.f, Alan Genz, 1987
+
+ATOMS
+-----
+
+http://atoms.scilab.org/toolboxes/intprbs
 
 
 Authors
+-------
 
-2010, Michael Baudin
-2007, John Burkardt
-1987, Alan Genz
+ * 2010, Michael Baudin
+ * 2007, John Burkardt
+ * 1987, Alan Genz
 
 Licence
 

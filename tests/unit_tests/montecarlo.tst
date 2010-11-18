@@ -70,6 +70,7 @@ stacksize("max")
 //////////////////////////////////////////
 //
 // Test with default settings
+grand('setgen',"mt");
 grand("setsd",123456);
 dim_num = 10;
 // [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , [] , [] , [] , [] , %t )

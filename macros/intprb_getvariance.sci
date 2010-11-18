@@ -41,13 +41,17 @@ function v = intprb_getvariance ( n , p , nprob )
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010
 
+  [lhs, rhs] = argn();
+  apifun_checkrhs ( "intprb_getvariance" , rhs , 3 )
+  apifun_checklhs ( "intprb_getvariance" , lhs , 0 : 1 )
+  //
   //
   // Check input arguments
-  intprb_checktype   ( "intprb_getvariance" , n ,        "n" ,    1 , "constant" )
-  intprb_checkscalar ( "intprb_getvariance" , n ,        "n" ,    1 )
+  apifun_checktype   ( "intprb_getvariance" , n ,        "n" ,    1 , "constant" )
+  apifun_checkscalar ( "intprb_getvariance" , n ,        "n" ,    1 )
   // Do not check p : let the test functions manage it as they want.
-  intprb_checktype   ( "intprb_getvariance" , nprob ,    "nprob" ,    3 , "constant" )
-  intprb_checkscalar ( "intprb_getvariance" , nprob ,    "nprob" ,    3 )
+  apifun_checktype   ( "intprb_getvariance" , nprob ,    "nprob" ,    3 , "constant" )
+  apifun_checkscalar ( "intprb_getvariance" , nprob ,    "nprob" ,    3 )
   //
   v = intprb_getfunc([],n,[],p,nprob,3)
 endfunction

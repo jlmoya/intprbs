@@ -46,6 +46,8 @@ function [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x )
   //  2007 - John Burkardt (MATLAB version)
   //  2010 - Michael Baudin (Scilab version)
   
+  // No checking for performance reasons
+  
   if ( m2 < m1 ) then
     rnk = 0
     x = []

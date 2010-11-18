@@ -61,6 +61,7 @@ stacksize("max")
 //////////////////////////////////////////
 //
 // Test with default settings
+grand('setgen',"mt");
 grand("setsd",123456);
 dim_num = 10;
 // [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , [] , [] , [] , [] , %t )
@@ -92,31 +93,18 @@ tol = [];
 randgen = [];
 [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , randgen , %t );
 intprb_montecarlo: n = 10.
-
 intprb_montecarlo: minevalf = 10000.
-
 intprb_montecarlo: maxevalf = 1000000.
-
 intprb_montecarlo: tolrel = 0.01.
-
 intprb_montecarlo: tolabs = 0.01.
-
 intprb_montecarlo: lowb = 0 0 0 0 0 0 0 0 0 0.
-
 intprb_montecarlo: uppb = 1 1 1 1 1 1 1 1 1 1.
-
 #1     evalf=0          integr=+0.0000000e+000 varf=0.0000000e+000 accur=Inf
-
 #2     evalf=10000      integr=+2.2869495e-002 varf=1.0040961e+000 accur=2.0041922e-002
-
 #3     evalf=20000      integr=+1.8386937e-002 varf=1.0100814e+000 accur=1.4213599e-002
-
 #4     evalf=30000      integr=+7.4443253e-003 varf=1.0069675e+000 accur=1.1587356e-002
-
 #5     evalf=40000      integr=+6.7940010e-003 varf=1.0077272e+000 accur=1.0038687e-002
-
 Accuracy achieved : accur = 1.003869e-002 <= tolrel * integr + tolabs = 1.000000e-002 * 6.794001e-003 + 1.000000e-002
-
 assert_close ( integr , 0 , 1.e-1 );
 assert_equal ( accur < 1.e-1 , %t );
 assert_close ( varf , 1 , 1.e-2 );

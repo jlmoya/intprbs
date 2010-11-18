@@ -34,10 +34,14 @@ function [n,p] = intprb_getsetup (nprob)
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
 
+  [lhs, rhs] = argn();
+  apifun_checkrhs ( "intprb_getsetup" , rhs , 1 )
+  apifun_checklhs ( "intprb_getsetup" , lhs , 0 : 2 )
+  //
   //
   // Check input arguments
-  intprb_checktype   ( "intprb_getsetup" , nprob ,    "nprob" ,    1 , "constant" )
-  intprb_checkscalar ( "intprb_getsetup" , nprob ,    "nprob" ,    1 )
+  apifun_checktype   ( "intprb_getsetup" , nprob ,    "nprob" ,    1 , "constant" )
+  apifun_checkscalar ( "intprb_getsetup" , nprob ,    "nprob" ,    1 )
   //
   n = intprb_getfunc([],[],[],[],nprob,4)
   p = intprb_getfunc([],n,[],[],nprob,7)

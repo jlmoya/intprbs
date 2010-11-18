@@ -32,6 +32,10 @@ function prb_n = intprb_getvarprbs ()
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010
   
+  [lhs, rhs] = argn();
+  apifun_checkrhs ( "intprb_getvarprbs" , rhs , 0 )
+  apifun_checklhs ( "intprb_getvarprbs" , lhs , 0 : 1 )
+  //
   nprobmax = intprb_getproblems()
   prb_n = []
   for nprob = 1 : nprobmax

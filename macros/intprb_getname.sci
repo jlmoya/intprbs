@@ -49,8 +49,8 @@ function name = intprb_getname ( varargin )
   //   "Integration Problems User's Manual", Michael Baudin, 2010
 
   [lhs,rhs]=argn();
-  intprb_checkrhs ( "intprb_getname" , rhs , 0 , 2 )
-  intprb_checklhs ( "intprb_getname" , lhs , 0 , 1 )
+  apifun_checkrhs ( "intprb_getname" , rhs , 0 : 2 )
+  apifun_checklhs ( "intprb_getname" , lhs , 0 : 1 )
   //
   if ( rhs < 1 ) then
     prbmat = []
@@ -97,11 +97,11 @@ function name = intprb_getname ( varargin )
   end
   //
   // Check input arguments
-  intprb_checktype   ( "intprb_getname" , prbmat ,      "prbmat" ,     1 , "constant" )
+  apifun_checktype   ( "intprb_getname" , prbmat ,      "prbmat" ,     1 , "constant" )
   nbp = size(prbmat,"*")
-  intprb_checkvecrow ( "intprb_getname" , prbmat ,      "prbmat" ,     1 , nbp );
-  intprb_checktype   ( "intprb_getname" , longflag ,    "longflag" ,   2 , "boolean" )
-  intprb_checkscalar ( "intprb_getname" , longflag ,    "longflag" ,   2 )
+  apifun_checkvecrow ( "intprb_getname" , prbmat ,      "prbmat" ,     1 , nbp );
+  apifun_checktype   ( "intprb_getname" , longflag ,    "longflag" ,   2 , "boolean" )
+  apifun_checkscalar ( "intprb_getname" , longflag ,    "longflag" ,   2 )
   //
   nprobmax = size ( namematrix , "*" )
   //

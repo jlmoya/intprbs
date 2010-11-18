@@ -152,52 +152,35 @@ function integr = intprb_crudeld ( varargin )
   //    genz/software/fort77/mvtexoh.f/RCRUDE, "Crude Monte-Carlo Algorithm with simple antithetic variates and weighted results on restart", Alan Genz
 
   [lhs, rhs] = argn();
-  intprb_checkrhs ( "intprb_crudeld" , rhs , 2 , 6 )
-  intprb_checklhs ( "intprb_crudeld" , lhs , 0 , 1 )
+  apifun_checkrhs ( "intprb_crudeld" , rhs , 2 : 6 )
+  apifun_checklhs ( "intprb_crudeld" , lhs , 0 : 1 )
   //
-  func = varargin(1)
+  __crudeld_func__ = varargin(1)
   n = varargin(2)
-  ldseq = "sobolf"
-  if ( rhs >= 3 ) then
-    if ( varargin(3) <> [] ) then
-      ldseq = varargin(3)
-    end
-  end
-  callf = 1.e3
-  if ( rhs >= 4 ) then
-    if ( varargin(4) <> [] ) then
-      callf = varargin(4)
-    end
-  end
-  bounds = [zeros(n,1) ones(n,1)]
-  if ( rhs >= 5 ) then
-    if ( varargin(5) <> [] ) then
-      bounds = varargin(5)
-    end
-  end
+  ldseq = argindefault ( rhs , varargin , 3 , "sobolf" )
+  callf = argindefault ( rhs , varargin , 4 , 1.e3 )
+  bounds = argindefault ( rhs , varargin , 5 , [zeros(n,1) ones(n,1)] )
   //
   // Check input arguments
-  intprb_checktype ( "intprb_crudeld" , func ,   "func" ,  1 , [ "function" "list" ] )
-  intprb_checktype ( "intprb_crudeld" , n ,      "n" ,     2 , "constant" )
-  intprb_checktype ( "intprb_crudeld" , ldseq ,  "ldseq" , 3 , [ "string" "function" "list" ] )
-  intprb_checktype ( "intprb_crudeld" , callf ,  "callf" , 4 , "constant" )
-  intprb_checktype ( "intprb_crudeld" , bounds , "bounds" ,  5 , "constant" )
   //
-  intprb_checkscalar ( "intprb_crudeld" , n ,       "n" ,       2 )
+  // Check type
+  apifun_checktype ( "intprb_crudeld" , __crudeld_func__ ,   "func" ,  1 , [ "function" "list" ] )
+  apifun_checktype ( "intprb_crudeld" , n ,      "n" ,     2 , "constant" )
+  apifun_checktype ( "intprb_crudeld" , ldseq ,  "ldseq" , 3 , [ "string" "function" "list" ] )
+  apifun_checktype ( "intprb_crudeld" , callf ,  "callf" , 4 , "constant" )
+  apifun_checktype ( "intprb_crudeld" , bounds , "bounds" ,  5 , "constant" )
+  //
+  // Check size
+  apifun_checkscalar ( "intprb_crudeld" , n ,       "n" ,       2 )
   if ( typeof(ldseq) == "string" ) then
-  intprb_checkscalar ( "intprb_crudeld" , ldseq ,   "ldseq" ,   3 )
+    apifun_checkscalar ( "intprb_crudeld" , ldseq ,   "ldseq" ,   3 )
   end
-  intprb_checkscalar ( "intprb_crudeld" , callf ,   "callf" ,   4 )
-  intprb_checkdims   ( "intprb_crudeld" , bounds ,  "bounds" ,    5 , [n 2] )
+  apifun_checkscalar ( "intprb_crudeld" , callf ,   "callf" ,   4 )
+  apifun_checkdims   ( "intprb_crudeld" , bounds ,  "bounds" ,    5 , [n 2] )
   //
-  if ( n < 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of dimensions : %d provided while a positive number is expected."), "intprb_crudeld", n);
-    error(errmsg)
-  end
-  if ( callf < 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of function calls : %d provided while a positive number is expected."), "intprb_crudeld", callf);
-    error(errmsg)
-  end
+  // Check content
+  apifun_checkgreq ( "intprb_crudeld" , n ,       "n" ,       2 , 1 )
+  apifun_checkgreq ( "intprb_crudeld" , callf ,   "callf" ,   4 , 1 )
   //
   // Check that the lowdisc module is there
   isld = atomsIsLoaded("lowdisc")
@@ -229,13 +212,13 @@ function integr = intprb_crudeld ( varargin )
   end
   //
   x = ones(evalf,1) * lowb' + (ones(evalf,1) * (uppb - lowb)') .*u;
-  if ( typeof(func) == "list" ) then
+  if ( typeof(__crudeld_func__) == "list" ) then
     // List or tlist
-    R = func(1); 
-    y = R ( evalf , n , func(2:$)); 
-  elseif ( typeof(func) == "function" ) then
+    R = __crudeld_func__(1); 
+    y = R ( evalf , n , __crudeld_func__(2:$)); 
+  elseif ( typeof(__crudeld_func__) == "function" ) then
     // Macro or compiled macro
-    y = func ( evalf , n , x );
+    y = __crudeld_func__ ( evalf , n , x );
   end
   if ( size(y) <> [evalf 1] ) then
     msg = msprintf(gettext("%s: Error: The expected shape of y = func(m,n,x) is [%d,%d], while computed shape is [%d,%d].") , "intprb_crudeld",m,1,size(y,"r"),size(y,"c"));
@@ -246,4 +229,18 @@ function integr = intprb_crudeld ( varargin )
   integr = volume * mu
 endfunction
 
+function argin = argindefault ( rhs , vararglist , ivar , default )
+    // Returns the value of the input argument #ivar.
+    // If this argument was not provided, or was equal to the 
+    // empty matrix, returns the default value.
+    if ( rhs < ivar ) then
+        argin = default
+    else
+        if ( vararglist(ivar) <> [] ) then
+            argin = vararglist(ivar)
+        else
+            argin = default
+        end
+    end
+endfunction
 

@@ -27,10 +27,19 @@ function intprb_contour ( nprob )
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
   
+  [lhs, rhs] = argn()
+  apifun_checkrhs ( "intprb_contour" , rhs , 1 )
+  apifun_checklhs ( "intprb_contour" , lhs , 0:1 )
   //
-  // Check input arguments
-  intprb_checktype   ( "intprb_contour" , nprob ,    "nprob" ,    1 , "constant" )
-  intprb_checkscalar ( "intprb_contour" , nprob ,    "nprob" ,    1 )
+  // Check type
+  apifun_checktype   ( "intprb_contour" , nprob ,    "nprob" ,    1 , "constant" )
+  //
+  // Check size
+  apifun_checkscalar ( "intprb_contour" , nprob ,    "nprob" ,    1 )
+  //
+  // Check content
+  nprobmax = intprb_getproblems()
+  apifun_checkoption ( "intprb_contour" , nprob ,    "nprob" ,    1 , 1 : nprobmax )
   //
   body = [
   "x = [x1 x2]"

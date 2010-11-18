@@ -1,3 +1,7 @@
+//
+// This help file was automatically generated from intprb_crudemc.sci using help_from_sci().
+// PLEASE DO NOT EDIT
+//
 mode(1)
 //
 // Demo of intprb_crudemc.sci
@@ -83,4 +87,4 @@ halt()   // Press return to continue
 //
 filename = "intprb_crudemc.sce";
 dname = get_absolute_file_path(filename);
-editor ( dname + filename );
+editor ( fullfile(dname,filename) );

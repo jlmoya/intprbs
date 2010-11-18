@@ -147,12 +147,15 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   //   grand ( "setsd" , seed )
   //   u = grand ( m , n , "def" )
   // endfunction
+  // backgen = grand("getgen");
   // dim_num = 3;
   // evalf = [1000 1000];
   // bounds = [];
   // tol = [];
   // randgen = list(mygen,123456,"urand");
   // [ integr , accur ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , randgen )
+  // // Configure back the default generator.
+  // grand("setgen",backgen);
   //
   // // Customize the function :
   // // use a function which has additionnal parameters.
@@ -172,87 +175,46 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   //    genz/software/fort77/mvtexoh.f/RCRUDE, "Crude Monte-Carlo Algorithm with simple antithetic variates and weighted results on restart", Alan Genz
 
   [lhs, rhs] = argn();
-  intprb_checkrhs ( "intprb_montecarlo" , rhs , 2 , 7 )
-  intprb_checklhs ( "intprb_montecarlo" , lhs , 0 , 5 )
+  apifun_checkrhs ( "intprb_montecarlo" , rhs , 2 : 7 )
+  apifun_checklhs ( "intprb_montecarlo" , lhs , 0 : 5 )
   //
-  func = varargin(1)
+  // Define a default random number generator
+  function x=__mcrandgen_default__(m,n)
+    x=grand ( m , n , "def")
+  endfunction
+  //
+  // Get arguments
+  __montecarlo_func__ = varargin(1)
   n = varargin(2)
-  evalf = [10^6 10^4]
-  if ( rhs >= 3 ) then
-    if ( varargin(3) <> [] ) then
-      evalf = varargin(3)
-    end
-  end
-  bounds = [zeros(n,1) ones(n,1)]
-  if ( rhs >= 4 ) then
-    if ( varargin(4) <> [] ) then
-      bounds = varargin(4)
-    end
-  end
-  tol = [10^-2 10^-2]
-  if ( rhs >= 5) then
-    if ( varargin(5) <> [] ) then
-      tol = varargin(5)
-    end
-  end
-  body = [
-    "x=grand ( m , n , ""def"")"
-  ];
-  prot=funcprot();
-  funcprot(0);
-  deff("x=randgen(m,n)",body);
-  funcprot(prot);
-  if ( rhs >= 6 ) then
-    if ( varargin(6) <> [] ) then
-      randgen = varargin(6)
-    end
-  end
-  verbose = %f
-  if ( rhs >= 7 ) then
-    if ( varargin(7) <> [] ) then
-      verbose = varargin(7)
-    end
-  end
+  evalf = argindefault ( rhs , varargin , 3 , [10^6 10^4] )
+  bounds = argindefault ( rhs , varargin , 4 , [zeros(n,1) ones(n,1)] )
+  tol = argindefault ( rhs , varargin , 5 , [10^-2 10^-2] )
+  __mcrandgen__ = argindefault ( rhs , varargin , 6 , __mcrandgen_default__ )
+  verbose = argindefault ( rhs , varargin , 7 , %f )
   //
-  // Check input arguments
-  intprb_checktype ( "intprb_montecarlo" , func ,    "func" ,    1 , [ "function" "list" ] )
-  intprb_checktype ( "intprb_montecarlo" , n ,       "n" ,       2 , "constant" )
-  intprb_checktype ( "intprb_montecarlo" , evalf ,   "evalf" ,   3 , "constant" )
-  intprb_checktype ( "intprb_montecarlo" , bounds ,  "bounds" ,  4 , "constant" )
-  intprb_checktype ( "intprb_montecarlo" , tol ,     "tol" ,     5 , "constant" )
-  intprb_checktype ( "intprb_montecarlo" , randgen , "randgen" , 6 , [ "function" "list" ] )
-  intprb_checktype ( "intprb_montecarlo" , verbose , "verbose" , 7 , "boolean" )
+  // Check type
+  apifun_checktype ( "intprb_montecarlo" , __montecarlo_func__ ,    "func" ,    1 , [ "function" "list" ] )
+  apifun_checktype ( "intprb_montecarlo" , n ,       "n" ,       2 , "constant" )
+  apifun_checktype ( "intprb_montecarlo" , evalf ,   "evalf" ,   3 , "constant" )
+  apifun_checktype ( "intprb_montecarlo" , bounds ,  "bounds" ,  4 , "constant" )
+  apifun_checktype ( "intprb_montecarlo" , tol ,     "tol" ,     5 , "constant" )
+  apifun_checktype ( "intprb_montecarlo" , __mcrandgen__ , "randgen" , 6 , [ "function" "list" ] )
+  apifun_checktype ( "intprb_montecarlo" , verbose , "verbose" , 7 , "boolean" )
   //
-  intprb_checkscalar ( "intprb_montecarlo" , n ,       "n" ,       2 )
-  intprb_checkvector ( "intprb_montecarlo" , evalf ,   "evalf" ,   3 , 2 )
-  intprb_checkdims   ( "intprb_montecarlo" , bounds ,  "bounds" ,  4 , [n 2] )
-  intprb_checkvector ( "intprb_montecarlo" , tol ,     "tol" ,     5 , 2 )
-  intprb_checkscalar ( "intprb_montecarlo" , verbose , "verbose" , 7 )
+  // Check size
+  apifun_checkscalar ( "intprb_montecarlo" , n ,       "n" ,       2 )
+  apifun_checkvector ( "intprb_montecarlo" , evalf ,   "evalf" ,   3 , 2 )
+  apifun_checkdims   ( "intprb_montecarlo" , bounds ,  "bounds" ,  4 , [n 2] )
+  apifun_checkvector ( "intprb_montecarlo" , tol ,     "tol" ,     5 , 2 )
+  apifun_checkscalar ( "intprb_montecarlo" , verbose , "verbose" , 7 )
   //
-  if ( n < 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of dimensions : %d provided while a positive number is expected."), "intprb_montecarlo", n);
-    error(errmsg)
-  end
-  if ( evalf(1) < 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected maxevalf=evalf(1) : %d provided while a positive number is expected."), "intprb_montecarlo", evalf(1));
-    error(errmsg)
-  end
-  if ( evalf(2) < 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected minevalf=evalf(2) : %d provided while a positive number is expected."), "intprb_montecarlo", evalf(2));
-    error(errmsg)
-  end
-  if ( evalf(2) > evalf(1) ) then
-    errmsg = msprintf(gettext("%s: Unexpected minevalf=evalf(2) : %d provided while it is expected to be greater than maxevalf = evalf(1) = %d."), "intprb_montecarlo", evalf(2),evalf(1));
-    error(errmsg)
-  end
-  if ( tol(1) < 0 ) then
-    errmsg = msprintf(gettext("%s: Unexpected tolrel = tol(1) : %e provided while it is expected to be positive."), "intprb_montecarlo", tol(1));
-    error(errmsg)
-  end
-  if ( tol(2) < 0 ) then
-    errmsg = msprintf(gettext("%s: Unexpected tolabs = tol(2) : %e provided while it is expected to be positive."), "intprb_montecarlo", tol(2));
-    error(errmsg)
-  end
+  // Check content
+  apifun_checkgreq ( "intprb_montecarlo" , n ,       "n" ,       2 , 1 )
+  apifun_checkgreq ( "intprb_montecarlo" , evalf(1) ,       "evalf(1)" ,       3 , 1 )
+  apifun_checkgreq ( "intprb_montecarlo" , evalf(2) ,       "evalf(2)" ,       3 , 1 )
+  apifun_checkgreq ( "intprb_montecarlo" , evalf(1) ,       "evalf(1)" ,       3 , evalf(2) )
+  apifun_checkgreq ( "intprb_montecarlo" , tol(1) ,       "tol(1)" ,       5 , number_properties("tiny") )
+  apifun_checkgreq ( "intprb_montecarlo" , tol(2) ,       "tol(2)" ,       5 , number_properties("tiny") )
   //
   lowb = bounds(:,1)
   uppb = bounds(:,2)
@@ -296,7 +258,7 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
       break
     end
     iter = iter + 1
-    [ integrb , accurb , vb ] = intprb_crudemc ( func , n , minevalf , bounds , randgen )
+    [ integrb , accurb , vb ] = intprb_crudemc ( __montecarlo_func__ , n , minevalf , bounds , __mcrandgen__ )
     mub = integrb / volume
     [ mu , v ] = intprb_muvblockupdate ( evalf , minevalf , mu , mub , v , vb )
     //
@@ -307,5 +269,19 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
     accur = 2 * volume * sqrt(varf) / sqrt(evalf + minevalf - 1)
     evalf = evalf + minevalf
   end
+endfunction
+function argin = argindefault ( rhs , vararglist , ivar , default )
+    // Returns the value of the input argument #ivar.
+    // If this argument was not provided, or was equal to the 
+    // empty matrix, returns the default value.
+    if ( rhs < ivar ) then
+        argin = default
+    else
+        if ( vararglist(ivar) <> [] ) then
+            argin = vararglist(ivar)
+        else
+            argin = default
+        end
+    end
 endfunction
 

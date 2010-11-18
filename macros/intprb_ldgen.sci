@@ -60,8 +60,8 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
   //   Michael Baudin - 2010 - DIGITEO
   
   [lhs, rhs] = argn();
-  intprb_checkrhs ( "intprb_ldgen" , rhs , 2 , 5 )
-  intprb_checklhs ( "intprb_ldgen" , lhs , 0 , 2 )
+  apifun_checkrhs ( "intprb_ldgen" , rhs , 2 : 5 )
+  apifun_checklhs ( "intprb_ldgen" , lhs , 0 : 2 )
   //
   callf = varargin(1)
   n = varargin(2)
@@ -85,17 +85,17 @@ function [ evalf , u ] = intprb_ldgen ( varargin )
   end
   //
   // Check input arguments
-  intprb_checktype ( "intprb_ldgen" , callf ,   "callf" ,   1 , "constant" )
-  intprb_checktype ( "intprb_ldgen" , n ,       "n" ,       2 , "constant" )
-  intprb_checktype ( "intprb_ldgen" , ldseq ,   "ldseq" ,   3 , "string" )
-  intprb_checktype ( "intprb_ldgen" , strict ,  "strict" ,  4 , "boolean" )
-  intprb_checktype ( "intprb_ldgen" , verbose , "verbose" , 5 , "boolean" )
+  apifun_checktype ( "intprb_ldgen" , callf ,   "callf" ,   1 , "constant" )
+  apifun_checktype ( "intprb_ldgen" , n ,       "n" ,       2 , "constant" )
+  apifun_checktype ( "intprb_ldgen" , ldseq ,   "ldseq" ,   3 , "string" )
+  apifun_checktype ( "intprb_ldgen" , strict ,  "strict" ,  4 , "boolean" )
+  apifun_checktype ( "intprb_ldgen" , verbose , "verbose" , 5 , "boolean" )
   //
-  intprb_checkscalar ( "intprb_ldgen" , callf ,    "callf" ,    1 )
-  intprb_checkscalar ( "intprb_ldgen" , n ,        "n" ,        2 )
-  intprb_checkscalar ( "intprb_ldgen" , ldseq ,    "ldseq" ,    3 )
-  intprb_checkscalar ( "intprb_ldgen" , strict ,   "strict" ,   4 )
-  intprb_checkscalar ( "intprb_ldgen" , verbose ,  "verbose" ,  5 )
+  apifun_checkscalar ( "intprb_ldgen" , callf ,    "callf" ,    1 )
+  apifun_checkscalar ( "intprb_ldgen" , n ,        "n" ,        2 )
+  apifun_checkscalar ( "intprb_ldgen" , ldseq ,    "ldseq" ,    3 )
+  apifun_checkscalar ( "intprb_ldgen" , strict ,   "strict" ,   4 )
+  apifun_checkscalar ( "intprb_ldgen" , verbose ,  "verbose" ,  5 )
   //
   // Check that the lowdisc module is there
   isld = atomsIsLoaded("lowdisc")

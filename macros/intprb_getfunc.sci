@@ -88,29 +88,33 @@ function r = intprb_getfunc ( m,n,x,p,nprob,option)
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
 
+  [lhs, rhs] = argn();
+  apifun_checkrhs ( "intprb_getfunc" , rhs , 6 )
+  apifun_checklhs ( "intprb_getfunc" , lhs , 0 : 1 )
+  //
   //
   // Check input arguments
   if ( m <> [] ) then
-  intprb_checktype   ( "intprb_getfunc" , m ,       "m" ,      1 , "constant" )
-  intprb_checkscalar ( "intprb_getfunc" , m ,       "m" ,      1 )
+  apifun_checktype   ( "intprb_getfunc" , m ,       "m" ,      1 , "constant" )
+  apifun_checkscalar ( "intprb_getfunc" , m ,       "m" ,      1 )
   end
   if ( n <> [] ) then
-  intprb_checktype   ( "intprb_getfunc" , n ,       "n" ,      2 , "constant" )
-  intprb_checkscalar ( "intprb_getfunc" , n ,       "n" ,      2 )
+  apifun_checktype   ( "intprb_getfunc" , n ,       "n" ,      2 , "constant" )
+  apifun_checkscalar ( "intprb_getfunc" , n ,       "n" ,      2 )
   end
   if ( x <> [] ) then
-  intprb_checktype   ( "intprb_getfunc" , x ,       "x" ,      3 , "constant" )
-  intprb_checkdims   ( "intprb_getfunc" , x ,       "x" ,      3 , [m n] )
+  apifun_checktype   ( "intprb_getfunc" , x ,       "x" ,      3 , "constant" )
+  apifun_checkdims   ( "intprb_getfunc" , x ,       "x" ,      3 , [m n] )
   end
   if ( p <> [] ) then
-  intprb_checktype   ( "intprb_getfunc" , p ,       "p" ,      4 , "constant" )
+  apifun_checktype   ( "intprb_getfunc" , p ,       "p" ,      4 , "constant" )
   // Do not check the size of p : let the function manage it.
   end
-  intprb_checktype   ( "intprb_getfunc" , nprob ,   "nprob" ,  5 , "constant" )
-  intprb_checkscalar ( "intprb_getfunc" , nprob ,   "nprob" ,  5 )
-  intprb_checktype   ( "intprb_getfunc" , option ,  "option" , 6 , "constant" )
-  intprb_checkscalar ( "intprb_getfunc" , option ,  "option" , 6 )
-  intprb_checkoption ( "intprb_getfunc" , option ,  "option" , 6 , 1:7 )
+  apifun_checktype   ( "intprb_getfunc" , nprob ,   "nprob" ,  5 , "constant" )
+  apifun_checkscalar ( "intprb_getfunc" , nprob ,   "nprob" ,  5 )
+  apifun_checktype   ( "intprb_getfunc" , option ,  "option" , 6 , "constant" )
+  apifun_checkscalar ( "intprb_getfunc" , option ,  "option" , 6 )
+  apifun_checkoption ( "intprb_getfunc" , option ,  "option" , 6 , 1:7 )
   //
   name = intprb_getname(nprob)
   execstr("r = intprb_" + name + "(m,n,x,p,option)")

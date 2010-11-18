@@ -1,3 +1,7 @@
+//
+// This help file was automatically generated from intprb_montecarlo.sci using help_from_sci().
+// PLEASE DO NOT EDIT
+//
 mode(1)
 //
 // Demo of intprb_montecarlo.sci
@@ -87,12 +91,15 @@ grand ( "setgen" , gentype )
 grand ( "setsd" , seed )
 u = grand ( m , n , "def" )
 endfunction
+backgen = grand("getgen");
 dim_num = 3;
 evalf = [1000 1000];
 bounds = [];
 tol = [];
 randgen = list(mygen,123456,"urand");
 [ integr , accur ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , randgen )
+// Configure back the default generator.
+grand("setgen",backgen);
 halt()   // Press return to continue
  
 // Customize the function :
@@ -111,4 +118,4 @@ halt()   // Press return to continue
 //
 filename = "intprb_montecarlo.sce";
 dname = get_absolute_file_path(filename);
-editor ( dname + filename );
+editor ( fullfile(dname,filename) );

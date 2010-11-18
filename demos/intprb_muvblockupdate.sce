@@ -1,3 +1,7 @@
+//
+// This help file was automatically generated from intprb_muvblockupdate.sci using help_from_sci().
+// PLEASE DO NOT EDIT
+//
 mode(1)
 //
 // Demo of intprb_muvblockupdate.sci
@@ -24,4 +28,4 @@ halt()   // Press return to continue
 //
 filename = "intprb_muvblockupdate.sce";
 dname = get_absolute_file_path(filename);
-editor ( dname + filename );
+editor ( fullfile(dname,filename) );

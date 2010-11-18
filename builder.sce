@@ -18,7 +18,7 @@ if ~with_module("development_tools") then
 end
 // ====================================================================
 TOOLBOX_NAME = "intprbs";
-TOOLBOX_TITLE = "Integration Problems Toolbox";
+TOOLBOX_TITLE = "Intprbs";
 // ====================================================================
 toolbox_dir = get_absolute_file_path("builder.sce");
 

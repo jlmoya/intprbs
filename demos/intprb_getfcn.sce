@@ -1,3 +1,7 @@
+//
+// This help file was automatically generated from intprb_getfcn.sci using help_from_sci().
+// PLEASE DO NOT EDIT
+//
 mode(1)
 //
 // Demo of intprb_getfcn.sci
@@ -7,7 +11,7 @@ mode(1)
 nprob = 1
 [n,p] = intprb_getsetup(nprob)
 x = ones(1,n)
-m = 10
+m = 1
 f = intprb_getfcn(m,n,x,p,nprob)
 halt()   // Press return to continue
  
@@ -41,4 +45,4 @@ halt()   // Press return to continue
 //
 filename = "intprb_getfcn.sce";
 dname = get_absolute_file_path(filename);
-editor ( dname + filename );
+editor ( fullfile(dname,filename) );

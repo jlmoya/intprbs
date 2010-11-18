@@ -1,61 +1,88 @@
-mprintf("Start intprbs Toolbox\n");
+// Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
+// Copyright (C) 2008 - INRIA - Michael Baudin
+// Copyright (C) 2008 - INRIA - Allan CORNET
+// Copyright (C) 2010 - DIGITEO - Michael Baudin
+//
+// This file must be used under the terms of the CeCILL.
+// This source file is licensed as described in the file COPYING, which
+// you should have received as part of this distribution.  The terms
+// are also available at
+// http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-if ( isdef("intprblib") ) then
-	warning("	Library is already loaded");
-        return;
-end
+function root_tlbx = loadintprbslib ()
 
-etc_tlbx  = get_absolute_file_path("intprbs.start");
-etc_tlbx  = getshortpathname(etc_tlbx);
-root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
+    mprintf("Start intprbs\n");
 
-//Load  functions library
-// =============================================================================
 
-mprintf("\tLoad macros\n");
-pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
-intprblib  = lib(pathmacros);
-clear pathmacros;
 
-// load gateways
-// =============================================================================
+    etc_tlbx  = get_absolute_file_path("intprbs.start");
+    etc_tlbx  = getshortpathname(etc_tlbx);
+    root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
-if ( %f ) then
-  mprintf("\tLoad gateways\n");
-  ilib_verbose(0);
-  exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
-end
+    //Load  functions library
+    // =============================================================================
 
-// Load and add help chapter
-// =============================================================================
-
-if ( %t ) then
-if or(getscilabmode() == ["NW";"STD"]) then
-    mprintf("\tLoad help\n");
-    path_addchapter = pathconvert(root_tlbx+"/jar");
-    if ( isdir(path_addchapter) <> [] ) then
-        add_help_chapter("Integration Test Problems", path_addchapter, %F);
-    clear add_help_chapter;
-    clear path_addchapter;
+    if ( %t ) then
+        mprintf("\tLoad macros\n");
+        pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
+        intprbslib  = lib(pathmacros);
     end
+
+    // load gateways
+    // =============================================================================
+
+    if ( %f ) then
+        mprintf("\tLoad gateways\n");
+        ilib_verbose(0);
+        exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
+    end
+
+    // Load and add help chapter
+    // =============================================================================
+
+    if or(getscilabmode() == ["NW";"STD"]) then
+        mprintf("\tLoad help\n");
+        path_addchapter = pathconvert(root_tlbx+"/jar");
+        if ( isdir(path_addchapter) <> [] ) then
+            add_help_chapter("Intprbs", path_addchapter, %F);
+        end
+    end
+
+    // add demos
+    // =============================================================================
+
+    if ( %t ) then
+        if or(getscilabmode() == ["NW";"STD"]) then
+            mprintf("\tLoad demos\n");
+            pathdemos = pathconvert(root_tlbx+"/demos/intprbs.dem.gateway.sce",%f,%t);
+            add_demo("Intprbs",pathdemos);
+        end
+    end
+
+    // ====================================================================
+    // A Welcome message.
+
+    mprintf("\tType ""help intprb_overview"" for quick start.\n");
+    mprintf("\tType ""demo_gui()"" and search for ""Intprbs"" for Demonstrations.\n");
+
+    // =============================================================================
+    // Create a function which returns the path to the module
+
+    longpath = getlongpathname(root_tlbx)
+    deff("path=intprbs_getpath()","path="""+longpath+"""");
+    
+    // =============================================================================
+    // Create variables at level #0
+    
+    [intprbslib,intprbs_getpath] = resume(intprbslib,intprbs_getpath)
+
+endfunction
+
+if ( isdef("intprbslib") ) then
+    warning("	Library is already loaded (""ulink(); clear intprbslib;"" to unload.)");
+    return;
 end
-end
 
-// add demos
-// =============================================================================
-
-if ( %t ) then
-if or(getscilabmode() == ["NW";"STD"]) then
-    mprintf("\tLoad demos\n");
-    pathdemos = pathconvert(root_tlbx+"/demos/intprbs.dem.gateway.sce",%f,%t);
-    add_demo("Integration Test Problems",pathdemos);
-    clear pathdemos ;
-end
-end
-
-// =============================================================================
-
-clear root_tlbx;
-clear etc_tlbx;
-
+loadintprbslib();
+clear loadintprbslib;
 

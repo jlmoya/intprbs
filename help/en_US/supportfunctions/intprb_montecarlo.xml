@@ -14,9 +14,6 @@
           xmlns:mml="http://www.w3.org/1998/Math/MathML"
           xmlns:db="http://docbook.org/ns/docbook">
 
-  <info>
-    <pubdate>$LastChangedDate: 09-Jul-2010 $</pubdate>
-  </info>
 
   <refnamediv>
     <refname>intprb_montecarlo</refname><refpurpose>Estimates a multidimensional integral using iterated Monte Carlo.</refpurpose>
@@ -42,7 +39,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>func :</term>
-      <listitem><para> the name of the function to be evaluated.</para></listitem></varlistentry>
+      <listitem><para> a function or a list, the name of the function to be evaluated.</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
       <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>bounds :</term>

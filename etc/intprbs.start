@@ -66,15 +66,9 @@ function root_tlbx = loadintprbslib ()
     mprintf("\tType ""demo_gui()"" and search for ""Intprbs"" for Demonstrations.\n");
 
     // =============================================================================
-    // Create a function which returns the path to the module
-
-    longpath = getlongpathname(root_tlbx)
-    deff("path=intprbs_getpath()","path="""+longpath+"""");
-    
-    // =============================================================================
     // Create variables at level #0
     
-    [intprbslib,intprbs_getpath] = resume(intprbslib,intprbs_getpath)
+    intprbslib = resume(intprbslib)
 
 endfunction
 

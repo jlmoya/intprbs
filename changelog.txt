@@ -1,6 +1,10 @@
 changelog of the Integration Problems Toolbox
 
 intprb (0.2)
+ * Added example for additionnal parameters in callback of crudeld.
+ * Added example for additionnal parameters in callback of crudeld.
+
+intprb (0.2)
  * Removed the internal apifun functions from the public API.
  * Updated the readme.txt.
  * Updated the help builder script.

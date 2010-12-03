@@ -132,7 +132,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // endfunction
   // n = 3;
   // func = list(sumfunction2,n/2,n/12);
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n )
+  // [ integr , accur , varf ] = intprb_crudemc ( func , n )
   //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
@@ -180,8 +180,8 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //
   if ( typeof(__crudemcrandgen__) == "list" ) then  
     // List
-    R = __crudemcrandgen__(1); 
-    u = R ( callf , n , __crudemcrandgen__(2:$)); 
+    __crudemcrandgen__f = __crudemcrandgen__(1); 
+    u = __crudemcrandgen__f ( callf , n , __crudemcrandgen__(2:$)); 
   else
     // Macro or compiled macro
     u = __crudemcrandgen__ ( callf , n );
@@ -193,8 +193,8 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   x = ones(callf,1) * lowb' + (ones(callf,1) * (uppb - lowb)') .*u;
   if ( typeof(__crudemc_func__) == "list" ) then  
     // List or tlist
-    R = __crudemc_func__(1); 
-    y = R ( callf , n , x , __crudemc_func__(2:$)); 
+    __crudemc_func__f = __crudemc_func__(1); 
+    y = __crudemc_func__f ( callf , n , x , __crudemc_func__(2:$)); 
   else
     // Macro or compiled macro
     y = __crudemc_func__ ( callf , n, x );

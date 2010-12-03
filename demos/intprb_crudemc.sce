@@ -78,7 +78,7 @@ r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
 n = 3;
 func = list(sumfunction2,n/2,n/12);
-[ integr , accur , varf ] = intprb_crudemc ( sumfunction , n )
+[ integr , accur , varf ] = intprb_crudemc ( func , n )
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

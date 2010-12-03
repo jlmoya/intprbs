@@ -143,6 +143,15 @@ function integr = intprb_crudeld ( varargin )
   // callf = 100;
   // integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf )
   //
+  // // Customize the function :
+  // // use a function which has additionnal parameters.
+  // function r = sumfunction2 (m,n,x,e,v)
+  // r = sqrt(1/v) * (sum(x,"c") - e)
+  // endfunction
+  // n = 3;
+  // func = list(sumfunction2,n/2,n/12);
+  // integr = intprb_crudeld ( func , n )
+  //
   // Authors
   //   Michael Baudin - 2010 - DIGITEO
   //
@@ -157,7 +166,7 @@ function integr = intprb_crudeld ( varargin )
   //
   __crudeld_func__ = varargin(1)
   n = varargin(2)
-  ldseq = argindefault ( rhs , varargin , 3 , "sobolf" )
+  __crudeld_ldseq__ = argindefault ( rhs , varargin , 3 , "sobolf" )
   callf = argindefault ( rhs , varargin , 4 , 1.e3 )
   bounds = argindefault ( rhs , varargin , 5 , [zeros(n,1) ones(n,1)] )
   //
@@ -166,14 +175,14 @@ function integr = intprb_crudeld ( varargin )
   // Check type
   apifun_checktype ( "intprb_crudeld" , __crudeld_func__ ,   "func" ,  1 , [ "function" "list" ] )
   apifun_checktype ( "intprb_crudeld" , n ,      "n" ,     2 , "constant" )
-  apifun_checktype ( "intprb_crudeld" , ldseq ,  "ldseq" , 3 , [ "string" "function" "list" ] )
+  apifun_checktype ( "intprb_crudeld" , __crudeld_ldseq__ ,  "ldseq" , 3 , [ "string" "function" "list" ] )
   apifun_checktype ( "intprb_crudeld" , callf ,  "callf" , 4 , "constant" )
   apifun_checktype ( "intprb_crudeld" , bounds , "bounds" ,  5 , "constant" )
   //
   // Check size
   apifun_checkscalar ( "intprb_crudeld" , n ,       "n" ,       2 )
-  if ( typeof(ldseq) == "string" ) then
-    apifun_checkscalar ( "intprb_crudeld" , ldseq ,   "ldseq" ,   3 )
+  if ( typeof(__crudeld_ldseq__) == "string" ) then
+    apifun_checkscalar ( "intprb_crudeld" , __crudeld_ldseq__ ,   "ldseq" ,   3 )
   end
   apifun_checkscalar ( "intprb_crudeld" , callf ,   "callf" ,   4 )
   apifun_checkdims   ( "intprb_crudeld" , bounds ,  "bounds" ,    5 , [n 2] )
@@ -193,18 +202,19 @@ function integr = intprb_crudeld ( varargin )
   uppb = bounds (:,2)
   //
   // Generate the experiments
-  if ( typeof(ldseq) == "string" ) then
+  typlds = typeof(__crudeld_ldseq__)
+  if ( typlds == "string" ) then
     strict = %t;
-    [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict );
-  elseif ( typeof(ldseq) == "function" ) then
+    [ evalf , u ] = intprb_ldgen ( callf , n , __crudeld_ldseq__ , strict );
+  elseif ( typlds == "function" ) then
     // Macro
-    u = ldseq ( callf , n );
+    u = __crudeld_ldseq__ ( callf , n );
     evalf = callf
   else
     // List or tlist
     evalf = callf
-    R = ldseq(1); 
-    u = R ( callf , n , ldseq(2:$)); 
+    __crudeld_ldseq__f = __crudeld_ldseq__(1); 
+    u = __crudeld_ldseq__f ( callf , n , __crudeld_ldseq__(2:$)); 
   end
   if ( size(u) <> [callf n] ) then
     msg = msprintf(gettext("%s: Error: The expected shape of u from the random number generator is [%d,%d], while computed shape is [%d,%d].") , "intprb_crudeld",callf,n,size(u,"r"),size(u,"c"));
@@ -214,8 +224,8 @@ function integr = intprb_crudeld ( varargin )
   x = ones(evalf,1) * lowb' + (ones(evalf,1) * (uppb - lowb)') .*u;
   if ( typeof(__crudeld_func__) == "list" ) then
     // List or tlist
-    R = __crudeld_func__(1); 
-    y = R ( evalf , n , __crudeld_func__(2:$)); 
+    __crudeld_func__f = __crudeld_func__(1); 
+    y = __crudeld_func__f ( evalf , n , x , __crudeld_func__(2:$)); 
   elseif ( typeof(__crudeld_func__) == "function" ) then
     // Macro or compiled macro
     y = __crudeld_func__ ( evalf , n , x );

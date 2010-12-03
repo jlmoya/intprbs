@@ -97,6 +97,16 @@ callf = 100;
 integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf )
 halt()   // Press return to continue
  
+// Customize the function :
+// use a function which has additionnal parameters.
+function r = sumfunction2 (m,n,x,e,v)
+r = sqrt(1/v) * (sum(x,"c") - e)
+endfunction
+n = 3;
+func = list(sumfunction2,n/2,n/12);
+integr = intprb_crudeld ( func , n )
+halt()   // Press return to continue
+ 
 //========= E N D === O F === D E M O =========//
 //
 // Load this script into the editor

@@ -89,7 +89,16 @@ The following is a list of functions of the module.
 Dependencies
 ------------
 
-  * This module depends on the apifun module.
+ * This module depends on the apifun module.
+ * This module depends on the helptbx module (to build the help pages).
+
+Demos
+-----
+
+ * genzphi : Estimates the normal cumulative density function
+ * bench_mc : Test intprb_getcrudemc on all problems
+ * bench_lowdisc : Test intprb_getcrudeld on all problems
+ * bench_ldgen : Check the performances of Low Discrepancy sequences
 
 Adding One Test Function
 ------------------------

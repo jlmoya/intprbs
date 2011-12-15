@@ -1,28 +1,10 @@
-// This help file was automatically generated using helpupdate
-// PLEASE DO NOT EDIT
+// Copyright (C) 2010 - DIGITEO - Michael Baudin
+// Copyright (C) 2011 - Michael Baudin
+//
+// This file must be used under the terms of the GNU LGPL license.
+
 demopath = get_absolute_file_path("intprbs.dem.gateway.sce");
 subdemolist = [
-"runtests", "runtests.sce"; ..
-"intprb_tuplenext", "intprb_tuplenext.sce"; ..
-"intprb_shragerandom", "intprb_shragerandom.sce"; ..
-"intprb_muvstepupdate", "intprb_muvstepupdate.sce"; ..
-"intprb_muvstepstop", "intprb_muvstepstop.sce"; ..
-"intprb_muvstepstart", "intprb_muvstepstart.sce"; ..
-"intprb_muvblockupdate", "intprb_muvblockupdate.sce"; ..
-"intprb_montecarlo", "intprb_montecarlo.sce"; ..
-"intprb_ldgen", "intprb_ldgen.sce"; ..
-"intprb_getvarprbs", "intprb_getvarprbs.sce"; ..
-"intprb_getvariance", "intprb_getvariance.sce"; ..
-"intprb_getsetup", "intprb_getsetup.sce"; ..
-"intprb_getproblems", "intprb_getproblems.sce"; ..
-"intprb_getname", "intprb_getname.sce"; ..
-"intprb_getfcn", "intprb_getfcn.sce"; ..
-"intprb_getexpect", "intprb_getexpect.sce"; ..
-"intprb_getcrudemc", "intprb_getcrudemc.sce"; ..
-"intprb_getcrudeld", "intprb_getcrudeld.sce"; ..
-"intprb_crudemc", "intprb_crudemc.sce"; ..
-"intprb_crudeld", "intprb_crudeld.sce"; ..
-"intprb_contour", "intprb_contour.sce"; ..
 "genzphi", "genzphi.sce"; ..
 "bench_mc", "bench_mc.sce"; ..
 "bench_lowdisc", "bench_lowdisc.sce"; ..

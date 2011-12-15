@@ -27,8 +27,6 @@ of this module.
 It provides a detailed analysis of each function and references
 where each function is used or analysed.
 
-This module depends on the apifun module.
-
 Overview
 --------
 
@@ -88,6 +86,11 @@ The following is a list of functions of the module.
    * intprb_shragerandom : A portable random number generator by Schrage.
    * intprb_tuplenext : Computes the next element of a tuple space.
 
+Dependencies
+------------
+
+  * This module depends on the apifun module.
+
 Adding One Test Function
 ------------------------
 
@@ -96,6 +99,9 @@ following modifications :
  * create a intprb_mynewf() function
  * update intprb_getname() and add "mynewf" at the end of namematrix 
 
+
+
+ 
 TODO: 
 -------
  * gather more problems

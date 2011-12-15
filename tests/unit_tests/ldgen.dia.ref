@@ -1,62 +1,26 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 //
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
-  if ( and(expected==0.0) ) then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if ( shift < epsilon ) then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then bugmes();quit;end
-endfunction
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_equal ( computed , expected )
-  if ( and ( computed==expected ) ) then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then bugmes();quit;end
-endfunction
-////////////////////////////////////////
-//
 // Generate more than 100 points from a LD sequence in dimension 4
 callf = 100;
 n = 4;
 [ evalf , u ] = intprb_ldgen ( callf , n );
-assert_equal ( evalf>=callf , %t );
-assert_equal ( size(u) , [evalf n] );
-assert_equal ( and(u>=0 & u<=1) , %t );
+assert_checkequal ( evalf>=callf , %t );
+assert_checkequal ( size(u) , [evalf n] );
+assert_checkequal ( and(u>=0 & u<=1) , %t );
 //
 // Generate more than 100 points from a Halton sequence in dimension 4
 callf = 100;
 n = 4;
 ldseq = "halton";
 [ evalf , u ] = intprb_ldgen ( callf , n , ldseq );
-assert_equal ( evalf>=callf , %t );
-assert_equal ( size(u) , [evalf n] );
-assert_equal ( and(u>=0 & u<=1) , %t );
+assert_checkequal ( evalf>=callf , %t );
+assert_checkequal ( size(u) , [evalf n] );
+assert_checkequal ( and(u>=0 & u<=1) , %t );
 //
 // Check strict
 callf = 100;
@@ -64,9 +28,9 @@ n = 4;
 ldseq = "halton";
 strict = %t;
 [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict );
-assert_equal ( evalf , callf );
-assert_equal ( size(u) , [evalf n] );
-assert_equal ( and(u>=0 & u<=1) , %t );
+assert_checkequal ( evalf , callf );
+assert_checkequal ( size(u) , [evalf n] );
+assert_checkequal ( and(u>=0 & u<=1) , %t );
 //
 // Check verbose
 callf = 100;
@@ -76,18 +40,13 @@ strict = [];
 verbose = %t;
 [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict , verbose );
 intprb_ldgen: Ldseq = sobolf.
-
 intprb_ldgen: Evalf = 128.
-
 intprb_ldgen: Skip = 0.
-
 intprb_ldgen: Leap = 0.
-
 intprb_ldgen: Strict = F.
-
-assert_equal ( evalf >= callf , %t );
-assert_equal ( size(u) , [evalf n] );
-assert_equal ( and(u>=0 & u<=1) , %t );
+assert_checkequal ( evalf >= callf , %t );
+assert_checkequal ( size(u) , [evalf n] );
+assert_checkequal ( and(u>=0 & u<=1) , %t );
 // Check all sequences
 callf = 10;
 n = 2;
@@ -96,27 +55,17 @@ seqmat = lowdisc_methods ();
 for ldseq = seqmat'
   mprintf("Checking sequence %s\n",ldseq)
   [ evalf , u ] = intprb_ldgen ( callf , n , ldseq , strict );
-  assert_equal ( evalf >= callf , %t );
-  assert_equal ( size(u) , [evalf n] );
-  assert_equal ( and(u>=0 & u<=1) , %t );
+  assert_checkequal ( evalf >= callf , %t );
+  assert_checkequal ( size(u) , [evalf n] );
+  assert_checkequal ( and(u>=0 & u<=1) , %t );
 end
 Checking sequence halton
-
 Checking sequence haltonf
-
 Checking sequence faure
-
 Checking sequence fauref
-
 Checking sequence reversehalton
-
 Checking sequence reversehaltonf
-
 Checking sequence sobol
-
 Checking sequence sobolf
-
 Checking sequence niederreiter-base-2
-
 Checking sequence niederreiterf
-

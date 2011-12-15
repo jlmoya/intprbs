@@ -1,51 +1,12 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
-
-
-
-
 
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
 
-//
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
-  if ( and(expected==0.0) ) then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if ( shift < epsilon ) then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_equal ( computed , expected )
-  if ( and ( computed==expected ) ) then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
 ////////////////////////////////////////
 
 function r = sumfunction (m,n,x)
@@ -72,20 +33,20 @@ stacksize("max")
 // Test with default settings
 dim_num = 10;
 integr = intprb_crudeld ( sumfunction , dim_num );
-assert_close ( integr , 0 , 1.e-1 );
+assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 //
 // Customize ldseq
 dim_num = 10;
 ldseq = "haltonf";
 integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
-assert_close ( integr , 0 , 1.e-1 );
+assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 //
 // Customize callf
 dim_num = 10;
 ldseq = [];
 callf = 1.e4;
 integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf );
-assert_close ( integr , 0 , 1.e-2 );
+assert_checkalmostequal ( integr , 0 , [], 1.e-2 );
 //
 // Test with customized bounds
 // integral_10^30 sqrt(x)  = 88.46266043324404
@@ -99,7 +60,7 @@ callf = [];
 ldseq = [];
 bounds = [10 30];
 integr = intprb_crudeld ( sqrtfunction , dim_num , ldseq , callf , bounds );
-assert_close ( integr , 88.462660433244027 , 1.e-6 );
+assert_checkalmostequal ( integr , 88.462660433244027 , 1.e-6 );
 
 //
 // Customize the function :
@@ -110,7 +71,7 @@ endfunction
 dim_num = 3;
 func = list(sumfunction2,dim_num/2,dim_num/12);
 integr = intprb_crudeld ( sumfunction , dim_num );
-assert_close ( integr , 0 , 1.e-3 );
+assert_checkalmostequal ( integr , 0 , [], 1.e-3 );
 //
 // Try all possible sequences
 dim_num = 10;
@@ -146,7 +107,7 @@ endfunction
 dim_num = 3;
 callf = 100;
 integr = intprb_crudeld ( sumfunction , dim_num , haltonsequence , callf );
-assert_close ( integr , 0 , 1.e-1 );
+assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 
 //
 // Customize ldseq, which has additionnal parameters
@@ -170,7 +131,7 @@ leap = 409;
 ldseq = list(haltonsequence2,skip,leap,primematrix);
 callf = 100;
 integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf );
-assert_close ( integr , 0 , 1.e-1 );
+assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 
 // Customize the function :
 // use a function which has additionnal parameters.
@@ -180,6 +141,6 @@ endfunction
 n = 3;
 func = list(sumfunction2,n/2,n/12);
 integr = intprb_crudeld ( func , n );
-assert_close ( integr , 0 , 1.e-1 );
+assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 
 

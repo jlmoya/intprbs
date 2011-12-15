@@ -6,6 +6,10 @@ intprb (not released yet)
  * Fixed bug in help page of crudemc.
  * Made management of callbacks more robust in crudemc.
  * Added test for additionnal parameters in callback of crudeld.
+ * Used Assert module in the tests.
+   Updated tests acccording to assert's API.
+ * Renamed internal parameter pbeta into p_beta to 
+   prevent conflict with Stixbox's pbeta function.
 
 intprb (0.2)
  * Removed the internal apifun functions from the public API.

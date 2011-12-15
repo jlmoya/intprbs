@@ -1,3 +1,4 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 2007 - John Burkardt
 // Copyright (C) 1987 - Alan Genz
@@ -24,15 +25,15 @@ function r = intprb_prpeak (m,n,x,p,option)
   select option
   case 1 then
     // The function value
-    palpha = p(1:n)
-    pbeta = p(n+1:2*n)
+    p_alpha = p(1:n)
+    p_beta = p(n+1:2*n)
     // The expectation
-    t1 = atan((1-pbeta).*palpha)
-    t2 = atan(-pbeta.*palpha)
-    t3 = (t1 - t2) .* palpha
+    t1 = atan((1-p_beta).*p_alpha)
+    t2 = atan(-p_beta.*p_alpha)
+    t3 = (t1 - t2) .* p_alpha
     e = prod(t3)
     //
-    g = 1 ./ (ones(m,1) * (palpha')^(-2) + (x-ones(m,1) * pbeta').^2)
+    g = 1 ./ (ones(m,1) * (p_alpha')^(-2) + (x-ones(m,1) * p_beta').^2)
     r = prod(g,"c") - e
   case 2 then
     // The expectation
@@ -51,22 +52,22 @@ function r = intprb_prpeak (m,n,x,p,option)
     r = %t
   case 7
     // The parameters
-    //palpha = grand(n,1,"def") would be faster, but not as close to the original source code
+    //p_alpha = grand(n,1,"def") would be faster, but not as close to the original source code
     seed = 123456
-    palpha = zeros(n,1)
-    pbeta = zeros(n,1)
+    p_alpha = zeros(n,1)
+    p_beta = zeros(n,1)
     for i = 1 : n
       [ value, seed ] = intprb_shragerandom ( seed )
-      palpha(i) = value
+      p_alpha(i) = value
       [ value, seed ] = intprb_shragerandom ( seed )
-      pbeta(i) = value
+      p_beta(i) = value
     end
     // Scale a as recommended in Genz in testpack.f : s^2/600
-    suma = sum(palpha)
+    suma = sum(p_alpha)
     scale = n^2 / 600
-    palpha = palpha / suma / scale
-    r(1:n) = palpha
-    r(n+1:2*n) = pbeta
+    p_alpha = p_alpha / suma / scale
+    r(1:n) = p_alpha
+    r(n+1:2*n) = p_beta
   end
 endfunction
 

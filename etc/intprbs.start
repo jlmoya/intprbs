@@ -9,13 +9,14 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function root_tlbx = loadintprbslib ()
+function intprbslib = loadintprbslib ()
 
-    mprintf("Start intprbs\n");
+    TOOLBOX_NAME = "intprbs"
+    TOOLBOX_TITLE = "Intprbs"
 
+    mprintf("Start %s\n",TOOLBOX_TITLE);
 
-
-    etc_tlbx  = get_absolute_file_path("intprbs.start");
+    etc_tlbx  = get_absolute_file_path(TOOLBOX_NAME+".start");
     etc_tlbx  = getshortpathname(etc_tlbx);
     root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
@@ -40,11 +41,13 @@ function root_tlbx = loadintprbslib ()
     // Load and add help chapter
     // =============================================================================
 
-    if or(getscilabmode() == ["NW";"STD"]) then
-        mprintf("\tLoad help\n");
-        path_addchapter = pathconvert(root_tlbx+"/jar");
-        if ( isdir(path_addchapter) <> [] ) then
-            add_help_chapter("Intprbs", path_addchapter, %F);
+    if ( %t ) then
+        if or(getscilabmode() == ["NW";"STD"]) then
+            mprintf("\tLoad help\n");
+            path_addchapter = pathconvert(root_tlbx+"/jar");
+            if ( isdir(path_addchapter) <> [] ) then
+                add_help_chapter(TOOLBOX_TITLE, path_addchapter, %F);
+            end
         end
     end
 
@@ -54,8 +57,9 @@ function root_tlbx = loadintprbslib ()
     if ( %t ) then
         if or(getscilabmode() == ["NW";"STD"]) then
             mprintf("\tLoad demos\n");
-            pathdemos = pathconvert(root_tlbx+"/demos/intprbs.dem.gateway.sce",%f,%t);
-            add_demo("Intprbs",pathdemos);
+            demoscript = TOOLBOX_NAME + ".dem.gateway.sce"
+            pathdemos = pathconvert(fullfile(root_tlbx,"demos",demoscript),%f,%t);
+            add_demo(TOOLBOX_TITLE,pathdemos);
         end
     end
 
@@ -63,12 +67,7 @@ function root_tlbx = loadintprbslib ()
     // A Welcome message.
 
     mprintf("\tType ""help intprb_overview"" for quick start.\n");
-    mprintf("\tType ""demo_gui()"" and search for ""Intprbs"" for Demonstrations.\n");
-
-    // =============================================================================
-    // Create variables at level #0
-    
-    intprbslib = resume(intprbslib)
+    mprintf("\tType ""demo_gui()"" and search for "+TOOLBOX_TITLE+" for Demonstrations.\n");
 
 endfunction
 
@@ -77,6 +76,6 @@ if ( isdef("intprbslib") ) then
     return;
 end
 
-loadintprbslib();
+intprbslib = loadintprbslib ();
 clear loadintprbslib;
 

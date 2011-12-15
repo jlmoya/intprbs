@@ -1,3 +1,4 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 2007 - John Burkardt
 // Copyright (C) 1987 - Alan Genz
@@ -29,15 +30,15 @@ function r = intprb_oscill (m,n,x,p,option)
   select option
   case 1 then
     // The function value
-    palpha = p(1:n)
-    pbeta = p(n+1:2*n)
+    p_alpha = p(1:n)
+    p_beta = p(n+1:2*n)
     //
     // The expectation
     e = 2.0^n * ..
-      cos ( 2.0 * %pi * pbeta(1) + 0.5 * sum ( palpha ) ) * ..
-      prod ( sin ( 0.5 * palpha ) ./ palpha );
+      cos ( 2.0 * %pi * p_beta(1) + 0.5 * sum ( p_alpha ) ) * ..
+      prod ( sin ( 0.5 * p_alpha ) ./ p_alpha );
     //
-    arg = 2.0 * %pi * pbeta(1) + x * palpha
+    arg = 2.0 * %pi * p_beta(1) + x * p_alpha
     r = cos ( arg ) - e
   case 2 then
     // The expectation
@@ -56,22 +57,22 @@ function r = intprb_oscill (m,n,x,p,option)
     r = %t
   case 7
     // The parameters
-    //palpha = grand(n,1,"def") would be faster, but not as close to the original source code
+    //p_alpha = grand(n,1,"def") would be faster, but not as close to the original source code
     seed = 123456
-    palpha = zeros(n,1)
-    pbeta = zeros(n,1)
+    p_alpha = zeros(n,1)
+    p_beta = zeros(n,1)
     for i = 1 : n
       [ value, seed ] = intprb_shragerandom ( seed )
-      palpha(i) = value
+      p_alpha(i) = value
       [ value, seed ] = intprb_shragerandom ( seed )
-      pbeta(i) = value
+      p_beta(i) = value
     end
     // Scale a as recommended in Genz in testpack.f : s^1.5/110
-    suma = sum(palpha)
+    suma = sum(p_alpha)
     scale = n^(3/2) / 110
-    palpha = palpha / suma / scale
-    r(1:n) = palpha
-    r(n+1:2*n) = pbeta
+    p_alpha = p_alpha / suma / scale
+    r(1:n) = p_alpha
+    r(n+1:2*n) = p_beta
   end
 endfunction
 

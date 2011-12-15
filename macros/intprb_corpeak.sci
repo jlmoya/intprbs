@@ -1,3 +1,4 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 2007 - John Burkardt
 // Copyright (C) 1987 - Alan Genz
@@ -29,15 +30,15 @@ function r = intprb_corpeak (m,n,x,p,option)
   select option
   case 1 then
     // The function value
-    palpha = p(1:n)
-    pbeta = p(n+1:2*n)
+    p_alpha = p(1:n)
+    p_beta = p(n+1:2*n)
     //
     //  For this case, the BETA's are used to randomly select
     //  a corner for the peak.
     //
-    x = x .* (ones(m,1) * palpha')
-    iblow = find(pbeta < 0.5)
-    terms = ones(m,1) * (palpha') - x
+    x = x .* (ones(m,1) * p_alpha')
+    iblow = find(p_beta < 0.5)
+    terms = ones(m,1) * (p_alpha') - x
     terms(1:m,iblow) = x(1:m,iblow)
     total = 1 + sum(terms,"c")
     r = total.^( -n - 1 )
@@ -55,7 +56,7 @@ function r = intprb_corpeak (m,n,x,p,option)
       if ( rnk == 0 )
         break
       end
-      total = 1.0 + sum(palpha(find(ic <> 1)))
+      total = 1.0 + sum(p_alpha(find(ic <> 1)))
       isum = sum ( ic )
       s = 1 + 2 * ( floor ( isum / 2 ) * 2 - isum )
       e = e + s / total
@@ -63,13 +64,13 @@ function r = intprb_corpeak (m,n,x,p,option)
     e = e * sgndm
     // Scale f to make it between the [a,b] bounds
     // Here, a = 0, b = alpha
-    e = e ./ prod(palpha)
+    e = e ./ prod(p_alpha)
     // Scale the function
     r = r - e
   case 2 then
     // The expectation
-    palpha = p(1:n)
-    pbeta = p(n+1:2*n)
+    p_alpha = p(1:n)
+    p_beta = p(n+1:2*n)
     r = 0
   case 3 then
     // The variance
@@ -85,22 +86,22 @@ function r = intprb_corpeak (m,n,x,p,option)
     r = %t
   case 7
     // The parameters
-    //palpha = grand(n,1,"def") would be faster, but not as close to the original source code
+    //p_alpha = grand(n,1,"def") would be faster, but not as close to the original source code
     seed = 123456
-    palpha = zeros(n,1)
-    pbeta = zeros(n,1)
+    p_alpha = zeros(n,1)
+    p_beta = zeros(n,1)
     for i = 1 : n
       [ value, seed ] = intprb_shragerandom ( seed )
-      palpha(i) = value
+      p_alpha(i) = value
       [ value, seed ] = intprb_shragerandom ( seed )
-      pbeta(i) = value
+      p_beta(i) = value
     end
     // Scale a as recommended in Genz in testpack.f : s^2/600
-    suma = sum(palpha)
+    suma = sum(p_alpha)
     scale = n^2 / 600
-    palpha = palpha / suma / scale
-    r(1:n) = palpha
-    r(n+1:2*n) = pbeta
+    p_alpha = p_alpha / suma / scale
+    r(1:n) = p_alpha
+    r(n+1:2*n) = p_beta
   end
 endfunction
 

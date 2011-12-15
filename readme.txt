@@ -91,6 +91,7 @@ Dependencies
 
  * This module depends on the apifun module.
  * This module depends on the helptbx module (to build the help pages).
+ * This module depends on the assert module.
 
 Demos
 -----
@@ -147,9 +148,10 @@ http://forge.scilab.org/index.php/p/intprbs/
 Authors
 -------
 
- * 2010, Michael Baudin
- * 2007, John Burkardt
- * 1987, Alan Genz
+ * Copyright (C) 2011 - Michael Baudin
+ * Copyright (C) 2010 - DIGITEO - Michael Baudin
+ * Copyright (C) 2007 - John Burkardt
+ * Copyright (C) 1987 - Alan Genz
 
 Licence
 -------

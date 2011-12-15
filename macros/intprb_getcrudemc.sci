@@ -1,3 +1,4 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
@@ -32,7 +33,7 @@ function [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
   // // Get the exact result
   // e = intprb_getexpect(n,p,nprob)
   // // Use a Monte Carlo
-  // [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
+  // [integr,accur,varf]=intprb_getcrudemc(nprob,n,p,callf)
   //
   // Authors
   //  2010 - Michael Baudin (Scilab version)

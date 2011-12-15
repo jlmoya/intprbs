@@ -10,6 +10,11 @@ intprb (not released yet)
    Updated tests acccording to assert's API.
  * Renamed internal parameter pbeta into p_beta to 
    prevent conflict with Stixbox's pbeta function.
+ * Removed intprb_ldgen: duplicate with lowdisc_ldgen from 
+   lowdisc module (>= v0.2)
+ * Removed bench_ldgen demo: duplicate with same demo in 
+   lowdisc module (>= v0.2)
+ * Clarified help pages of support functions.
 
 intprb (0.2)
  * Removed the internal apifun functions from the public API.

@@ -78,7 +78,6 @@ The following is a list of functions of the module.
    * intprb_montecarlo : Estimates a multidimensional integral using iterated Monte Carlo.
  * Support Functions
    * intprb_contour : Draws a 2D contour of the function.
-   * intprb_ldgen : Returns uniform numbers from a low discrepancy sequence.
    * intprb_muvblockupdate : Update the mean and the variance of x, given the mean and the value of disjoint parts of x.
    * intprb_muvstepstart : Returns the starting values for the step-by-step (mean,variance) computation.
    * intprb_muvstepstop : Finish the computation of the step-by-step (mean,variance) computation.
@@ -92,6 +91,7 @@ Dependencies
  * This module depends on the apifun module.
  * This module depends on the helptbx module (to build the help pages).
  * This module depends on the assert module.
+ * This module depends on the lowdisc module (>= v0.2).
 
 Demos
 -----
@@ -99,7 +99,6 @@ Demos
  * genzphi : Estimates the normal cumulative density function
  * bench_mc : Test intprb_getcrudemc on all problems
  * bench_lowdisc : Test intprb_getcrudeld on all problems
- * bench_ldgen : Check the performances of Low Discrepancy sequences
 
 Adding One Test Function
 ------------------------

@@ -1,3 +1,4 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
@@ -29,7 +30,13 @@ function integr = intprb_crudeld ( varargin )
   //
   // then restart Scilab.
   //
-  // The function should have header y = func( m , n , x ) where 
+  // The function should have header
+  //
+  // <screen>
+  // y = func( m , n , x ) 
+  // </screen>
+  //
+  // where 
   // n is a floating point representing the spatial dimension, 
   // m is a floating point integer representing the number of experiments to perform and
   // x is a m x n matrix of doubles.
@@ -37,7 +44,12 @@ function integr = intprb_crudeld ( varargin )
   // It might happen that the function requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function func can also be a list, with header y = f ( m , n , x , a1 , a2 , ... ).
+  // The function func can also be a list, with header 
+  //
+  // <screen>
+  // y = f ( m , n , x , a1 , a2 , ... )
+  // </screen>
+  //
   // In this case the func variable should hold the list (f,a1,a2,...) and the 
   // input arguments a1, a2, will be automatically be appended at the 
   // end of the calling sequence of rg.
@@ -45,21 +57,31 @@ function integr = intprb_crudeld ( varargin )
   // If an optional input argument is equal to the empty matrix, it 
   // is set to its default value.
   //
-  // The low discrepancy generator may also be a function, with header u = ldseq ( m , n ) where 
-  // m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
+  // The low discrepancy generator may also be a function, with header 
+  //
+  // <screen>
+  // u = ldseq ( m , n ) 
+  // </screen>
+  //
+  // where m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
   // and u is a m x n matrix of doubles in the interval [0,1].
   //
   // It might happen that the low discrepancy generator requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function ldseq can also be a list, with header u = rg ( m , n , a1 , a2 , ... ).
+  // The function ldseq can also be a list, with header 
+  //
+  // <screen>
+  // u = rg ( m , n , a1 , a2 , ... )
+  // </screen>
+  //
   // In this case the ldseq variable should hold the list (rg,a1,a2,...) and the 
   // input arguments a1, a2, will be automatically be appended at the 
   // end of the calling sequence of rg.
   //
   // Examples
   // // A basic example
-  // function r = sumfunction (m,n,x)
+  // function r = sumfun (m,n,x)
   //   // sum of n variables
   //   // Expectation = 0, Variance = 1
   //   v = n/12
@@ -68,19 +90,21 @@ function integr = intprb_crudeld ( varargin )
   // endfunction
   // n = 10;
   // // The exact answer is 0.
-  // integr = intprb_crudeld ( sumfunction , n )
+  // integr = intprb_crudeld ( sumfun , n )
   //
   // // Customize the Low Discrepancy sequence
   // dim_num = 10;
   // ldseq = "haltonf";
   // // The exact answer is 0.
-  // integr = intprb_crudeld ( sumfunction , dim_num , ldseq )
+  // integr = intprb_crudeld ( sumfun , dim_num , ldseq )
   //
   // // Customize the bounds
   // // integral_10^30 sqrt(x)  = 88.46266043324404
-  // // E(f) = integral_10^30 sqrt(x)  * 1/20 = 4.423133021662201
-  // // V(f) = integral_10^30 (sqrt(x) - 4.423133021662201 )^2 * 1/20 = 0.4358942726814049
-  // function r = sqrtfunction (m,n,x)
+  // // E(f) = integral_10^30 sqrt(x)  * 1/20 
+  // //      = 4.423133021662201
+  // // V(f) = integral_10^30 (sqrt(x) - E(f) )^2 * 1/20 
+  //         = 0.4358942726814049
+  // function r = sqrtfun (m,n,x)
   //   r = sqrt(x)
   // endfunction
   // n = 1;
@@ -88,7 +112,7 @@ function integr = intprb_crudeld ( varargin )
   // ldseq = [];
   // bounds = [10 30];
   // // The exact answer is 88.46266043324404.
-  // integr = intprb_crudeld ( sqrtfunction , n , callf , ldseq , bounds )
+  // integr=intprb_crudeld(sqrtfun,n,callf,ldseq,bounds)
   //
   // // Customize the low Discrepancy sequence.
   // // Uses our own generator (here, a basic random number generator).
@@ -107,7 +131,7 @@ function integr = intprb_crudeld ( varargin )
   //     ib = ib / basis
   //   end
   // endfunction
-  // function next = haltonsequence ( m , n )
+  // function next = haltonseq ( m , n )
   //   next = zeros ( m , n )
   //   primematrix = [2,3,5,7,11,13,17,19,23,29]
   //   for k = 1 : m
@@ -119,10 +143,10 @@ function integr = intprb_crudeld ( varargin )
   // endfunction
   // dim_num = 3;
   // callf = 100;
-  // integr = intprb_crudeld ( sumfunction , dim_num , haltonsequence , callf )
+  // integr=intprb_crudeld(sumfun,dim_num,haltonseq,callf)
   //
   // // Customize ldseq, which has additionnal parameters
-  // function next = haltonsequence2 ( m , n , skip , leap , prmat )
+  // function next = haltonseq2 ( m , n , skip , leap , prmat )
   //   next = zeros ( m , n )
   //   k = skip + 1
   //   index = 0
@@ -139,17 +163,17 @@ function integr = intprb_crudeld ( varargin )
   // skip = 10;
   // // Kocis and Whiten recommend leap = 409.
   // leap = 409;
-  // ldseq = list(haltonsequence2,skip,leap,primematrix);
+  // ldseq = list(haltonseq2,skip,leap,primematrix);
   // callf = 100;
-  // integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf )
+  // integr=intprb_crudeld(sumfun,dim_num,ldseq,callf)
   //
   // // Customize the function :
   // // use a function which has additionnal parameters.
-  // function r = sumfunction2 (m,n,x,e,v)
+  // function r = sumfun2 (m,n,x,e,v)
   // r = sqrt(1/v) * (sum(x,"c") - e)
   // endfunction
   // n = 3;
-  // func = list(sumfunction2,n/2,n/12);
+  // func = list(sumfun2,n/2,n/12);
   // integr = intprb_crudeld ( func , n )
   //
   // Authors
@@ -205,7 +229,7 @@ function integr = intprb_crudeld ( varargin )
   typlds = typeof(__crudeld_ldseq__)
   if ( typlds == "string" ) then
     strict = %t;
-    [ evalf , u ] = intprb_ldgen ( callf , n , __crudeld_ldseq__ , strict );
+    [ evalf , u ] = lowdisc_ldgen ( callf , n , __crudeld_ldseq__ , strict );
   elseif ( typlds == "function" ) then
     // Macro
     u = __crudeld_ldseq__ ( callf , n );

@@ -41,7 +41,6 @@ funmat = [
   "intprb_muvstepupdate"
   "intprb_muvstepstop"
   "intprb_muvblockupdate"
-  "intprb_ldgen"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

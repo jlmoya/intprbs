@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_montecarlo.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_montecarlo" xml:lang="en"
@@ -83,10 +83,28 @@ If an optional input argument is equal to the empty matrix, it
 is set to its default value.
    </para>
    <para>
-The function should have header y = func( m , n , x ) where m is a floating point
+The function should have header
+   </para>
+   <para>
+<screen>
+y = func( m , n , x )
+</screen>
+   </para>
+   <para>
+where m is a floating point
 integer representing the number of experiments to perform and
 x is a m x n matrix of doubles.
-The uniform random number generator must have header y = randgen ( m , n ) where
+   </para>
+   <para>
+The uniform random number generator must have header
+   </para>
+   <para>
+<screen>
+y = randgen ( m , n )
+</screen>
+   </para>
+   <para>
+where
 m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
 and y is a m x n matrix of doubles in the interval [0,1].
    </para>
@@ -96,7 +114,15 @@ In order to get good performance, the number of calls to the function is general
 not lower than minevalf.
    </para>
    <para>
-The error is estimated as accur = 2 * stdy / sqrt(evalf), where stdy is the standard
+The error is estimated as
+   </para>
+   <para>
+<screen>
+accur = 2 * stdy / sqrt(evalf)
+</screen>
+   </para>
+   <para>
+where stdy is the standard
 deviation associated with the outputs of the function. This error
 ensures that the probability that the actual integral is in the interval [integr-accur,integr+accur]
 is greater than 95%. This is because the Monte-Carlo estimate follows a Normal (Laplace-Gauss) law,
@@ -108,7 +134,15 @@ If the randgen input argument is the empty matrix, the grand function is used to
 the uniform random numbers.
    </para>
    <para>
-The algorithm stops if the condition accur &lt; tolrel * integr + tolabs is met.
+The algorithm stops if the condition
+   </para>
+   <para>
+<screen>
+accur &lt; tolrel * integr + tolabs
+</screen>
+   </para>
+   <para>
+is met.
 The default value of tolrel and tolabs is 10^-2. This corresponds to the order of magnitude
 of the expected accuracy for a function with mean zero and variance one, if the number of simulations
 is equal to 10^4 and varf = 2 (in this case, we have 2 * 1 / sqrt(10^2) = 2.10^-2).
@@ -121,7 +155,7 @@ is equal to 10^4 and varf = 2 (in this case, we have 2 * 1 / sqrt(10^2) = 2.10^-
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
 // A basic example
-function r = sumfunction (m,n,x)
+function r = sumfun (m,n,x)
 // sum of n variables
 // Expectation = 0, Variance = 1
 v = n/12
@@ -131,7 +165,7 @@ endfunction
 // Test with default settings
 grand("setsd",123456);
 dim_num = 10;
-[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num )
+[integr,accur,varf,evalf,iter]=intprb_montecarlo(sumfun,dim_num)
 
 // Test with customized maximum number of evaluations
 grand("setsd",123456);
@@ -139,7 +173,7 @@ dim_num = 10;
 maxevalf = 1.e4;
 minevalf = 1.e3;
 evalf = [maxevalf minevalf];
-[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , evalf )
+[integr,accur,varf,evalf,iter]=intprb_montecarlo(sumfun,dim_num,evalf)
 
 // Test verbose
 grand("setsd",123456);
@@ -148,7 +182,7 @@ bounds = [];
 evalf = [];
 tol = [];
 randgen = [];
-integr = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , randgen , %t )
+integr = intprb_montecarlo ( sumfun,dim_num,evalf,bounds,tol,randgen,%t)
 
 // Test tolrel, tolabs
 grand("setsd",123456);
@@ -156,13 +190,15 @@ dim_num = 10;
 bounds = [];
 evalf = [1.e5 1.e3];
 tol = [1.e-3 1.e-2];
-[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( sumfunction , dim_num , evalf , ..
-bounds , tol )
+[integr,accur,varf,evalf,iter]=intprb_montecarlo(sumfun,dim_num,evalf,..
+bounds,tol )
 
 // Customize the bounds
 // integral_10^30 sqrt(x)  = 88.46266043324404
-// E(f) = integral_10^30 sqrt(x)  * 1/20 = 4.423133021662201
-// V(f) = integral_10^30 (sqrt(x) - 4.423133021662201 )^2 * 1/20 = 0.4358942726814049
+// E(f) = integral_10^30 sqrt(x)  * 1/20
+//      = 4.423133021662201
+// V(f) = integral_10^30 (sqrt(x) - E(f) )^2 * 1/20
+= 0.4358942726814049
 function r = sqrtfunction (m,n,x)
 r = sqrt(x)
 endfunction
@@ -170,15 +206,15 @@ grand("setsd",123456);
 dim_num = 1;
 evalf = [];
 bounds = [10 30];
-[ integr , accur ] = intprb_montecarlo ( sqrtfunction , dim_num , evalf , bounds )
+[integr,accur]=intprb_montecarlo(sqrtfunction,dim_num,evalf,bounds)
 
 // Customize the random number generator
-function r = shrand ( m , n )
+function r = shrand ( m,n )
 global shrageseed
 r = zeros(m,n)
 for k = 1 : m
 for i = 1 : n
-[ value , shrageseed ] = intprb_shragerandom ( shrageseed );
+[value,shrageseed]=intprb_shragerandom(shrageseed );
 r(k,i) = value
 end
 end
@@ -189,14 +225,16 @@ dim_num = 3;
 evalf = [1000 1000];
 bounds = [];
 tol = [];
-[ integr , accur ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , shrand )
+[integr,accur]=intprb_montecarlo(sumfun,dim_num,evalf,..
+bounds,tol,shrand)
 
 // Customize the random number generator :
-// configure a random number generator which has optionnal arguments.
-function u = mygen ( m , n , seed , gentype )
-grand ( "setgen" , gentype )
-grand ( "setsd" , seed )
-u = grand ( m , n , "def" )
+// configure a random number generator which
+// has optionnal arguments.
+function u = mygen ( m,n,seed,gentype )
+grand ( "setgen",gentype )
+grand ( "setsd",seed )
+u = grand ( m,n,"def" )
 endfunction
 backgen = grand("getgen");
 dim_num = 3;
@@ -204,18 +242,19 @@ evalf = [1000 1000];
 bounds = [];
 tol = [];
 randgen = list(mygen,123456,"urand");
-[ integr , accur ] = intprb_montecarlo ( sumfunction , dim_num , evalf , bounds , tol , randgen )
+[integr,accur]=intprb_montecarlo(sumfun,dim_num,..
+evalf,bounds,tol,randgen)
 // Configure back the default generator.
 grand("setgen",backgen);
 
 // Customize the function :
 // use a function which has additionnal parameters.
-function r = sumfunction2 (m,n,x,e,v)
+function r = sumfun2 (m,n,x,e,v)
 r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
 dim_num = 3;
-func = list(sumfunction2,dim_num/2,dim_num/12);
-[ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( func , dim_num )
+func = list(sumfun2,dim_num/2,dim_num/12);
+[integr,accur,varf,evalf,iter]=intprb_montecarlo(func,dim_num )
 
    ]]></programlisting>
 </refsection>

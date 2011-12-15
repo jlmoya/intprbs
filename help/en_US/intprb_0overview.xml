@@ -112,7 +112,7 @@ intprb_getproblems(1:prbmax);
     The previous script produces the following output.
     </para>
 
-    <programlisting><![CDATA[ 
+    <screen><![CDATA[ 
 No.    file            n    Name
 ---    ----            -    ----
 #  1.  SUM             (10) Sum of X  
@@ -138,22 +138,77 @@ No.    file            n    Name
 # 21.  GAUSSIAN        (6)  Genz - Gaussian
 # 22.  C0              (6)  Genz - C0 
 # 23.  DISCONT         (6)  Genz - Discontinuous
- ]]></programlisting>
+ ]]></screen>
 
 
   </refsection>
 
   <refsection>
-    <title>TODO</title>
+    <title>Overview of functions</title>
 
     <para>
-    <itemizedlist>
-        <listitem> <para> gather more problems</para> </listitem>
-        <listitem> <para>add functions from "The dimension distribution and quadrature test functions" - Owen</para> </listitem>
-        <listitem> <para>add functions from "A nested partitioning procedure for numerical integration" - Friedman - Wright - 1981</para> </listitem>
-        <listitem> <para>add some functions from "Methods of Numerical integration" - Davis - Rabinowitz</para> </listitem>
-    </itemizedlist>
+    In the following example, we use the function #12 and compute the 
+	crude Monte-Carlo approximation of the integral with 1000 function calls. 
+	This function is in dimension <literal>n=10</literal>. 
+	We first get set the problem number to 12 and get the short and long names 
+	associated with this function. 
+	Then we get the setup parameters and compute the exact 
+	expectation (i.e. zero in this case) and variance (i.e. one in this 
+	case) for this problem. 
+	Finally, we use 1000 function calls within a Monte-Carlo method 
+	to approximate the integral. 
     </para>
+
+    <programlisting><![CDATA[ 
+nprob = 12;
+shortname = intprb_getname(nprob)
+longname = intprb_getname(nprob,%t)
+[ n , p ] = intprb_getsetup(nprob)
+e = intprb_getexpect(n,p,nprob)
+var = intprb_getvariance(n,p,nprob)
+callf = 1000;
+[ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
+ ]]></programlisting>
+
+    <para>
+    The previous script produces the following output.
+    </para>
+
+    <screen><![CDATA[ 
+-->nprob = 12;
+-->shortname = intprb_getname(nprob)
+ shortname  =
+ roosarnold2   
+-->longname = intprb_getname(nprob,%t)
+ longname  =
+ Roos and Arnold 2   
+-->[ n , p ] = intprb_getsetup(nprob)
+ p  =
+     []
+ n  =
+    10.  
+-->e = intprb_getexpect(n,p,nprob)
+ e  =
+    0.   
+-->var = intprb_getvariance(n,p,nprob)
+ var  =
+    1.  
+-->callf = 1000;
+-->[ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
+ varf  =
+    0.7666866  
+ accur  =
+    0.0277030  
+ integr  =
+  - 0.0074111  
+  ]]></screen>
+
+    <para>
+    The value of accur ensures that the probability that the actual integral is in the 
+	interval <literal>[integr-accur,integr+accur]</literal> is greater than 68%. 
+	The probability is 95% that the exact integral is in the range <literal>[integr-2*accur,integr+2*accur]</literal>.
+    </para>
+
   </refsection>
 
   <refsection>

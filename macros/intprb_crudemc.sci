@@ -1,3 +1,4 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
@@ -25,7 +26,13 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // Description
   // The algorithm uses a crude Monte-Carlo method to estimate the integral.
   //
-  // The function should have header y = func( m , n , x ) where 
+  // The function should have header
+  //
+  // <screen>
+  // y = func( m , n , x ) 
+  // </screen>
+  //
+  // where 
   // n is a floating point representing the spatial dimension, 
   // m is a floating point integer representing the number of experiments to perform and
   // x is a m x n matrix of doubles.
@@ -33,19 +40,34 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // It might happen that the function requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function func can also be a list, with header y = f ( m , n , x , a1 , a2 , ... ).
+  // The function func can also be a list, with header 
+  //
+  // <screen>
+  // y = f ( m , n , x , a1 , a2 , ... ).
+  // </screen>
+  //
   // In this case the func variable should hold the list (f,a1,a2,...) and the 
   // input arguments a1, a2, will be automatically be appended at the 
   // end of the calling sequence of rg.
   //
-  // The uniform random number generator must have header u = randgen ( m , n ) where 
-  // m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
+  // The uniform random number generator must have header 
+  //
+  // <screen>
+  // u = randgen ( m , n ) 
+  // </screen>
+  //
+  // where m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
   // and u is a m x n matrix of doubles in the interval [0,1].
   //
   // It might happen that the random number generator requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function randgen can also be a list, with header u = rg ( m , n , a1 , a2 , ... ).
+  // The function randgen can also be a list, with header 
+  //
+  // <screen>
+  // u = rg ( m , n , a1 , a2 , ... )
+  // </screen>
+  //
   // In this case the randgen variable should hold the list (rg,a1,a2,...) and the 
   // input arguments a1, a2, will be automatically be appended at the 
   // end of the calling sequence of rg.
@@ -53,20 +75,26 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // If an optional input argument is equal to the empty matrix, it 
   // is set to its default value.
   //
-  // The error is estimated as accur = volume * varf / sqrt(callf), where varf is the standard
+  // The error is estimated as 
+  //
+  // <screen>
+  // accur = volume * varf / sqrt(callf), 
+  // </screen>
+  //
+  // where varf is the standard
   // deviation associated with the outputs of the function. 
   // The Monte-Carlo estimate follows a Normal (Laplace-Gauss) law,
   // with standard deviation accur. 
   // The value of accur ensures that the probability that the actual integral is 
   // in the interval [integr-accur,integr+accur] is greater than 68%. 
-  // The probability is 95% that the exact integral is in the range [I-2*accur,I+2*accur]. 
+  // The probability is 95% that the exact integral is in the range [integr-2*accur,integr+2*accur]. 
   //
   // If the randgen input argument is the empty matrix, the grand function is used to produce 
   // the uniform random numbers.
   //
   // Examples
   // // A basic example
-  // function r = sumfunction (m,n,x)
+  // function r = sumfun (m,n,x)
   //   // sum of n variables
   //   // Expectation = 0, Variance = 1
   //   v = n/12
@@ -76,13 +104,14 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // grand("setsd",123456);
   // n = 10;
   // // Exact integral is 0.
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n )
+  // [ integr , accur , varf ] = intprb_crudemc ( sumfun , n )
   //
   // // Customize the bounds
   // // integral_10^30 sqrt(x)  = 88.46266043324404
-  // // E(f) = integral_10^30 sqrt(x)  * 1/20 = 4.423133021662201
-  // // V(f) = integral_10^30 (sqrt(x) - 4.423133021662201 )^2 * 1/20 = 0.4358942726814049
-  // function r = sqrtfunction (m,n,x)
+  // // E(f)=integral_10^30 sqrt(x)*1/20=4.423133021662201
+  // // V(f)=integral_10^30 (sqrt(x)-E(f))^2*1/20 
+  //        =0.4358942726814049
+  // function r = sqrtfun (m,n,x)
   //   r = sqrt(x)
   // endfunction
   // grand("setsd",123456);
@@ -92,7 +121,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // uppb = 30;
   // bounds = [lowb uppb];
   // // Exact integral is 88.46266043324404.
-  // [ integr , accur , varf ] = intprb_crudemc ( sqrtfunction , n , callf , bounds )
+  // [integr,accur,varf]=intprb_crudemc(sqrtfun,n,callf,bounds)
   //
   // // Customize the random number generator
   // function r = shrand ( m , n )
@@ -100,7 +129,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //   r = zeros(m,n)
   //   for k = 1 : m
   //     for i = 1 : n
-  //       [ value , shrageseed ] = intprb_shragerandom ( shrageseed );
+  //       [value,shrageseed]=intprb_shragerandom(shrageseed);
   //       r(k,i) = value
   //     end
   //   end
@@ -110,7 +139,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // n = 3;
   // callf = 100;
   // bounds = [];
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , shrand )
+  // [integr,accur,varf]=intprb_crudemc(sumfun,n,callf,bounds,shrand)
   //
   // // Customize the random number generator :
   // // configure a random number generator which has optionnal arguments.
@@ -123,15 +152,15 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // callf = 1000;
   // bounds = [];
   // randgen = list(mygen,123456,"urand");
-  // [ integr , accur , varf ] = intprb_crudemc ( sumfunction , n , callf , bounds , randgen )
+  // [integr,accur,varf]=intprb_crudemc(sumfun,n,callf,bounds,randgen)
   //
   // // Customize the function :
   // // use a function which has additionnal parameters.
-  // function r = sumfunction2 (m,n,x,e,v)
+  // function r = sumfun2 (m,n,x,e,v)
   //     r = sqrt(1/v) * (sum(x,"c") - e)
   // endfunction
   // n = 3;
-  // func = list(sumfunction2,n/2,n/12);
+  // func = list(sumfun2,n/2,n/12);
   // [ integr , accur , varf ] = intprb_crudemc ( func , n )
   //
   // Authors

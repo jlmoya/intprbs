@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getcrudemc.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getcrudemc" xml:lang="en"
@@ -70,7 +70,7 @@ callf = 1.e4;
 // Get the exact result
 e = intprb_getexpect(n,p,nprob)
 // Use a Monte Carlo
-[ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
+[integr,accur,varf]=intprb_getcrudemc(nprob,n,p,callf)
 
    ]]></programlisting>
 </refsection>

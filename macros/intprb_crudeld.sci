@@ -14,11 +14,11 @@ function integr = intprb_crudeld ( varargin )
   //
   // Parameters
   //   func : the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.
-  //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
-  //   ldseq : a 1 x 1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list.
-  //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e3)
-  //   bounds : a n x 2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
-  //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
+  //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
+  //   ldseq : a 1-by-1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list.
+  //   callf : a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e3)
+  //   bounds : a n-by-2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
+  //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
   //
   // Description
   // The algorithm uses a crude Low Discrepancy sequence to estimate the integral.
@@ -63,7 +63,7 @@ function integr = intprb_crudeld ( varargin )
   // u = ldseq ( m , n ) 
   // </screen>
   //
-  // where m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
+  // where m is a 1-by-1 matrix of floating point integers, the number of experiments to be performed
   // and u is a m x n matrix of doubles in the interval [0,1].
   //
   // It might happen that the low discrepancy generator requires additionnal 

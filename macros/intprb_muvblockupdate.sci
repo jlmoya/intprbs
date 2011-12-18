@@ -9,14 +9,14 @@ function [ mu , v ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb )
   //   [ mu , v ] = intprb_muvblockupdate ( na , nb , mua , mub , va , vb )
   //
   // Parameters
-  //   na : a 1 x 1 matrix of floating point integers, the number of values in xa
-  //   nb : a 1 x 1 matrix of floating point integers, the number of values in xb
-  //   mua : a 1 x 1 matrix of doubles, the mean of the matrix xa
-  //   mub : a 1 x 1 matrix of doubles, the mean of the matrix xb
-  //   va : a 1 x 1 matrix of doubles, the variance of the matrix xa, as the sum of squares divided by with na-1 
-  //   vb : a 1 x 1 matrix of doubles, the variance of the matrix xb, as the sum of squares divided by with nb-1 
-  //   mu : a 1 x 1 matrix of doubles, the mean of x, the union of xa and xb
-  //   v : a 1 x 1 matrix of doubles, the sample variance, as a sum of squares divided by with n-1 
+  //   na : a 1-by-1 matrix of floating point integers, the number of values in xa
+  //   nb : a 1-by-1 matrix of floating point integers, the number of values in xb
+  //   mua : a 1-by-1 matrix of doubles, the mean of the matrix xa
+  //   mub : a 1-by-1 matrix of doubles, the mean of the matrix xb
+  //   va : a 1-by-1 matrix of doubles, the variance of the matrix xa, as the sum of squares divided by with na-1 
+  //   vb : a 1-by-1 matrix of doubles, the variance of the matrix xb, as the sum of squares divided by with nb-1 
+  //   mu : a 1-by-1 matrix of doubles, the mean of x, the union of xa and xb
+  //   v : a 1-by-1 matrix of doubles, the sample variance, as a sum of squares divided by with n-1 
   //
   // Description
   // The algorithm uses an updating scheme of the mean and the variance

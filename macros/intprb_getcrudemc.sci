@@ -12,13 +12,13 @@ function [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
   //   [ integr , accur , varf ] = intprb_getcrudemc ( nprob , n , p , callf )
   //
   //  Parameters
-  //   nprob: the problem number
-  //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
-  //   p: a floating point matrix, the parameters of the problem
-  //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
-  //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
-  //   accur : a 1 x 1 matrix of doubles, the estimated error on the integral.
-  //   varf : a 1 x 1 matrix of doubles, the approximate value of the variance of f.
+  //   nprob: a 1-by-1 matrix of doubles, integer value,the problem number
+  //   n: a 1-by-1 matrix of doubles, integer value, the spatial dimension.
+  //   p: a matrix of doubles, the parameters of the problem
+  //   callf : a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
+  //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
+  //   accur : a 1-by-1 matrix of doubles, the estimated error on the integral.
+  //   varf : a 1-by-1 matrix of doubles, the approximate value of the variance of f.
   // 
   // Description
   //   Uses a crude Monte-Carlo to approximate the integral corresponding 

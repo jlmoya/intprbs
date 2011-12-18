@@ -15,13 +15,13 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //
   // Parameters
   //   func : the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.
-  //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
-  //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
+  //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
+  //   callf : a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
   //   bounds : a n x 2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
   //   randgen : a function, the random number generator. (default = grand)
-  //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
-  //   accur : a 1 x 1 matrix of doubles, the estimated error on the integral.
-  //   varf : a 1 x 1 matrix of doubles, the approximate value of the variance of f.
+  //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
+  //   accur : a 1-by-1 matrix of doubles, the estimated error on the integral.
+  //   varf : a 1-by-1 matrix of doubles, the approximate value of the variance of f.
   //
   // Description
   // The algorithm uses a crude Monte-Carlo method to estimate the integral.
@@ -56,7 +56,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // u = randgen ( m , n ) 
   // </screen>
   //
-  // where m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
+  // where m is a 1-by-1 matrix of floating point integers, the number of experiments to be performed
   // and u is a m x n matrix of doubles in the interval [0,1].
   //
   // It might happen that the random number generator requires additionnal 

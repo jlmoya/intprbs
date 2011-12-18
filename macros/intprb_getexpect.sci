@@ -16,7 +16,7 @@ function e = intprb_getexpect (n,p,nprob)
   //   n: the number of variables, i.e. the size of x
   //   p: a matrix of doubles, the parameters of the problem
   //   nprob: the problem number
-  //   e: a 1 x 1 matrix of doubles, the expectation of the problem
+  //   e: a 1-by-1 matrix of doubles, the expectation of the problem
   //
   // Description
   // It is an interface function which calls the function getfunc (which selects  

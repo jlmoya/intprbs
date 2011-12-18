@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_shragerandom.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_shragerandom" xml:lang="en"
@@ -33,9 +33,9 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>seed :</term>
-      <listitem><para> a 1x1 matrix of floating point integers, a seed for the random number generator. The seed must be a positive, nonzero floating point integer less than 2147483647.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, a seed for the random number generator. The seed must be a positive, nonzero floating point integer less than 2147483647.</para></listitem></varlistentry>
    <varlistentry><term>value :</term>
-      <listitem><para> 1x1 matrix of doubles, a pseudorandom value.</para></listitem></varlistentry>
+      <listitem><para> 1-by-1 matrix of doubles, a pseudorandom value uniform in [0,1].</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -43,8 +43,31 @@
    <title>Description</title>
    <para>
 This is a portable random number generator by Schrage.
-The generator is based on the multiplicative congruential generator X = A * X (mod M) with
-A = 16807 and M = 2^31 - 1 = 2147483647.
+The generator is based on the multiplicative congruential
+generator
+   </para>
+   <para>
+<screen>
+X = A * X (mod M)
+</screen>
+   </para>
+   <para>
+with
+   </para>
+   <para>
+<screen>
+A = 16807
+</screen>
+   </para>
+   <para>
+and
+   </para>
+   <para>
+<screen>
+M = 2^31 - 1 = 2147483647.
+</screen>
+   </para>
+   <para>
 Schrage states that the generator is full cycle, with period M.
 The implementation may be slower than Park and Miller's "Good ones are hard to find".
 Genz uses the seed = 123456.
@@ -60,6 +83,13 @@ of the parameters of the function.
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
+// A sequence of random numbers uniform in [0,1]
+seed = 123456;
+[ value, seed ] = intprb_shragerandom ( seed )
+[ value, seed ] = intprb_shragerandom ( seed )
+[ value, seed ] = intprb_shragerandom ( seed )
+
+// Another sequence
 seed = 1
 for i = 1 : 1000
 [ value, seed ] = intprb_shragerandom ( seed );
@@ -73,9 +103,10 @@ mprintf("seed = %d",seed)
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>1979 - Linus Schrage</member>
-   <member>2007 - John Burkardt (MATLAB version)</member>
-   <member>2010 - Michael Baudin (Scilab version)</member>
+   <member>Copyright (C) 2011 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin (Scilab version)</member>
+   <member>Copyright (C) 2007 - John Burkardt (MATLAB version)</member>
+   <member>Copyright (C) 1979 - Linus Schrage</member>
    </simplelist>
 </refsection>
 

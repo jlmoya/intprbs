@@ -13,13 +13,13 @@ function integr = intprb_getcrudeld ( varargin )
   //
   //  Parameters
   //   nprob: the problem number
-  //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
+  //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
   //   p: a floating point matrix, the parameters of the problem
-  //   callf : a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
-  //   ldseq : a 1 x 1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods().
-  //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
-  //   accur : a 1 x 1 matrix of doubles, the estimated error on the integral.
-  //   varf : a 1 x 1 matrix of doubles, the approximate value of the variance of f.
+  //   callf : a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
+  //   ldseq : a 1-by-1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods().
+  //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
+  //   accur : a 1-by-1 matrix of doubles, the estimated error on the integral.
+  //   varf : a 1-by-1 matrix of doubles, the approximate value of the variance of f.
   // 
   // Description
   //   Uses a crude Quasi Monte-Carlo to approximate the integral corresponding 

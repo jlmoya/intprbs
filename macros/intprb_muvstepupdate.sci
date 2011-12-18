@@ -9,10 +9,10 @@ function [ n , mu , v ] = intprb_muvstepupdate ( n , mu , v , x )
   //   [ n , mu , v ] = intprb_muvstepupdate ( n , mu , v , x )
   //
   // Parameters
-  //   n : a 1 x 1 matrix of floating point integers, the number of values
-  //   mu : a 1 x 1 matrix of doubles, the mean
-  //   v : a 1 x 1 matrix of doubles, the sample variance, as the sum of squares divided by with n-1 
-  //   x : a 1 x 1 matrix of doubles, the new value to be taken into account
+  //   n : a 1-by-1 matrix of floating point integers, the number of values
+  //   mu : a 1-by-1 matrix of doubles, the mean
+  //   v : a 1-by-1 matrix of doubles, the sample variance, as the sum of squares divided by with n-1 
+  //   x : a 1-by-1 matrix of doubles, the new value to be taken into account
   //
   // Description
   // This routine is used in an algorithm which uses the step-by-step 

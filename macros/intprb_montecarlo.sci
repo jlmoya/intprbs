@@ -17,17 +17,17 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   //
   // Parameters
   //   func : a function or a list, the name of the function to be evaluated. 
-  //   n: a 1 x 1 matrix of floating point integers, the spatial dimension.
+  //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
   //   bounds : a n x 2 matrix of doubles, where bounds(:,1) = lower bound and bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
   //   evalf : a 2 x 1 matrix of floating point integers, evalf(1) = the maximum number of function evaluations and evalf(2) = the minimum number of function evaluations (default maxevalf = 10^4, minevalf = 10^2) 
   //   tol : a 2 x 1 matrix of floating point integers, tol(1) = relative tolerance on the accuracy, tol(2) = absolute tolerance on the accuracy (default tolrel = 10^-2, tolabs = 10^-2)
   //   randgen : a function, the random number generator. (default = grand)
-  //   verbose : a 1 x 1 matrix of boolean, set to %t to enable verbose messages. (default = %f)
-  //   integr : a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.
-  //   accur : a 1 x 1 matrix of doubles, the estimated error on the integral.
-  //   varf : a 1 x 1 matrix of doubles, the approximate value of the variance.
-  //   evalf : a 1 x 1 matrix of floating point integers, the actual number of calls to the function.
-  //   iter : a 1 x 1 matrix of floating point integers, the number of loops in the algorithm
+  //   verbose : a 1-by-1 matrix of boolean, set to %t to enable verbose messages. (default = %f)
+  //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
+  //   accur : a 1-by-1 matrix of doubles, the estimated error on the integral.
+  //   varf : a 1-by-1 matrix of doubles, the approximate value of the variance.
+  //   evalf : a 1-by-1 matrix of floating point integers, the actual number of calls to the function.
+  //   iter : a 1-by-1 matrix of floating point integers, the number of loops in the algorithm
   //
   // Description
   // The algorithm uses a crude Monte-Carlo method to estimate the integral.
@@ -60,7 +60,7 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   // </screen>
   //
   // where 
-  // m is a 1 x 1 matrix of floating point integers, the number of experiments to be performed
+  // m is a 1-by-1 matrix of floating point integers, the number of experiments to be performed
   // and y is a m x n matrix of doubles in the interval [0,1].
   //
   // On output, the number of calls to the function, evalf, is between minevalf and maxevalf.

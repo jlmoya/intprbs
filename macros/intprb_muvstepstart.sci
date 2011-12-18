@@ -9,9 +9,9 @@ function [ n , mu , v ] = intprb_muvstepstart ( )
   //   [ n , mu , v ] = intprb_muvstepstart ( )
   //
   // Parameters
-  //   n : a 1 x 1 matrix of floating point integersthe starting value of the number of values
-  //   mu : a 1 x 1 matrix of doubles, the starting value of the mean
-  //   v : a 1 x 1 matrix of doubles, the starting value of the sample variance, as the sum of squares divided by with n-1 
+  //   n : a 1-by-1 matrix of floating point integersthe starting value of the number of values
+  //   mu : a 1-by-1 matrix of doubles, the starting value of the mean
+  //   v : a 1-by-1 matrix of doubles, the starting value of the sample variance, as the sum of squares divided by with n-1 
   //
   // Description
   // This routine is used in an algorithm which uses the step-by-step 

@@ -13,7 +13,7 @@ function intprb_contour ( nprob )
   //   intprb_contour ( nprob )
   //
   // Parameters
-  //   nprob: a 1 x 1 matrix of matrix of floating point integers, the problem number
+  //   nprob: a 1-by-1 matrix of matrix of floating point integers, the problem number
   //
   // Description
   // Uses the contour function to plot the 2D contour of the test function.

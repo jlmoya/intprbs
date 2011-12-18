@@ -17,7 +17,7 @@ function v = intprb_getvariance ( n , p , nprob )
   //   n: a floating point integer, the dimension of the space
   //   p: a floating point matrix, the parameters of the problem
   //   nprob: the problem number
-  //   v: a 1 x 1 matrix of doubles, the variance
+  //   v: a 1-by-1 matrix of doubles, the variance
   //
   // Description
   // It is an interface function which calls the function getfunc (which selects  

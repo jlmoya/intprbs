@@ -16,7 +16,7 @@ function name = intprb_getname ( varargin )
   //
   // Parameters
   //   prbmat: a column matrix of matrix of floating point integers, the problem number
-  //   longflag : a 1 x 1 matrix of booleans, if true returns the "long name" - human readable - of the test case. If false, returns the short name. (default = %f)
+  //   longflag : a 1-by-1 matrix of booleans, if true returns the "long name" - human readable - of the test case. If false, returns the short name. (default = %f)
   //   name: a column matrix of strings, the names of the problems
   //
   // Description

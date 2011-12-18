@@ -10,36 +10,68 @@ function [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x )
   //   [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x )
   //
   //  Parameters
-  //    m1: the minimum entry.
-  //    m2: the maximum entry.
-  //    n: the number of components.
-  //    rnk: counts the elements. On first call, set rnk to 0.  On subsequent calls, the input value of rnk should be the output value of rnk from the previous call. On output, the order of the next tuple. When there are no more elements, rnk will be returned as 0.
-  //    x: on input, the previous tuple. On output, the next tuple.
+  //    m1: a 1-by-1 matrix of doubles, integer value, the minimum entry.
+  //    m2: a 1-by-1 matrix of doubles, integer value, the maximum entry.
+  //    n: a 1-by-1 matrix of doubles, integer value, positive, the number of components.
+  //    rnk: a 1-by-1 matrix of doubles, integer value, positive, the index of the tuple. On input, the index of the previous tuple. On output, the index of the next tuple. 
+  //    x: a 1-by-n matrix of doubles, the tuple. On input, the previous tuple. On output, the next tuple.
   //
   // Description
+  //    This function produces the vector x, with n components, 
+  //    which have integer components in the range [m1,m1+1,...,m2].
   //    The elements are n vectors.  Each entry is constrained to lie
   //    between m1 and m2.  The elements are produced one at a time.
   //    The first element is
+  //
+  //      <screen>
   //      (m1,m1,...,m1),
+  //      </screen>
+  //
   //    the second element is
+  //
+  //      <screen>
   //      (m1,m1,...,m1+1),
+  //      </screen>
+  //
   //    and the last element is
-  //      (m2,m2,...,m2)
+  //
+  //      <screen>
+  //      (m2,m2,...,m2).
+  //      </screen>
+  //
   //    Intermediate elements are produced in lexicographic order.
   //
+  //    On first call, set the input argument <literal>rnk</literal> to 0.  
+  //    On subsequent calls, the input value of <literal>rnk</literal> should 
+  //    be the output value of <literal>rnk</literal> from the previous call. 
+  //    When there are no more elements, <literal>rnk</literal> will be returned as 0.
+  //
+  //    This function is used in the <literal>intprb_corpeak</literal> function.
+  //
   //  Examples
+  //    // Displays all tuples of length 5 with elements between 1 and 4.
+  // x = [];
+  // rnk = 0;
+  // // Tuple #1:
+  // [ rnk, x ] = intprb_tuplenext ( 1, 4, 5, rnk, x );
+  // // Tuple #2:
+  // [ rnk, x ] = intprb_tuplenext ( 1, 4, 5, rnk, x );
+  // // Tuple #3:
+  // [ rnk, x ] = intprb_tuplenext ( 1, 4, 5, rnk, x );
+  // // etc...
+  //
   //    // Displays all tuples of length 2 with elements between 1 and 3.
   //    n = 2;
   //    m1 = 1;
   //    m2 = 3;
   //    rnk = 0;
-  //    ic = [];
+  //    x = [];
   //    computed = [];
   //    for i = 1 : 12
-  //      [ rnk, ic ] = intprb_tuplenext ( m1, m2, n, rnk, ic );
-  //      disp([rnk ic'])
+  //      [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x );
+  //      disp([rnk x'])
   //    end
-  //    // Notice that the vector [0 0] announces that the end has been reached.
+  //    // Notice that the vector [0 0 0] announces that the end has been reached.
   //    // From there, the algorithm circles.
   //
   // Authors

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_muvstepupdate.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_muvstepupdate" xml:lang="en"
@@ -33,13 +33,13 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>n :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the number of values</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of floating point integers, the number of values</para></listitem></varlistentry>
    <varlistentry><term>mu :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the mean</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the mean</para></listitem></varlistentry>
    <varlistentry><term>v :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the sample variance, as the sum of squares divided by with n-1</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the sample variance, as the sum of squares divided by with n-1</para></listitem></varlistentry>
    <varlistentry><term>x :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the new value to be taken into account</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the new value to be taken into account</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 

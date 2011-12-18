@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getexpect.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getexpect" xml:lang="en"
@@ -33,13 +33,13 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>n:</term>
-      <listitem><para> the number of variables, i.e. the size of x</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the number of variables, i.e. the size of x</para></listitem></varlistentry>
    <varlistentry><term>p:</term>
       <listitem><para> a matrix of doubles, the parameters of the problem</para></listitem></varlistentry>
    <varlistentry><term>nprob:</term>
-      <listitem><para> the problem number</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the problem number</para></listitem></varlistentry>
    <varlistentry><term>e:</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the expectation of the problem</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the expectation of the problem</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -72,7 +72,8 @@ e=intprb_getexpect(n,p,nprob)
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2010 - DIGITEO</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 2011 - Michael Baudin</member>
    </simplelist>
 </refsection>
 

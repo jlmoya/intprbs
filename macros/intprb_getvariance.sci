@@ -2,11 +2,6 @@
 //
 // This file must be used under the terms of the GNU LGPL license.
 
-
-
-
-
-
 function v = intprb_getvariance ( n , p , nprob )
   // Compute the variance.
   //
@@ -14,9 +9,9 @@ function v = intprb_getvariance ( n , p , nprob )
   //   v = intprb_getvariance ( n , p , nprob )
   //
   // Parameters
-  //   n: a floating point integer, the dimension of the space
-  //   p: a floating point matrix, the parameters of the problem
-  //   nprob: the problem number
+  //   n: a 1-by-1 matrix of doubles, integer value, the dimension of the space
+  //   p: a matrix of doubles, the parameters of the problem
+  //   nprob: a 1-by-1 matrix of doubles, integer value, the problem number
   //   v: a 1-by-1 matrix of doubles, the variance
   //
   // Description

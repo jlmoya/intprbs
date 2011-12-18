@@ -1,10 +1,7 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
-
-
-
-
 
 function [n,p] = intprb_getsetup (nprob)
   // Returns the parameters of the problem.
@@ -13,9 +10,9 @@ function [n,p] = intprb_getsetup (nprob)
   //   [n,p] = intprb_getsetup(nprob)
   //
   // Parameters
-  //   nprob: the problem number
-  //   n: a floating point integer, the dimension of the space
-  //   p: a floating point matrix, the parameters of the problem
+  //   nprob: a 1-by-1 matrix of doubles, integer value, the problem number
+  //   n: a 1-by-1 matrix of doubles, integer value, the dimension of the space
+  //   p: a matrix of doubles, the parameters of the problem
   //
   // Description
   // This function returns the dimension n and the parameters p of the problem.
@@ -32,7 +29,9 @@ function [n,p] = intprb_getsetup (nprob)
   //   [n,p] = intprb_getsetup(nprob)
   //
   // Authors
-  //   Michael Baudin - 2010 - DIGITEO
+  // Copyright (C) 2010 - DIGITEO - Michael Baudin
+  // Copyright (C) 2011 - Michael Baudin
+
 
   [lhs, rhs] = argn();
   apifun_checkrhs ( "intprb_getsetup" , rhs , 1 )

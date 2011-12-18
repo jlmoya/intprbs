@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getname.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getname" xml:lang="en"
@@ -35,11 +35,11 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>prbmat:</term>
-      <listitem><para> a column matrix of matrix of floating point integers, the problem number</para></listitem></varlistentry>
+      <listitem><para> a m-by-1 matrix of matrix doubles, integer values, the indices of the problem</para></listitem></varlistentry>
    <varlistentry><term>longflag :</term>
-      <listitem><para> a 1 x 1 matrix of booleans, if true returns the "long name" - human readable - of the test case. If false, returns the short name. (default = %f)</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of booleans, if true returns the "long name" - human readable - of the test case. If false, returns the short name. (default = %f)</para></listitem></varlistentry>
    <varlistentry><term>name:</term>
-      <listitem><para> a column matrix of strings, the names of the problems</para></listitem></varlistentry>
+      <listitem><para> a m-by-1 matrix of strings, the names of the problems</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -81,7 +81,8 @@ nprob = find(intprb_getname()==shortname)
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2010 - DIGITEO</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 2011 - Michael Baudin</member>
    </simplelist>
 </refsection>
 

@@ -33,7 +33,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>nprob:</term>
-      <listitem><para> a 1 x 1 matrix of matrix of floating point integers, the problem number</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of matrix of floating point integers, the problem number</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 

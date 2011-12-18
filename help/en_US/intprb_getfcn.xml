@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getfcn.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getfcn" xml:lang="en"
@@ -33,25 +33,29 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>m:</term>
-      <listitem><para> a floating point integer, the number of experiments</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the number of experiments</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
-      <listitem><para> a floating point integer, the dimension of the space</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the dimension of the space</para></listitem></varlistentry>
    <varlistentry><term>x:</term>
-      <listitem><para> a m x n matrix of doubles, the point where to compute f.</para></listitem></varlistentry>
+      <listitem><para> a m-by-n matrix of doubles, the point where to compute f.</para></listitem></varlistentry>
    <varlistentry><term>p:</term>
       <listitem><para> a matrix of doubles, the parameters of the problem</para></listitem></varlistentry>
    <varlistentry><term>nprob:</term>
-      <listitem><para> the problem number</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the problem number</para></listitem></varlistentry>
    <varlistentry><term>f:</term>
-      <listitem><para> a mx1 matrix of doubles, the function value</para></listitem></varlistentry>
+      <listitem><para> a m-by-1 matrix of doubles, the function value</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
 <refsection>
    <title>Description</title>
    <para>
-It is an interface function which calls the function getfunc (which selects
-appropriate test fuction based on nprob).
+This function computes the function value at the point <literal>x</literal>.
+   </para>
+   <para>
+Internally, it is an interface function which calls the function
+<literal>getfunc</literal>, which selects
+appropriate test fuction based on <literal>nprob</literal>.
    </para>
    <para>
 See the "Integration Problems User's Manual" available in the doc
@@ -99,7 +103,8 @@ end
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2010 - DIGITEO</member>
+   <member>Copyright (C) 2011 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
    </simplelist>
 </refsection>
 

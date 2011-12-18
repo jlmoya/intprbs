@@ -23,14 +23,7 @@ function integr = intprb_crudeld ( varargin )
   // Description
   // The algorithm uses a crude Low Discrepancy sequence to estimate the integral.
   //
-  // The "lowdisc" module must be installed to use this function.
-  // To install this module, run 
-  //
-  // atomsInstall("lowdisc")
-  //
-  // then restart Scilab.
-  //
-  // The function should have header
+  // The function <literal>func</literal> should have header
   //
   // <screen>
   // y = func( m , n , x ) 
@@ -39,7 +32,7 @@ function integr = intprb_crudeld ( varargin )
   // where 
   // n is a floating point representing the spatial dimension, 
   // m is a floating point integer representing the number of experiments to perform and
-  // x is a m x n matrix of doubles.
+  // x is a m-by-n matrix of doubles.
   // 
   // It might happen that the function requires additionnal 
   // arguments to be evaluated.

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getcrudeld.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getcrudeld" xml:lang="en"
@@ -36,19 +36,19 @@
    <varlistentry><term>nprob:</term>
       <listitem><para> the problem number</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>p:</term>
       <listitem><para> a floating point matrix, the parameters of the problem</para></listitem></varlistentry>
    <varlistentry><term>callf :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e4)</para></listitem></varlistentry>
    <varlistentry><term>ldseq :</term>
-      <listitem><para> a 1 x 1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods().</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods().</para></listitem></varlistentry>
    <varlistentry><term>integr :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
    <varlistentry><term>accur :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the estimated error on the integral.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the estimated error on the integral.</para></listitem></varlistentry>
    <varlistentry><term>varf :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the variance of f.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the approximate value of the variance of f.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 

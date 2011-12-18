@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getproblems.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getproblems" xml:lang="en"
@@ -35,13 +35,13 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>nprobmax:</term>
-      <listitem><para> a floating point integer, the maximum problem number. Valid problem numbers are then produced by 1:nprobmax.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the maximum problem number. Valid problem numbers are then produced by 1:nprobmax.</para></listitem></varlistentry>
    <varlistentry><term>prbmat:</term>
-      <listitem><para> a matrix of floating point integers, the problem numbers</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles, integer value, the indices of the problem numbers</para></listitem></varlistentry>
    <varlistentry><term>verbose:</term>
-      <listitem><para> a boolean, if true then prints the problem description (default = true).</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of booleans, if true then prints the problem description (default = true).</para></listitem></varlistentry>
    <varlistentry><term>str:</term>
-      <listitem><para> a string describing the problem</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of strings, a description of the problem</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -49,9 +49,11 @@
    <title>Description</title>
    <para>
 This function lists the respective information associated with the test
-function number in prbmat. There is a direct map from the problem
+function number in <literal>prbmat</literal>.
+There is a direct map from the problem
 name to the function name. For example, the "SUM" problem corresponds to the
-"intprb_sum" function which is in the "intprb_sum.sci" file.
+<literal>intprb_sum</literal> function which is in the
+<literal>intprb_sum.sci</literal> file.
 The numbers in parenthesis (n) means that the files include
 parameters for varying the dimension of the problem.
    </para>
@@ -102,7 +104,8 @@ end
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2010 - DIGITEO</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 2011 - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

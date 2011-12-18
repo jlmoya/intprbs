@@ -14,7 +14,7 @@ function [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x )
   //    m2: a 1-by-1 matrix of doubles, integer value, the maximum entry.
   //    n: a 1-by-1 matrix of doubles, integer value, positive, the number of components.
   //    rnk: a 1-by-1 matrix of doubles, integer value, positive, the index of the tuple. On input, the index of the previous tuple. On output, the index of the next tuple. 
-  //    x: a 1-by-n matrix of doubles, the tuple. On input, the previous tuple. On output, the next tuple.
+  //    x: a n-by-1 matrix of doubles, the tuple. On input, the previous tuple. On output, the next tuple.
   //
   // Description
   //    This function produces the vector x, with n components, 
@@ -49,15 +49,15 @@ function [ rnk, x ] = intprb_tuplenext ( m1, m2, n, rnk, x )
   //    This function is used in the <literal>intprb_corpeak</literal> function.
   //
   //  Examples
-  //    // Displays all tuples of length 5 with elements between 1 and 4.
+  //    // Displays all tuples of length 5 with elements between 0 and 1.
   // x = [];
   // rnk = 0;
   // // Tuple #1:
-  // [ rnk, x ] = intprb_tuplenext ( 1, 4, 5, rnk, x );
+  // [ rnk, x ] = intprb_tuplenext ( 0, 1, 5, rnk, x )
   // // Tuple #2:
-  // [ rnk, x ] = intprb_tuplenext ( 1, 4, 5, rnk, x );
+  // [ rnk, x ] = intprb_tuplenext ( 0, 1, 5, rnk, x )
   // // Tuple #3:
-  // [ rnk, x ] = intprb_tuplenext ( 1, 4, 5, rnk, x );
+  // [ rnk, x ] = intprb_tuplenext ( 0, 1, 5, rnk, x )
   // // etc...
   //
   //    // Displays all tuples of length 2 with elements between 1 and 3.

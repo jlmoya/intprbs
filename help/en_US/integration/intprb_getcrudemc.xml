@@ -33,19 +33,19 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>nprob:</term>
-      <listitem><para> the problem number</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value,the problem number</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>p:</term>
-      <listitem><para> a floating point matrix, the parameters of the problem</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles, the parameters of the problem</para></listitem></varlistentry>
    <varlistentry><term>callf :</term>
-      <listitem><para> a 1 x 1 matrix of floating point integers, the number of calls to the function (default = 1.e4)</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e4)</para></listitem></varlistentry>
    <varlistentry><term>integr :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
    <varlistentry><term>accur :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the estimated error on the integral.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the estimated error on the integral.</para></listitem></varlistentry>
    <varlistentry><term>varf :</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the approximate value of the variance of f.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the approximate value of the variance of f.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 

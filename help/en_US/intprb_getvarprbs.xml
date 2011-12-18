@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getvarprbs.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getvarprbs" xml:lang="en"
@@ -33,7 +33,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>prb_n:</term>
-      <listitem><para> a matrix of floating point integers, the problems with n variable</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the problems which have a variable n</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -41,7 +41,7 @@
    <title>Description</title>
    <para>
 For these problems, the user can set the size of the
-problem to an arbitrary value.
+problem to an arbitrary value n.
    </para>
    <para>
 See the "Integration Problems User's Manual" available in the doc
@@ -63,7 +63,8 @@ prbmat = intprb_getvarprbs()
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2010 - DIGITEO</member>
+   <member>Copyright (C) 2011 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
    </simplelist>
 </refsection>
 

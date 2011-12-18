@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getsetup.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getsetup" xml:lang="en"
@@ -33,11 +33,11 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>nprob:</term>
-      <listitem><para> the problem number</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the problem number</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
-      <listitem><para> a floating point integer, the dimension of the space</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the dimension of the space</para></listitem></varlistentry>
    <varlistentry><term>p:</term>
-      <listitem><para> a floating point matrix, the parameters of the problem</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles, the parameters of the problem</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -69,7 +69,8 @@ nprob = 1
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2010 - DIGITEO</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 2011 - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

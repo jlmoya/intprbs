@@ -1,9 +1,7 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
-
-
-
 
 
 function f = intprb_getfcn (m,n,x,p,nprob)
@@ -13,16 +11,19 @@ function f = intprb_getfcn (m,n,x,p,nprob)
   //   f=intprb_getfcn(m,n,x,nprob)
   //
   // Parameters
-  //   m: a floating point integer, the number of experiments
-  //   n: a floating point integer, the dimension of the space
-  //   x: a m x n matrix of doubles, the point where to compute f.
+  //   m: a 1-by-1 matrix of doubles, integer value, the number of experiments
+  //   n: a 1-by-1 matrix of doubles, integer value, the dimension of the space
+  //   x: a m-by-n matrix of doubles, the point where to compute f.
   //   p: a matrix of doubles, the parameters of the problem
-  //   nprob: the problem number
-  //   f: a mx1 matrix of doubles, the function value
+  //   nprob: a 1-by-1 matrix of doubles, integer value, the problem number
+  //   f: a m-by-1 matrix of doubles, the function value
   //
   // Description
-  // It is an interface function which calls the function getfunc (which selects  
-  // appropriate test fuction based on nprob).      
+  // This function computes the function value at the point <literal>x</literal>.
+  // 
+  // Internally, it is an interface function which calls the function 
+  // <literal>getfunc</literal>, which selects  
+  // appropriate test fuction based on <literal>nprob</literal>.
   //
   // See the "Integration Problems User's Manual" available in the doc 
   // directory of this toolbox for a detailed description of this function.
@@ -58,7 +59,8 @@ function f = intprb_getfcn (m,n,x,p,nprob)
   //   end
   //
   // Authors
-  //   Michael Baudin - 2010 - DIGITEO
+  // Copyright (C) 2011 - Michael Baudin
+  // Copyright (C) 2010 - DIGITEO - Michael Baudin
   //
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010

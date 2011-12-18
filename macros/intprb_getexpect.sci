@@ -1,10 +1,7 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
-
-
-
-
 
 function e = intprb_getexpect (n,p,nprob)
   // Returns the expectation of the problem.
@@ -13,9 +10,9 @@ function e = intprb_getexpect (n,p,nprob)
   //   e = intprb_getexpect (n,p,nprob)
   //
   // Parameters
-  //   n: the number of variables, i.e. the size of x
+  //   n: a 1-by-1 matrix of doubles, integer value, the number of variables, i.e. the size of x
   //   p: a matrix of doubles, the parameters of the problem
-  //   nprob: the problem number
+  //   nprob: a 1-by-1 matrix of doubles, integer value, the problem number
   //   e: a 1-by-1 matrix of doubles, the expectation of the problem
   //
   // Description
@@ -33,7 +30,8 @@ function e = intprb_getexpect (n,p,nprob)
   //   e=intprb_getexpect(n,p,nprob)
   //
   // Authors
-  //   Michael Baudin - 2010 - DIGITEO
+  // Copyright (C) 2010 - DIGITEO - Michael Baudin
+  // Copyright (C) 2011 - Michael Baudin
   //
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010

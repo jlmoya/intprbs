@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from intprb_getvariance.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="intprb_getvariance" xml:lang="en"
@@ -33,13 +33,13 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>n:</term>
-      <listitem><para> a floating point integer, the dimension of the space</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the dimension of the space</para></listitem></varlistentry>
    <varlistentry><term>p:</term>
-      <listitem><para> a floating point matrix, the parameters of the problem</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles, the parameters of the problem</para></listitem></varlistentry>
    <varlistentry><term>nprob:</term>
-      <listitem><para> the problem number</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the problem number</para></listitem></varlistentry>
    <varlistentry><term>v:</term>
-      <listitem><para> a 1 x 1 matrix of doubles, the variance</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles, the variance</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 

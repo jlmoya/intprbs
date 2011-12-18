@@ -18,9 +18,9 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   // Parameters
   //   func : a function or a list, the name of the function to be evaluated. 
   //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
-  //   bounds : a n x 2 matrix of doubles, where bounds(:,1) = lower bound and bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
-  //   evalf : a 2 x 1 matrix of floating point integers, evalf(1) = the maximum number of function evaluations and evalf(2) = the minimum number of function evaluations (default maxevalf = 10^4, minevalf = 10^2) 
-  //   tol : a 2 x 1 matrix of floating point integers, tol(1) = relative tolerance on the accuracy, tol(2) = absolute tolerance on the accuracy (default tolrel = 10^-2, tolabs = 10^-2)
+  //   bounds : a n-by-2 matrix of doubles, where bounds(:,1) = lower bound and bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
+  //   evalf : a 2-by-1 matrix of floating point integers, evalf(1) = the maximum number of function evaluations and evalf(2) = the minimum number of function evaluations (default maxevalf = 10^4, minevalf = 10^2) 
+  //   tol : a 2-by-1 matrix of floating point integers, tol(1) = relative tolerance on the accuracy, tol(2) = absolute tolerance on the accuracy (default tolrel = 10^-2, tolabs = 10^-2)
   //   randgen : a function, the random number generator. (default = grand)
   //   verbose : a 1-by-1 matrix of boolean, set to %t to enable verbose messages. (default = %f)
   //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.

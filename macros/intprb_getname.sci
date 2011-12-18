@@ -1,10 +1,7 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
-
-
-
-
 
 function name = intprb_getname ( varargin )
   // Returns the name.
@@ -15,9 +12,9 @@ function name = intprb_getname ( varargin )
   //   name = intprb_getname(prbmat,longflag)
   //
   // Parameters
-  //   prbmat: a column matrix of matrix of floating point integers, the problem number
+  //   prbmat: a m-by-1 matrix of matrix doubles, integer values, the indices of the problem 
   //   longflag : a 1-by-1 matrix of booleans, if true returns the "long name" - human readable - of the test case. If false, returns the short name. (default = %f)
-  //   name: a column matrix of strings, the names of the problems
+  //   name: a m-by-1 matrix of strings, the names of the problems
   //
   // Description
   // Selects the appropriate function based on nprob.
@@ -43,7 +40,8 @@ function name = intprb_getname ( varargin )
   //   nprob = find(intprb_getname()==shortname)
   //
   // Authors
-  //   Michael Baudin - 2010 - DIGITEO
+  // Copyright (C) 2010 - DIGITEO - Michael Baudin
+  // Copyright (C) 2011 - Michael Baudin
   //
   // Bibliography
   //   "Integration Problems User's Manual", Michael Baudin, 2010

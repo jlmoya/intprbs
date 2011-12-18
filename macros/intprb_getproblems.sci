@@ -1,10 +1,7 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
-
-
-
-
 
 function result = intprb_getproblems (varargin)
   // Lists the problems.
@@ -15,16 +12,18 @@ function result = intprb_getproblems (varargin)
   //   str = intprb_getproblems(prbmat,verbose)
   //
   // Parameters
-  //   nprobmax: a floating point integer, the maximum problem number. Valid problem numbers are then produced by 1:nprobmax.
-  //   prbmat: a matrix of floating point integers, the problem numbers
-  //   verbose: a boolean, if true then prints the problem description (default = true).
-  //   str: a string describing the problem
+  //   nprobmax: a 1-by-1 matrix of doubles, integer value, the maximum problem number. Valid problem numbers are then produced by 1:nprobmax.
+  //   prbmat: a matrix of doubles, integer value, the indices of the problem numbers
+  //   verbose: a 1-by-1 matrix of booleans, if true then prints the problem description (default = true).
+  //   str: a 1-by-1 matrix of strings, a description of the problem
   //
   // Description
   // This function lists the respective information associated with the test   
-  // function number in prbmat. There is a direct map from the problem 
+  // function number in <literal>prbmat</literal>. 
+  // There is a direct map from the problem 
   // name to the function name. For example, the "SUM" problem corresponds to the 
-  // "intprb_sum" function which is in the "intprb_sum.sci" file. 
+  // <literal>intprb_sum</literal> function which is in the 
+  // <literal>intprb_sum.sci</literal> file. 
   // The numbers in parenthesis (n) means that the files include 
   // parameters for varying the dimension of the problem.
   //
@@ -64,7 +63,9 @@ function result = intprb_getproblems (varargin)
   //   end
   //
   // Authors
-  //   Michael Baudin - 2010 - DIGITEO
+  // Copyright (C) 2010 - DIGITEO - Michael Baudin
+  // Copyright (C) 2011 - Michael Baudin
+
   
   [lhs, rhs] = argn();
   apifun_checkrhs ( "intprb_getproblems" , rhs , 0 : 2 )

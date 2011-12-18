@@ -113,6 +113,9 @@ following modifications :
  
 TODO: 
 -------
+ * update intprb_contour to customize the number of points into account
+ * update intprb_contour to create the title and the x and y labels
+ * update intprb_contour to customize the number of levels
  * gather more problems
  * create a routine to give the estimated number of iterations 
   This may work for smooth functions. For discontinuous functions, 

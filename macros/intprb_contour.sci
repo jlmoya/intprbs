@@ -7,7 +7,7 @@
 
 
 function intprb_contour ( nprob )
-  // Draws a 2D contour of the function.
+  // Plots a 2D contour of the function.
   //
   // Calling Sequence
   //   intprb_contour ( nprob )
@@ -16,11 +16,11 @@ function intprb_contour ( nprob )
   //   nprob: a 1 x 1 matrix of matrix of floating point integers, the problem number
   //
   // Description
-  // Uses the contour function to draw the 2D contour of the test function.
+  // Uses the contour function to plot the 2D contour of the test function.
   //
   // Examples
-  //   // Draw the contour of the SUM  function
-  //   f = scf(100001);
+  //   // Plot the contour of the SUM  function
+  //   scf();
   //   mprintf("Please wait...\n")
   //   intprb_contour ( 1 )
   //

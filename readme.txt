@@ -77,7 +77,7 @@ The following is a list of functions of the module.
    * intprb_getcrudemc : Uses a crude Monte-Carlo to estimate the integral.
    * intprb_montecarlo : Estimates a multidimensional integral using iterated Monte Carlo.
  * Support Functions
-   * intprb_contour : Draws a 2D contour of the function.
+   * intprb_contour : Plots a 2D contour of the function.
    * intprb_muvblockupdate : Update the mean and the variance of x, given the mean and the value of disjoint parts of x.
    * intprb_muvstepstart : Returns the starting values for the step-by-step (mean,variance) computation.
    * intprb_muvstepstop : Finish the computation of the step-by-step (mean,variance) computation.

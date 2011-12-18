@@ -13,6 +13,7 @@ function prb_n = intprb_getvarprbs ()
   //   prb_n: a 1-by-1 matrix of doubles, integer value, the problems which have a variable n
   //
   // Description
+  // This function returns the array of problems with variable n.
   // For these problems, the user can set the size of the 
   // problem to an arbitrary value n.
   //

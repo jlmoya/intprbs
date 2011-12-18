@@ -15,7 +15,10 @@ function v = intprb_getvariance ( n , p , nprob )
   //   v: a 1-by-1 matrix of doubles, the variance
   //
   // Description
-  // It is an interface function which calls the function getfunc (which selects  
+  // This function returns the variance associated with the 
+  // problem <literal>nprob</literal>.
+  //
+  // Internally, it is an interface function which calls the function getfunc (which selects  
   // appropriate test fuction based on nprob).
   // If the variance is known, the returned value of v is unity.
   // If the variance is unknown, the returned value of v is the empty matrix.

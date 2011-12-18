@@ -40,6 +40,7 @@
 <refsection>
    <title>Description</title>
    <para>
+This function returns the array of problems with variable n.
 For these problems, the user can set the size of the
 problem to an arbitrary value n.
    </para>

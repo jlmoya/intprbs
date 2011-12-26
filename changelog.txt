@@ -1,6 +1,6 @@
 changelog of the Integration Problems Toolbox
 
-intprb (not released yet)
+intprb (0.3)
  * Added example for additionnal parameters in callback of crudeld.
  * Made management of low discrepancy callback more robust in crudeld.
  * Fixed bug in help page of crudemc.

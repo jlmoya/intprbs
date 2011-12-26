@@ -88,7 +88,7 @@ The following is a list of functions of the module.
 Dependencies
 ------------
 
- * This module depends on the apifun module.
+ * This module depends on the apifun module (>= v0.2).
  * This module depends on the helptbx module (to build the help pages).
  * This module depends on the assert module.
  * This module depends on the lowdisc module (>= v0.2).

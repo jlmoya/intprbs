@@ -217,11 +217,11 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   // Get arguments
   __montecarlo_func__ = varargin(1)
   n = varargin(2)
-  evalf = argindefault ( rhs , varargin , 3 , [10^6 10^4] )
-  bounds = argindefault ( rhs , varargin , 4 , [zeros(n,1) ones(n,1)] )
-  tol = argindefault ( rhs , varargin , 5 , [10^-2 10^-2] )
-  __mcrandgen__ = argindefault ( rhs , varargin , 6 , __mcrandgen_default__ )
-  verbose = argindefault ( rhs , varargin , 7 , %f )
+  evalf = apifun_argindefault ( varargin , 3 , [10^6 10^4] )
+  bounds = apifun_argindefault ( varargin , 4 , [zeros(n,1) ones(n,1)] )
+  tol = apifun_argindefault ( varargin , 5 , [10^-2 10^-2] )
+  __mcrandgen__ = apifun_argindefault ( varargin , 6 , __mcrandgen_default__ )
+  verbose = apifun_argindefault ( varargin , 7 , %f )
   //
   // Check type
   apifun_checktype ( "intprb_montecarlo" , __montecarlo_func__ ,    "func" ,    1 , [ "function" "list" ] )
@@ -301,18 +301,3 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
     evalf = evalf + minevalf
   end
 endfunction
-function argin = argindefault ( rhs , vararglist , ivar , default )
-    // Returns the value of the input argument #ivar.
-    // If this argument was not provided, or was equal to the 
-    // empty matrix, returns the default value.
-    if ( rhs < ivar ) then
-        argin = default
-    else
-        if ( vararglist(ivar) <> [] ) then
-            argin = vararglist(ivar)
-        else
-            argin = default
-        end
-    end
-endfunction
-

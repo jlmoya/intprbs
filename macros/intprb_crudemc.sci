@@ -182,9 +182,9 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //
   __crudemc_func__ = varargin(1)
   n = varargin(2)
-  callf = argindefault ( rhs , varargin , 3 , 1.e4 )
-  bounds = argindefault ( rhs , varargin , 4 , [zeros(n,1) ones(n,1)] )
-  __crudemcrandgen__ = argindefault ( rhs , varargin , 5 , __mcrandgen_default__ )
+  callf = apifun_argindefault ( varargin , 3 , 1.e4 )
+  bounds = apifun_argindefault ( varargin , 4 , [zeros(n,1) ones(n,1)] )
+  __crudemcrandgen__ = apifun_argindefault ( varargin , 5 , __mcrandgen_default__ )
   //
   // Check input arguments
   //
@@ -239,18 +239,3 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   varf = sum((y-mu).^2) / (callf - 1)
   accur = volume * sqrt(varf) / sqrt(callf - 1)
 endfunction
-function argin = argindefault ( rhs , vararglist , ivar , default )
-    // Returns the value of the input argument #ivar.
-    // If this argument was not provided, or was equal to the 
-    // empty matrix, returns the default value.
-    if ( rhs < ivar ) then
-        argin = default
-    else
-        if ( vararglist(ivar) <> [] ) then
-            argin = vararglist(ivar)
-        else
-            argin = default
-        end
-    end
-endfunction
-

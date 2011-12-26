@@ -183,9 +183,9 @@ function integr = intprb_crudeld ( varargin )
   //
   __crudeld_func__ = varargin(1)
   n = varargin(2)
-  __crudeld_ldseq__ = argindefault ( rhs , varargin , 3 , "sobolf" )
-  callf = argindefault ( rhs , varargin , 4 , 1.e3 )
-  bounds = argindefault ( rhs , varargin , 5 , [zeros(n,1) ones(n,1)] )
+  __crudeld_ldseq__ = apifun_argindefault ( varargin , 3 , "sobolf" )
+  callf = apifun_argindefault ( varargin , 4 , 1.e3 )
+  bounds = apifun_argindefault ( varargin , 5 , [zeros(n,1) ones(n,1)] )
   //
   // Check input arguments
   //
@@ -254,20 +254,5 @@ function integr = intprb_crudeld ( varargin )
   volume = prod ( uppb - lowb )
   mu = mean(y)
   integr = volume * mu
-endfunction
-
-function argin = argindefault ( rhs , vararglist , ivar , default )
-    // Returns the value of the input argument #ivar.
-    // If this argument was not provided, or was equal to the 
-    // empty matrix, returns the default value.
-    if ( rhs < ivar ) then
-        argin = default
-    else
-        if ( vararglist(ivar) <> [] ) then
-            argin = vararglist(ivar)
-        else
-            argin = default
-        end
-    end
 endfunction
 

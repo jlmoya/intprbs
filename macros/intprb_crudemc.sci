@@ -40,7 +40,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // It might happen that the function requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function func can also be a list, where the first 
+  // The argument func can also be a list, where the first 
   // item is a function f.
   // The function f must have the header 
   //

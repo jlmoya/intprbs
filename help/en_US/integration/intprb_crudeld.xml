@@ -36,11 +36,11 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>func :</term>
-      <listitem><para> the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.</para></listitem></varlistentry>
+      <listitem><para> a function or a list, the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end. See below for details.</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
       <listitem><para> a 1-by-1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>ldseq :</term>
-      <listitem><para> a 1-by-1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of strings, a function or a list, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list. See below for details.</para></listitem></varlistentry>
    <varlistentry><term>callf :</term>
       <listitem><para> a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e3)</para></listitem></varlistentry>
    <varlistentry><term>bounds :</term>
@@ -73,7 +73,9 @@ x is a m-by-n matrix of doubles.
 It might happen that the function requires additionnal
 arguments to be evaluated.
 In this case, we can use the following feature.
-The function func can also be a list, with header
+The argument func can also be a list, where the first item is
+a function f.
+The function f must have the header
    </para>
    <para>
 <screen>
@@ -90,7 +92,7 @@ If an optional input argument is equal to the empty matrix, it
 is set to its default value.
    </para>
    <para>
-The low discrepancy generator may also be a function, with header
+The low discrepancy generator ldseq may also be a function, with header
    </para>
    <para>
 <screen>
@@ -105,7 +107,9 @@ and u is a m x n matrix of doubles in the interval [0,1].
 It might happen that the low discrepancy generator requires additionnal
 arguments to be evaluated.
 In this case, we can use the following feature.
-The function ldseq can also be a list, with header
+The argument ldseq can also be a list, where the first item is
+a function rg.
+The function rg must have the header :
    </para>
    <para>
 <screen>

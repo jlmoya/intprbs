@@ -37,7 +37,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>func :</term>
-      <listitem><para> the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.</para></listitem></varlistentry>
+      <listitem><para> a function or a list, the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end. See below for details.</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
       <listitem><para> a 1-by-1 matrix of floating point integers, the spatial dimension.</para></listitem></varlistentry>
    <varlistentry><term>callf :</term>
@@ -45,7 +45,7 @@
    <varlistentry><term>bounds :</term>
       <listitem><para> a n-by-2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])</para></listitem></varlistentry>
    <varlistentry><term>randgen :</term>
-      <listitem><para> a function, the random number generator. (default = grand)</para></listitem></varlistentry>
+      <listitem><para> a function or a list, the random number generator (default = grand). See below for details.</para></listitem></varlistentry>
    <varlistentry><term>integr :</term>
       <listitem><para> a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.</para></listitem></varlistentry>
    <varlistentry><term>accur :</term>
@@ -78,7 +78,9 @@ x is a m x n matrix of doubles.
 It might happen that the function requires additionnal
 arguments to be evaluated.
 In this case, we can use the following feature.
-The function func can also be a list, with header
+The function func can also be a list, where the first
+item is a function f.
+The function f must have the header
    </para>
    <para>
 <screen>
@@ -88,7 +90,7 @@ y = f ( m , n , x , a1 , a2 , ... ).
    <para>
 In this case the func variable should hold the list (f,a1,a2,...) and the
 input arguments a1, a2, will be automatically be appended at the
-end of the calling sequence of rg.
+end of the calling sequence of f.
    </para>
    <para>
 The uniform random number generator must have header
@@ -106,7 +108,9 @@ and u is a m x n matrix of doubles in the interval [0,1].
 It might happen that the random number generator requires additionnal
 arguments to be evaluated.
 In this case, we can use the following feature.
-The function randgen can also be a list, with header
+The argument randgen can also be a list, where the first
+element rg is a function.
+This function rg must have the header :
    </para>
    <para>
 <screen>

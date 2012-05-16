@@ -13,9 +13,9 @@ function integr = intprb_crudeld ( varargin )
   //   integr = intprb_crudeld ( func , n , ldseq , callf , bounds )
   //
   // Parameters
-  //   func : the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.
+  //   func : a function or a list, the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end. See below for details.
   //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
-  //   ldseq : a 1-by-1 matrix of strings, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list.
+  //   ldseq : a 1-by-1 matrix of strings, a function or a list, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list. See below for details.
   //   callf : a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e3)
   //   bounds : a n-by-2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
   //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
@@ -37,7 +37,9 @@ function integr = intprb_crudeld ( varargin )
   // It might happen that the function requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function func can also be a list, with header 
+  // The argument func can also be a list, where the first item is 
+  // a function f. 
+  // The function f must have the header 
   //
   // <screen>
   // y = f ( m , n , x , a1 , a2 , ... )
@@ -50,7 +52,7 @@ function integr = intprb_crudeld ( varargin )
   // If an optional input argument is equal to the empty matrix, it 
   // is set to its default value.
   //
-  // The low discrepancy generator may also be a function, with header 
+  // The low discrepancy generator ldseq may also be a function, with header 
   //
   // <screen>
   // u = ldseq ( m , n ) 
@@ -62,7 +64,9 @@ function integr = intprb_crudeld ( varargin )
   // It might happen that the low discrepancy generator requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function ldseq can also be a list, with header 
+  // The argument ldseq can also be a list, where the first item is 
+  // a function rg. 
+  // The function rg must have the header :
   //
   // <screen>
   // u = rg ( m , n , a1 , a2 , ... )

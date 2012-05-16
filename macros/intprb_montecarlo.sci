@@ -16,12 +16,12 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   //   [ integr , accur , varf , evalf ] = intprb_montecarlo ( ... )
   //
   // Parameters
-  //   func : a function or a list, the name of the function to be evaluated. 
+  //   func : a function or a list, the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end. See below for details.
   //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
   //   bounds : a n-by-2 matrix of doubles, where bounds(:,1) = lower bound and bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
   //   evalf : a 2-by-1 matrix of floating point integers, evalf(1) = the maximum number of function evaluations and evalf(2) = the minimum number of function evaluations (default maxevalf = 10^4, minevalf = 10^2) 
   //   tol : a 2-by-1 matrix of floating point integers, tol(1) = relative tolerance on the accuracy, tol(2) = absolute tolerance on the accuracy (default tolrel = 10^-2, tolabs = 10^-2)
-  //   randgen : a function, the random number generator. (default = grand)
+  //   randgen : a function or a list, the random number generator (default = grand). See below for details.
   //   verbose : a 1-by-1 matrix of boolean, set to %t to enable verbose messages. (default = %f)
   //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
   //   accur : a 1-by-1 matrix of doubles, the estimated error on the integral.
@@ -52,6 +52,21 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   // where m is a floating point
   // integer representing the number of experiments to perform and 
   // x is a m x n matrix of doubles.
+  //
+  // It might happen that the function requires additionnal 
+  // arguments to be evaluated.
+  // In this case, we can use the following feature.
+  // The argument func can also be a list, where the first 
+  // item is a function f. 
+  // The function f must then have the header 
+  //
+  // <screen>
+  // y = f ( m , n , x , a1 , a2 , ... ).
+  // </screen>
+  //
+  // In this case the func variable should hold the list (f,a1,a2,...) and the 
+  // input arguments a1, a2, will be automatically be appended at the 
+  // end of the calling sequence of f.
   // 
   // The uniform random number generator must have header 
   //
@@ -62,6 +77,21 @@ function [ integr , accur , varf , evalf , iter ] = intprb_montecarlo ( varargin
   // where 
   // m is a 1-by-1 matrix of floating point integers, the number of experiments to be performed
   // and y is a m x n matrix of doubles in the interval [0,1].
+  //
+  // It might happen that the random number generator requires additionnal 
+  // arguments to be evaluated.
+  // In this case, we can use the following feature.
+  // The argument randgen can also be a list, where the first 
+  // element rg is a function. 
+  // This function rg must have the header :
+  //
+  // <screen>
+  // u = rg ( m , n , a1 , a2 , ... )
+  // </screen>
+  //
+  // In this case the randgen variable should hold the list (rg,a1,a2,...) and the 
+  // input arguments a1, a2, will be automatically be appended at the 
+  // end of the calling sequence of rg.
   //
   // On output, the number of calls to the function, evalf, is between minevalf and maxevalf.
   // In order to get good performance, the number of calls to the function is generally 

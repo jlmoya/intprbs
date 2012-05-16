@@ -2,6 +2,11 @@ changelog of the Integration Problems Toolbox
 
 intprb (not released yet)
  * Used apifun_argindefault instead of argindefault.
+ * Fixed bug #722.
+   Fixed the help pages of intprb_crudemc, intprb_crudeld and 
+   intprb_montecarlo to clarify the method to use additionnal 
+   arguments of callbacks.
+   
 
 intprb (0.3)
  * Added example for additionnal parameters in callback of crudeld.

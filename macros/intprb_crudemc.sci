@@ -14,11 +14,11 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //   [ integr , accur , varf ] = intprb_crudemc ( ... )
   //
   // Parameters
-  //   func : the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end.
+  //   func : a function or a list, the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end. See below for details.
   //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
   //   callf : a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e4)
   //   bounds : a n-by-2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
-  //   randgen : a function, the random number generator. (default = grand)
+  //   randgen : a function or a list, the random number generator (default = grand). See below for details.
   //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
   //   accur : a 1-by-1 matrix of doubles, the estimated error on the integral.
   //   varf : a 1-by-1 matrix of doubles, the approximate value of the variance of f.
@@ -40,7 +40,9 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // It might happen that the function requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function func can also be a list, with header 
+  // The function func can also be a list, where the first 
+  // item is a function f.
+  // The function f must have the header 
   //
   // <screen>
   // y = f ( m , n , x , a1 , a2 , ... ).
@@ -48,7 +50,7 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   //
   // In this case the func variable should hold the list (f,a1,a2,...) and the 
   // input arguments a1, a2, will be automatically be appended at the 
-  // end of the calling sequence of rg.
+  // end of the calling sequence of f.
   //
   // The uniform random number generator must have header 
   //
@@ -62,7 +64,9 @@ function [ integr , accur , varf ] = intprb_crudemc ( varargin )
   // It might happen that the random number generator requires additionnal 
   // arguments to be evaluated.
   // In this case, we can use the following feature.
-  // The function randgen can also be a list, with header 
+  // The argument randgen can also be a list, where the first 
+  // element rg is a function. 
+  // This function rg must have the header :
   //
   // <screen>
   // u = rg ( m , n , a1 , a2 , ... )

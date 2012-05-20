@@ -19,12 +19,12 @@ assert_checkequal ( seed , 522329230 );
 
 // 
 // Check basic properties
-seed = 0;
+seed = 1;
 for i = 1 : 100
   [ value , seed ] = intprb_shragerandom ( seed );
-  assert_checkequal ( value >= 0 , %t );
-  assert_checkequal ( value <= 1 , %t );
-  assert_checkequal ( seed >=0 , %t );
+  assert_checkequal ( value > 0 , %t );
+  assert_checkequal ( value < 1 , %t );
+  assert_checkequal ( seed >=1 , %t );
   assert_checkequal ( seed <=2147483647 , %t );
 end
 

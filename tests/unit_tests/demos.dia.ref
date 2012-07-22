@@ -1,0 +1,42 @@
+// Copyright (C) 2012 - Michael Baudin
+//
+// This file must be used under the terms of the GNU LGPL license.
+// 
+TOOLBOX_NAME = "intprbs";
+path = intprb_getpath();
+demospath = fullfile(path,"demos");
+// Get the subdemolist variable from the demos gateway
+demosscript = TOOLBOX_NAME+".dem.gateway.sce";
+exec(fullfile(demospath,demosscript),-1);
+ndemos = size(subdemolist,"r");
+for i = 1 : ndemos
+	mprintf("%s: exec(%s)\n",subdemolist(i,1),subdemolist(i,2));
+	exec(subdemolist(i,2),-1);
+end
+genzphi: exec(L:\FORGES~1\intprbs\demos\genzphi.sce)
+Shows that genz_phi is the same as cdfnor
+x=-1.000000e+001, phi(x)=+7.619853e-024, cdfnor(x)=7.619853e-024
+x=-9.000000e+000, phi(x)=+1.128588e-019, cdfnor(x)=1.128588e-019
+x=-8.000000e+000, phi(x)=+6.220961e-016, cdfnor(x)=6.220961e-016
+x=-7.000000e+000, phi(x)=+1.279813e-012, cdfnor(x)=1.279813e-012
+x=-6.000000e+000, phi(x)=+9.865876e-010, cdfnor(x)=9.865876e-010
+x=-5.000000e+000, phi(x)=+2.866516e-007, cdfnor(x)=2.866516e-007
+x=-4.000000e+000, phi(x)=+3.167124e-005, cdfnor(x)=3.167124e-005
+x=-3.000000e+000, phi(x)=+1.349898e-003, cdfnor(x)=1.349898e-003
+x=-2.000000e+000, phi(x)=+2.275013e-002, cdfnor(x)=2.275013e-002
+x=-1.000000e+000, phi(x)=+1.586553e-001, cdfnor(x)=1.586553e-001
+x=+0.000000e+000, phi(x)=+5.000000e-001, cdfnor(x)=5.000000e-001
+x=+1.000000e+000, phi(x)=+8.413447e-001, cdfnor(x)=8.413447e-001
+x=+2.000000e+000, phi(x)=+9.772499e-001, cdfnor(x)=9.772499e-001
+x=+3.000000e+000, phi(x)=+9.986501e-001, cdfnor(x)=9.986501e-001
+x=+4.000000e+000, phi(x)=+9.999683e-001, cdfnor(x)=9.999683e-001
+x=+5.000000e+000, phi(x)=+9.999997e-001, cdfnor(x)=9.999997e-001
+x=+6.000000e+000, phi(x)=+1.000000e+000, cdfnor(x)=1.000000e+000
+x=+7.000000e+000, phi(x)=+1.000000e+000, cdfnor(x)=1.000000e+000
+x=+8.000000e+000, phi(x)=+1.000000e+000, cdfnor(x)=1.000000e+000
+x=+9.000000e+000, phi(x)=+1.000000e+000, cdfnor(x)=1.000000e+000
+x=+1.000000e+001, phi(x)=+1.000000e+000, cdfnor(x)=1.000000e+000
+Warning !!!
+Scilab has found a critical error (EXCEPTION_ACCESS_VIOLATION).
+Save your data and restart Scilab.
+exec('SCI/etc/scilab.quit',-1);quit;

@@ -8,6 +8,5 @@ subdemolist = [
 "genzphi", "genzphi.sce"; ..
 "bench_mc", "bench_mc.sce"; ..
 "bench_lowdisc", "bench_lowdisc.sce"; ..
-"bench_ldgen", "bench_ldgen.sce"; ..
 ];
 subdemolist(:,2) = demopath + subdemolist(:,2)

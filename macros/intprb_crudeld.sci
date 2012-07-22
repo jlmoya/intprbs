@@ -226,7 +226,7 @@ function integr = intprb_crudeld ( varargin )
   typlds = typeof(__crudeld_ldseq__)
   if ( typlds == "string" ) then
     strict = %t;
-    [ evalf , u ] = lowdisc_ldgen ( callf , n , __crudeld_ldseq__ , strict );
+    [ u , evalf ] = lowdisc_ldgen ( callf , n , __crudeld_ldseq__ , strict );
   elseif ( typlds == "function" ) then
     // Macro
     u = __crudeld_ldseq__ ( callf , n );

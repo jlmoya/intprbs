@@ -6,7 +6,8 @@ intprb (not released yet)
    Fixed the help pages of intprb_crudemc, intprb_crudeld and 
    intprb_montecarlo to clarify the method to use additionnal 
    arguments of callbacks.
-   
+ * Updated intprb_crudeld according to changes in lowdisc.
+
 
 intprb (0.3)
  * Added example for additionnal parameters in callback of crudeld.

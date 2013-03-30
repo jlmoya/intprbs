@@ -12,13 +12,13 @@
           xmlns:svg="http://www.w3.org/2000/svg"
           xmlns:ns3="http://www.w3.org/1999/xhtml"
           xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
           xmlns:db="http://docbook.org/ns/docbook">
 
-
   <refnamediv>
-    <refname>intprb_getcrudeld</refname><refpurpose>Uses a crude Quasi Monte-Carlo to estimate the integral.</refpurpose>
+    <refname>intprb_getcrudeld</refname>
+    <refpurpose>Uses a crude Quasi Monte-Carlo to estimate the integral.</refpurpose>
   </refnamediv>
-
 
 
 <refsynopsisdiv>
@@ -82,7 +82,8 @@ integr = intprb_getcrudeld ( nprob , n , p , callf )
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>2010 - Michael Baudin (Scilab version)</member>
+   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>2010 - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

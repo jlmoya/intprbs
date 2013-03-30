@@ -7,6 +7,7 @@ intprb (not released yet)
    intprb_montecarlo to clarify the method to use additionnal 
    arguments of callbacks.
  * Updated intprb_crudeld according to changes in lowdisc.
+ * Updated intprb_getcrudeld according to changes in lowdisc.
  * Added a unit test to check the demos.
  * Created intprb_getpath function.
 

@@ -1,4 +1,4 @@
-// Copyright (C) 2011 - Michael Baudin
+// Copyright (C) 2011-2013 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
@@ -15,7 +15,7 @@ function integr = intprb_crudeld ( varargin )
     // Parameters
     //   func : a function or a list, the function to be evaluated. If func is a list, the first element is expected to be a function and the remaining elements of the list are input arguments of the function, which are appended at the end. See below for details.
     //   n: a 1-by-1 matrix of floating point integers, the spatial dimension.
-    //   ldseq : a 1-by-1 matrix of strings, a function or a list, the name of the sequence (Default = "sobolf"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list. See below for details.
+    //   ldseq : a 1-by-1 matrix of strings, a function or a list, the name of the sequence (Default = "sobol"). The list of available sequences can be computed by lowdisc_methods(). The ldseq variable might also be a function, or a list. See below for details.
     //   callf : a 1-by-1 matrix of floating point integers, the number of calls to the function (default = 1.e3)
     //   bounds : a n-by-2 matrix of doubles, where lowb = bounds(:,1) = lower bound and uppb = bounds(:,2) = upper bound of integration (default = [zeros(n,1) ones(n,1)])
     //   integr : a 1-by-1 matrix of doubles, the approximate value of the integral, the mean of the function.
@@ -174,6 +174,7 @@ function integr = intprb_crudeld ( varargin )
     // integr = intprb_crudeld ( func , n )
     //
     // Authors
+    // Copyright (C) 2011-2013 - Michael Baudin
     //   Michael Baudin - 2010 - DIGITEO
     //
     // Bibliography
@@ -187,7 +188,7 @@ function integr = intprb_crudeld ( varargin )
     //
     __crudeld_func__ = varargin(1)
     n = varargin(2)
-    __crudeld_ldseq__ = apifun_argindefault ( varargin , 3 , "sobolf" )
+    __crudeld_ldseq__ = apifun_argindefault ( varargin , 3 , "sobol" )
     callf = apifun_argindefault ( varargin , 4 , 1.e3 )
     bounds = apifun_argindefault ( varargin , 5 , [zeros(n,1) ones(n,1)] )
     //
@@ -218,15 +219,12 @@ function integr = intprb_crudeld ( varargin )
     // Generate the experiments
     typlds = typeof(__crudeld_ldseq__)
     if ( typlds == "string" ) then
-        strict = %t;
-        [ u , evalf ] = lowdisc_ldgen ( callf , n , __crudeld_ldseq__ , strict );
+        u=lowdisc_ldgen ( callf , n , __crudeld_ldseq__ );
     elseif ( typlds == "function" ) then
         // Macro
         u = __crudeld_ldseq__ ( callf , n );
-        evalf = callf
     else
         // List or tlist
-        evalf = callf
         __crudeld_ldseq__f = __crudeld_ldseq__(1); 
         u = __crudeld_ldseq__f ( callf , n , __crudeld_ldseq__(2:$)); 
     end
@@ -235,16 +233,16 @@ function integr = intprb_crudeld ( varargin )
         error ( msg )
     end
     //
-    x = ones(evalf,1) * lowb' + (ones(evalf,1) * (uppb - lowb)') .*u;
+    x = ones(callf,1) * lowb' + (ones(callf,1) * (uppb - lowb)') .*u;
     if ( typeof(__crudeld_func__) == "list" ) then
         // List or tlist
         __crudeld_func__f = __crudeld_func__(1); 
-        y = __crudeld_func__f ( evalf , n , x , __crudeld_func__(2:$)); 
+        y = __crudeld_func__f ( callf , n , x , __crudeld_func__(2:$)); 
     elseif ( typeof(__crudeld_func__) == "function" ) then
         // Macro or compiled macro
-        y = __crudeld_func__ ( evalf , n , x );
+        y = __crudeld_func__ ( callf , n , x );
     end
-    if ( size(y) <> [evalf 1] ) then
+    if ( size(y) <> [callf 1] ) then
         msg = msprintf(gettext("%s: Error: The expected shape of y = func(m,n,x) is [%d,%d], while computed shape is [%d,%d].") , "intprb_crudeld",m,1,size(y,"r"),size(y,"c"));
         error ( msg )
     end

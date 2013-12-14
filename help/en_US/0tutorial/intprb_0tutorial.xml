@@ -50,14 +50,14 @@ end
 scf();
 plot(npoints,abserrLDS,"bo-");
 plot(npoints,abserrSRS,"ro-");
-plot(npoints,1 ./sqrt(npoints),"r-");
 plot(npoints,1 ./npoints,"b-");
+plot(npoints,1 ./sqrt(npoints),"r-");
 a=gca();
 a.log_flags="lln";
 xtitle("Convergence of approximate integral",..
 "Number of Simulations","Absolute Error");
-legend(["Monte-Carlo","Quasi-Monte-Carlo",..
-"$n^{-1/2}$","$n^{-1}$"]);
+legend(["Quasi-Monte-Carlo","Monte-Carlo",..
+"$n^{-1}$","$n^{-1/2}$"]);
    ]]>
     </programlisting>
 

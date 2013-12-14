@@ -1,6 +1,6 @@
 changelog of the Integration Problems Toolbox
 
-intprb (not released yet)
+intprb (0.4)
  * Used apifun_argindefault instead of argindefault.
  * Fixed bug #722.
    Fixed the help pages of intprb_crudemc, intprb_crudeld and 

@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   f=intprb_getfcn(m,n,x,nprob)
+   f=intprb_getfcn(m,n,x,p,nprob)
    
    </synopsis>
 </refsynopsisdiv>
@@ -103,7 +103,7 @@ end
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2011 - Michael Baudin</member>
+   <member>Copyright (C) 2011,2013 - Michael Baudin</member>
    <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
    </simplelist>
 </refsection>

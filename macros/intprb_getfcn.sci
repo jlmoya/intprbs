@@ -1,4 +1,4 @@
-// Copyright (C) 2011 - Michael Baudin
+// Copyright (C) 2011,2013 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU LGPL license.
@@ -8,7 +8,7 @@ function f = intprb_getfcn (m,n,x,p,nprob)
   // Returns the function value.
   //
   // Calling Sequence
-  //   f=intprb_getfcn(m,n,x,nprob)
+  //   f=intprb_getfcn(m,n,x,p,nprob)
   //
   // Parameters
   //   m: a 1-by-1 matrix of doubles, integer value, the number of experiments
@@ -59,7 +59,7 @@ function f = intprb_getfcn (m,n,x,p,nprob)
   //   end
   //
   // Authors
-  // Copyright (C) 2011 - Michael Baudin
+  // Copyright (C) 2011,2013 - Michael Baudin
   // Copyright (C) 2010 - DIGITEO - Michael Baudin
   //
   // Bibliography

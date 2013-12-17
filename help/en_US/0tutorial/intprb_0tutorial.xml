@@ -42,22 +42,22 @@ npoints=2^(1:15);
 abserrLDS=[];
 abserrSRS=[];
 for callf = npoints
-    integr=intprb_getcrudeld(nprob,n,p,callf);
-    abserrLDS($+1)=abs(integr-e);
     integr=intprb_getcrudemc(nprob,n,p,callf);
     abserrSRS($+1)=abs(integr-e);
+    integr=intprb_getcrudeld(nprob,n,p,callf);
+    abserrLDS($+1)=abs(integr-e);
 end
 scf();
-plot(npoints,abserrLDS,"bo-");
-plot(npoints,abserrSRS,"ro-");
-plot(npoints,1 ./npoints,"b-");
 plot(npoints,1 ./sqrt(npoints),"r-");
+plot(npoints,1 ./npoints,"b-");
+plot(npoints,abserrSRS,"ro-");
+plot(npoints,abserrLDS,"bo-");
 a=gca();
 a.log_flags="lln";
 xtitle("Convergence of approximate integral",..
 "Number of Simulations","Absolute Error");
-legend(["Quasi-Monte-Carlo","Monte-Carlo",..
-"$n^{-1}$","$n^{-1/2}$"]);
+legend(["$n^{-1/2}$","$n^{-1}$",..
+"Monte-Carlo","Quasi-Monte-Carlo"]);
    ]]>
     </programlisting>
 
@@ -148,28 +148,28 @@ benchLD(nprob,40);
           fileref ="prob17-QmcBenchmark1.png"
           align ="center"
           valign ="middle"
-			/>
+          />
         </imageobject>
       </inlinemediaobject>
     </para>
 
     <para>
       We see that all Quasi-Monte-Carlo have a convergence 
-	  rate which is close to 1/n. 
-	  But the ranking of the methods may depend on the number of simulations 
-	  and the dimensions. 
-	  For a number of simulations larger than 100, the Halton sequence 
-	  is always the less accurate method, whatever the number of dimensions. 
-	  When the number of dimensions is low (from 5 to 10), the Sobol sequence 
-	  seems to be more accurate, while for a large number of dimensions (from 20 to 40), 
-	  the situation is less clear.
+      rate which is close to 1/n. 
+      But the ranking of the methods may depend on the number of simulations 
+      and the dimensions. 
+      For a number of simulations larger than 100, the Halton sequence 
+      is always the less accurate method, whatever the number of dimensions. 
+      When the number of dimensions is low (from 5 to 10), the Sobol sequence 
+      seems to be more accurate, while for a large number of dimensions (from 20 to 40), 
+      the situation is less clear.
     </para>
 
     <para>
       In the following script, we test various Halton sequences, including 
-	  the Leaped Halton sequence (Kocis and Whiten), the Scrambled Halton 
-	  sequence (Kocis and  Whiten), 
-	  the Reverse Halton sequence (Vandewoestyne and Cools). 
+      the Leaped Halton sequence (Kocis and Whiten), the Scrambled Halton 
+      sequence (Kocis and  Whiten), 
+      the Reverse Halton sequence (Vandewoestyne and Cools). 
     </para>
 
     <programlisting role="example">
@@ -178,7 +178,7 @@ function benchLD(nprob,n)
     npoints=2^(1:17);
     colmat=["bo-","ro-","go-","ko-"];
     ldsmat=["halton","halton-leaped",..
-	  "halton-scrambled","reversehalton"];
+       "halton-scrambled","halton-reverse"];
     for ilds=1:size(ldsmat,"*")
         abserrLDS=[];
         for callf = npoints
@@ -194,7 +194,7 @@ function benchLD(nprob,n)
     xtitle(stitle,..
     "Number of Simulations","Absolute Error");
     legend(["Halton","Halton Leaped","Halton Scrambled",..
-	   "Reverse Halton","1/n"]);
+       "Reverse Halton","1/n"]);
 endfunction
 
 nprob=17;

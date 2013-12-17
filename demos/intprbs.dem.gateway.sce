@@ -9,5 +9,6 @@ subdemolist = [
 "bench_mc", "bench_mc.sce"; ..
 "bench_lowdisc", "bench_lowdisc.sce"; ..
 "Scrambled Sobol", "bench_sobolscrambling.sce"; ..
+"SRS vs QMC", "srs_vs_qmc.sce"; ..
 ];
 subdemolist(:,2) = demopath + subdemolist(:,2)

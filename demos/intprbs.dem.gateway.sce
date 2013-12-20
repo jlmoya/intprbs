@@ -8,7 +8,9 @@ subdemolist = [
 "genzphi", "genzphi.sce"; ..
 "bench_mc", "bench_mc.sce"; ..
 "bench_lowdisc", "bench_lowdisc.sce"; ..
-"Scrambled Sobol", "bench_sobolscrambling.sce"; ..
 "SRS vs QMC", "srs_vs_qmc.sce"; ..
+"Scrambled Sobol (1)", "bench_sobolscrambling.sce"; ..
+"Scrambled Sobol (2)", "bench_scrambled-sobol.sce"; ..
+"Shifted Halton", "bench_shifted-halton.sce"; ..
 ];
 subdemolist(:,2) = demopath + subdemolist(:,2)

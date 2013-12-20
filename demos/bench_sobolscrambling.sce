@@ -1,3 +1,7 @@
+// Copyright (C) 2013 - Michael Baudin
+//
+// This file must be used under the terms of the GNU LGPL license.
+
 function u= ldsobolscrambled(callf,n,scrambling)
     // "" (no scrambling), 
     // "Owen" for the scrambling (digit permutation) of Owen, 

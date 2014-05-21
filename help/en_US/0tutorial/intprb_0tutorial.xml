@@ -50,8 +50,8 @@ end
 scf();
 plot(npoints,1 ./sqrt(npoints),"r-");
 plot(npoints,1 ./npoints,"b-");
-plot(npoints,abserrSRS,"ro-");
-plot(npoints,abserrLDS,"bo-");
+plot(npoints',abserrSRS,"ro-");
+plot(npoints',abserrLDS,"bo-");
 a=gca();
 a.log_flags="lln";
 xtitle("Convergence of approximate integral",..
@@ -109,9 +109,9 @@ function benchLD(nprob,n)
 			  callf,ldsmat(ilds));
             abserrLDS($+1)=abs(integr-e);
         end
-        plot(npoints,abserrLDS,colmat(ilds));
+        plot(npoints',abserrLDS,colmat(ilds));
     end
-    plot(npoints,1 ./npoints,"b-");
+    plot(npoints',1 ./(npoints'),"b-");
     a=gca();
     a.log_flags="lln";
     stitle=msprintf("%s - %d dimensions",longname,n);

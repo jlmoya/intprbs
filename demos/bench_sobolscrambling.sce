@@ -36,9 +36,9 @@ function benchLD(nprob, n)
                 list(ldsobolscrambled,scramblingmatrix(i)) , callf );
             abserrLDS($+1)=abs(integr-e);
         end
-        plot(npoints,abserrLDS,colmat(i));
+        plot(npoints',abserrLDS,colmat(i));
     end
-    plot(npoints,1 ./npoints,"b-");
+    plot(npoints',1 ./(npoints'),"b-");
     a=gca();
     a.log_flags="lln";
     stitle=msprintf("%s - %d dimensions",longname,n);

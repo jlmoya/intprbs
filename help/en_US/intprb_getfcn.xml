@@ -82,7 +82,7 @@ m = 10
 x = grand(m,n,"def")
 f = intprb_getfcn(m,n,x,p,nprob)
 // Print summary statistics
-[min(f) max(f) mean(f) st_deviation(f)]
+[min(f) max(f) mean(f) stdev(f)]
 
 // Perform a Monte-Carlo on Sum
 nprob = 1;

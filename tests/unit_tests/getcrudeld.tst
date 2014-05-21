@@ -20,7 +20,8 @@ assert_checkalmostequal ( integr , 0 , [] , 1.e-4 );
 nprob = 1;
 [n,p] = intprb_getsetup(nprob);
 callf = 1.e4;
-ldseq = "haltonf";
+//ldseq = "haltonf";
+ldseq = "halton";
 integr = intprb_getcrudeld ( nprob , n , p , callf , ldseq );
 assert_checkalmostequal ( integr , 0 , [] , 1.e-2 );
 

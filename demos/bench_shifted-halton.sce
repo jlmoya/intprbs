@@ -34,7 +34,7 @@ function demo_shiftedhalton()
             integrArray(i)=mean(f)
         end
         integr = mean(integrArray); // Estimate of the integral
-        std = st_deviation(integrArray); // Standard variation
+        std = stdev(integrArray); // Standard variation
         // The probability is 95% that the exact integral is 
         // in the range [integr-2*accur,integr+2*accur]. 
         accur = std / sqrt(callf - 1);

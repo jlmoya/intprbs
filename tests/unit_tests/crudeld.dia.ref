@@ -32,7 +32,8 @@ assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 //
 // Customize ldseq
 dim_num = 10;
-ldseq = "haltonf";
+//ldseq = "haltonf";
+ldseq = "halton";
 integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
 assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 //
@@ -75,15 +76,9 @@ for ldseq = lowdisc_methods()'
   integr = intprb_crudeld ( sumfunction , dim_num , ldseq , callf );
 end
 Checking sequence halton
-Checking sequence haltonf
 Checking sequence faure
-Checking sequence fauref
-Checking sequence reversehalton
-Checking sequence reversehaltonf
 Checking sequence sobol
-Checking sequence sobolf
-Checking sequence niederreiter-base-2
-Checking sequence niederreiterf
+Checking sequence niederreiter
 // Customize ldseq with a home-made Halton sequence 
 // restricted to dimension 10.
 function result = vdc ( i , basis )

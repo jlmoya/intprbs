@@ -142,7 +142,7 @@ integr = intprb_crudeld ( sumfun , n )
 
 // Customize the Low Discrepancy sequence
 dim_num = 10;
-ldseq = "haltonf";
+ldseq = "halton";
 // The exact answer is 0.
 integr = intprb_crudeld ( sumfun , dim_num , ldseq )
 
@@ -151,7 +151,7 @@ integr = intprb_crudeld ( sumfun , dim_num , ldseq )
 // E(f) = integral_10^30 sqrt(x)  * 1/20
 //      = 4.423133021662201
 // V(f) = integral_10^30 (sqrt(x) - E(f) )^2 * 1/20
-= 0.4358942726814049
+//      = 0.4358942726814049
 function r = sqrtfun (m,n,x)
 r = sqrt(x)
 endfunction

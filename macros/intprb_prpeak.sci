@@ -33,7 +33,7 @@ function r = intprb_prpeak (m,n,x,p,option)
     t3 = (t1 - t2) .* p_alpha
     e = prod(t3)
     //
-    g = 1 ./ (ones(m,1) * (p_alpha')^(-2) + (x-ones(m,1) * p_beta').^2)
+    g = 1 ./ (ones(m,1) * (p_alpha').^(-2) + (x-ones(m,1) * p_beta').^2)
     r = prod(g,"c") - e
   case 2 then
     // The expectation
@@ -64,7 +64,7 @@ function r = intprb_prpeak (m,n,x,p,option)
     end
     // Scale a as recommended in Genz in testpack.f : s^2/600
     suma = sum(p_alpha)
-    scale = n^2 / 600
+    scale = n.^2 / 600
     p_alpha = p_alpha / suma / scale
     r(1:n) = p_alpha
     r(n+1:2*n) = p_beta

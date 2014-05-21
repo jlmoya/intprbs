@@ -37,7 +37,8 @@ assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 //
 // Customize ldseq
 dim_num = 10;
-ldseq = "haltonf";
+//ldseq = "haltonf";
+ldseq = "halton";
 integr = intprb_crudeld ( sumfunction , dim_num , ldseq );
 assert_checkalmostequal ( integr , 0 , [], 1.e-1 );
 //

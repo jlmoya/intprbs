@@ -24,8 +24,6 @@ function r = sumfunction (m,n,x)
     r = sqrt(1/v) * (sum(x,"c") - e)
 endfunction
 //
-stacksize("max")
-//
 //////////////////////////////////////////
 //
 // Test with default settings

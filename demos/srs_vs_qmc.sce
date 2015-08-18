@@ -11,7 +11,6 @@ mprintf("Maximum number of points up to 2**%d\n",emax);
 mprintf("Number of repetitions : %d\n",nrepeat);
 //
 npoints=2^(1:emax); // Number of points in the sample
-stacksize("max");
 //
 shortname = intprb_getname(nprob);
 longname = intprb_getname(nprob,%t);

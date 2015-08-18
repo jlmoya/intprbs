@@ -27,7 +27,7 @@ function demo_scrambledSobol()
     // ACM, Transactions on mathematical software, 
     // Volume 29, NO. 2, June, 2003, P. 95--109.
     //
-    stacksize("max");
+   
     n = 2; // Number of dimensions
     disp('m = Number of points')
     disp('EI = Estimated integral')

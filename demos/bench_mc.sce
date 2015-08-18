@@ -26,7 +26,6 @@ endfunction
 //
 //
 // Do A Monte-Carlo on all problems
-stacksize("max");
 nprobmax = intprb_getproblems();
 for nprob = 1 : nprobmax
   mcprob ( nprob )

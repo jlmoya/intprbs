@@ -39,8 +39,6 @@ function demo_shiftedhalton()
         // in the range [integr-2*accur,integr+2*accur]. 
         accur = std / sqrt(callf - 1);
     endfunction
-
-    stacksize("max");
     //
     // Estimates the integral and its accuracy 
     // with a RQMC method.

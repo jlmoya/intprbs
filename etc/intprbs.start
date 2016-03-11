@@ -13,6 +13,7 @@ function intprbslib = loadintprbslib ()
 
     TOOLBOX_NAME = "intprbs"
     TOOLBOX_TITLE = "Intprbs"
+    verbose_at_startup=%f
 
     mprintf("Start %s\n",TOOLBOX_TITLE);
 
@@ -24,7 +25,9 @@ function intprbslib = loadintprbslib ()
     // =============================================================================
 
     if ( %t ) then
-        mprintf("\tLoad macros\n");
+        if (verbose_at_startup) then
+            mprintf("\tLoad macros\n");
+        end
         pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
         intprbslib  = lib(pathmacros);
     end
@@ -33,7 +36,9 @@ function intprbslib = loadintprbslib ()
     // =============================================================================
 
     if ( %f ) then
-        mprintf("\tLoad gateways\n");
+        if (verbose_at_startup) then
+            mprintf("\tLoad gateways\n");
+        end
         ilib_verbose(0);
         exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
     end
@@ -43,7 +48,9 @@ function intprbslib = loadintprbslib ()
 
     if ( %t ) then
         if or(getscilabmode() == ["NW";"STD"]) then
-            mprintf("\tLoad help\n");
+            if (verbose_at_startup) then
+                mprintf("\tLoad help\n");
+            end
             path_addchapter = pathconvert(root_tlbx+"/jar");
             if ( isdir(path_addchapter) <> [] ) then
                 add_help_chapter(TOOLBOX_TITLE, path_addchapter, %F);
@@ -56,7 +63,9 @@ function intprbslib = loadintprbslib ()
 
     if ( %t ) then
         if or(getscilabmode() == ["NW";"STD"]) then
-            mprintf("\tLoad demos\n");
+            if (verbose_at_startup) then
+                mprintf("\tLoad demos\n");
+            end
             demoscript = TOOLBOX_NAME + ".dem.gateway.sce"
             pathdemos = pathconvert(fullfile(root_tlbx,"demos",demoscript),%f,%t);
             add_demo(TOOLBOX_TITLE,pathdemos);
@@ -66,8 +75,10 @@ function intprbslib = loadintprbslib ()
     // ====================================================================
     // A Welcome message.
 
-    mprintf("\tType ""help intprb_overview"" for quick start.\n");
-    mprintf("\tType ""demo_gui()"" and search for "+TOOLBOX_TITLE+" for Demonstrations.\n");
+    if (verbose_at_startup) then
+        mprintf("\tType ""help intprb_overview"" for quick start.\n");
+        mprintf("\tType ""demo_gui()"" and search for "+TOOLBOX_TITLE+" for Demonstrations.\n");
+    end
 
 endfunction
 
